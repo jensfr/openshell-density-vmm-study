@@ -1,0 +1,201 @@
+{
+  "host": "virtlab2400",
+  "raw_archive_sha256": "691a0442d732c38f5deaf567f86419c62022d1c67cfce4ede579813b2194cec0",
+  "runs": [
+    {
+      "series": "agt06",
+      "run": "r01qemu",
+      "status": 0,
+      "agent_log": "trace",
+      "guest_image_sha256": "3de6bc691f8b7f3c3d83ee2e2c48717b53582aab5cd09ddc297c3f5858123576",
+      "checkpoint_seconds": 5.075330037,
+      "first_response_seconds": 1.710253821,
+      "guest_dispatch_count": 1,
+      "trace_markers": [],
+      "attempts": [
+        {
+          "success": true,
+          "read_seconds": 0.049733161,
+          "read_bytes": 173
+        }
+      ]
+    },
+    {
+      "series": "agt07",
+      "run": "r01qemu",
+      "status": 0,
+      "agent_log": "trace",
+      "guest_image_sha256": "3de6bc691f8b7f3c3d83ee2e2c48717b53582aab5cd09ddc297c3f5858123576",
+      "checkpoint_seconds": 5.298228687,
+      "first_response_seconds": 3.667515627,
+      "guest_dispatch_count": 1,
+      "trace_markers": [],
+      "attempts": [
+        {
+          "success": false,
+          "read_seconds": 1.995594899,
+          "read_bytes": 0
+        },
+        {
+          "success": true,
+          "read_seconds": 0.007430319,
+          "read_bytes": 173
+        }
+      ]
+    },
+    {
+      "series": "agt07",
+      "run": "r02qemu",
+      "status": 0,
+      "agent_log": "trace",
+      "guest_image_sha256": "3de6bc691f8b7f3c3d83ee2e2c48717b53582aab5cd09ddc297c3f5858123576",
+      "checkpoint_seconds": 5.230364281,
+      "first_response_seconds": 3.704224535,
+      "guest_dispatch_count": 1,
+      "trace_markers": [],
+      "attempts": [
+        {
+          "success": false,
+          "read_seconds": 1.996093034,
+          "read_bytes": 0
+        },
+        {
+          "success": true,
+          "read_seconds": 0.005985103,
+          "read_bytes": 173
+        }
+      ]
+    },
+    {
+      "series": "agt07",
+      "run": "r03qemu",
+      "status": 0,
+      "agent_log": "trace",
+      "guest_image_sha256": "3de6bc691f8b7f3c3d83ee2e2c48717b53582aab5cd09ddc297c3f5858123576",
+      "checkpoint_seconds": 5.221614163,
+      "first_response_seconds": 1.681956576,
+      "guest_dispatch_count": 1,
+      "trace_markers": [],
+      "attempts": [
+        {
+          "success": true,
+          "read_seconds": 0.089420032,
+          "read_bytes": 173
+        }
+      ]
+    },
+    {
+      "series": "agt07",
+      "run": "r04qemu",
+      "status": 0,
+      "agent_log": "trace",
+      "guest_image_sha256": "3de6bc691f8b7f3c3d83ee2e2c48717b53582aab5cd09ddc297c3f5858123576",
+      "checkpoint_seconds": 5.242901599,
+      "first_response_seconds": 1.620935839,
+      "guest_dispatch_count": 1,
+      "trace_markers": [],
+      "attempts": [
+        {
+          "success": true,
+          "read_seconds": 0.048994814,
+          "read_bytes": 173
+        }
+      ]
+    },
+    {
+      "series": "agt07",
+      "run": "r05qemu",
+      "status": 0,
+      "agent_log": "trace",
+      "guest_image_sha256": "3de6bc691f8b7f3c3d83ee2e2c48717b53582aab5cd09ddc297c3f5858123576",
+      "checkpoint_seconds": 5.380980086,
+      "first_response_seconds": 1.615436979,
+      "guest_dispatch_count": 1,
+      "trace_markers": [],
+      "attempts": [
+        {
+          "success": true,
+          "read_seconds": 0.058413339,
+          "read_bytes": 173
+        }
+      ]
+    },
+    {
+      "series": "agt07",
+      "run": "r06qemu",
+      "status": 0,
+      "agent_log": "trace",
+      "guest_image_sha256": "3de6bc691f8b7f3c3d83ee2e2c48717b53582aab5cd09ddc297c3f5858123576",
+      "checkpoint_seconds": 5.1919791,
+      "first_response_seconds": 1.468338642,
+      "guest_dispatch_count": 1,
+      "trace_markers": [],
+      "attempts": [
+        {
+          "success": true,
+          "read_seconds": 0.014779514,
+          "read_bytes": 173
+        }
+      ]
+    },
+    {
+      "series": "agt08",
+      "run": "r01qemu",
+      "status": 0,
+      "agent_log": "trace",
+      "guest_image_sha256": "7c527d9f74505a1d75248807a0e2bfcf3df473d53ca087adb384242864e057f1",
+      "checkpoint_seconds": 5.277349716,
+      "first_response_seconds": 1.57562176,
+      "guest_dispatch_count": 1,
+      "trace_markers": [],
+      "attempts": [
+        {
+          "success": true,
+          "read_seconds": 0.106151133,
+          "read_bytes": 173
+        }
+      ]
+    },
+    {
+      "series": "agt09",
+      "run": "r01qemu",
+      "status": 0,
+      "agent_log": "trace",
+      "guest_image_sha256": "c4d6ab9d397c3a2ef4ef56a18c1a8e0a1e8a430a7e5924d54051dcd25489525f",
+      "checkpoint_seconds": 5.301986926,
+      "first_response_seconds": 3.518893033,
+      "guest_dispatch_count": 1,
+      "trace_markers": [
+        "TRACE_VSOCK_INIT",
+        "TRACE_VSOCK_WAIT sysfs or tracefs mount"
+      ],
+      "attempts": [
+        {
+          "success": false,
+          "read_seconds": 1.990829904,
+          "read_bytes": 0
+        },
+        {
+          "success": true,
+          "read_seconds": 0.006711759,
+          "read_bytes": 173
+        }
+      ]
+    },
+    {
+      "series": "agt10",
+      "run": "r01qemu",
+      "status": 1,
+      "agent_log": "trace",
+      "guest_image_sha256": "8b45ba9cf72a873179e2931c453d817bab2ecd1e1667fea26827bd03c916a43e",
+      "checkpoint_seconds": null,
+      "first_response_seconds": null,
+      "guest_dispatch_count": 0,
+      "trace_markers": [
+        "TRACE_VSOCK_INIT",
+        "TRACE_VSOCK_WAIT sysfs or tracefs mount"
+      ],
+      "attempts": []
+    }
+  ]
+}
