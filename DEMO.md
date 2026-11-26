@@ -4,6 +4,8 @@ These commands run real QEMU, Firecracker and Cloud Hypervisor VMs on
 `virtlab2400`. They use the pinned OCI disk, Kata kernel and Rust kata-agent
 from this study. They do not call OpenShell or a Kata shim. One run shows the
 lifecycle; use the published 35-run series for p95 claims.
+For a direct QEMU command and QMP walkthrough, jump to
+[Start, checkpoint and restore QEMU by hand](#start-checkpoint-and-restore-qemu-by-hand).
 
 Log in to the test host:
 
@@ -89,3 +91,81 @@ connection.
 If the first call succeeds, repeat with a fresh series name. Do not infer a
 p95 from one demonstration run. The 35-run cold series and its individual
 timings are in `data/matched-fast-cold.json` and `data/runs.jsonl`.
+
+## Start, checkpoint and restore QEMU by hand
+
+```mermaid
+flowchart LR
+    Helper["Demo scripts<br/>Podman, QMP, agent probe"] -->|start and save| Source["Source QEMU<br/>KVM microvm"]
+    Source -->|runs| Guest["Guest<br/>Rust kata-agent + OCI workload"]
+    Source -->|QMP migrate| State["vm.state<br/>RAM + device state"]
+    Helper -->|copy after source exits| Disk["containers.ext4<br/>private writable disk"]
+    State -->|QMP migrate-incoming| Fresh["Fresh QEMU<br/>KVM microvm"]
+    Disk -->|virtio-blk| Fresh
+    Fresh -->|resumes| Restored["Guest<br/>same Kata-agent + OCI workload"]
+```
+
+The scripts call kata-agent over host AF_VSOCK. The source QEMU process exits
+before the fresh process loads the state. The writable disk is copied for
+restore; QEMU reads its saved RAM from `vm.state` as the guest runs.
+
+The [demo helpers](demo/) keep the guest setup and QMP commands short enough
+to inspect. Run these commands on `virtlab2400` after the first setup block
+above. Pick a new series name each time. The helper prints the full Podman
+and QEMU command before it starts the VM.
+
+```sh
+series=mdemo1
+test ! -e "$root/$series"
+mkdir -p "$root/$series"/{source,snapshot,resumed}
+cp --reflink=never "$disk" "$root/$series/source/containers.ext4"
+bash "$root/manual-demo-tools/start-qemu.sh" "$root" "$series" source
+sudo podman ps --format '{{.Names}} {{.Status}}'
+sudo ps -eo pid,args | grep '[q]emu-system'
+sudo python3 "$root/manual-demo-tools/qmp.py" \
+  "$root/$series/source/qmp.sock" query-status
+```
+
+`start-qemu.sh` runs `qemu-system-x86_64` with KVM, a `microvm` machine,
+1 vCPU, 1.5 GiB RAM, the Kata kernel and root disk, a private writable OCI
+disk, vsock and QMP. The status query should return `running`. The guest
+starts kata-agent as PID 1. Create the 1 GiB OCI test workload, then save it:
+
+```sh
+bash "$root/manual-demo-tools/init-qemu.sh" "$root" "$series"
+bash "$root/manual-demo-tools/checkpoint-qemu.sh" "$root" "$series"
+ls -lh "$root/$series/snapshot/vm.state" \
+  "$root/$series/snapshot/containers.ext4"
+sudo podman ps --format '{{.Names}} {{.Status}}'
+```
+
+The checkpoint helper calls Kata-agent `PauseContainer`, checks that the
+container is frozen, then sends QMP `stop` and `migrate` to a file. It waits
+for `query-migrate` to report `completed`. Only then does it stop source QEMU,
+copy the writable disk and sync both files. The final `podman ps` should be
+empty. `qmp_save_seconds` measures QMP stop and save. `checkpoint_demo_seconds`
+starts at the freeze request and ends after the file sync.
+
+```sh
+bash "$root/manual-demo-tools/resume-qemu.sh" "$root" "$series"
+sudo python3 "$root/manual-demo-tools/qmp.py" \
+  "$root/$series/resumed/qmp.sock" query-status
+jq '{file, nonce, ram_sha256}' "$root/$series/before.json" \
+  "$root/$series/after.json"
+sudo podman stop -t 1 "manual-qemu-$series-resumed"
+```
+
+The restore helper starts a **new** QEMU process with `-incoming defer -S`.
+It sends QMP `migrate-incoming` with the saved state file, waits for the
+devices to load, then sends `cont`. It reconnects to kata-agent, repairs the
+guest clock and entropy, thaws the container, and checks the file and first
+64 KiB of RAM. It then waits for all RAM to load and checks the full 1 GiB.
+`first_response_seconds` starts before the private disk copy and ends at the
+first checked response. The script fails if the saved file content or RAM
+hash changes.
+
+In the checked `mdq02` run, QMP save took 1.270 s, the demo checkpoint took
+2.549 s, and restore through the first checked response took 2.727 s. These
+single-run demo timers include separate shell and Podman calls. They omit
+fs-verity publication and do not enforce cold snapshot file pages. Use the
+matched series above for backend comparisons.

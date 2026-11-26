@@ -55,27 +55,31 @@ The timing records for these controls are in
 medians from the individual records. The [one-run demo](DEMO.md) includes
 the traced command.
 
-## Reset lead and next test
+## Reset event timing and next test
 
 The tested QEMU build calls `vhost_vsock_common_post_load()` after loading
 the vsock device. For non-CPR migration, it schedules a virtual-clock timer
-to send `VIRTIO_VSOCK_EVENT_TRANSPORT_RESET` after migration completes. The
-runner issues QMP `cont` and immediately starts the host RPC. That ordering
-makes a reset race plausible, but the current logs do not timestamp reset
-delivery or guest packet reception. The empty-connection control is also
-consistent with a guest-readiness effect.
+to send `VIRTIO_VSOCK_EVENT_TRANSPORT_RESET` after migration completes.
+We instrumented that event path in a separate QEMU build and ran three cold
+restores. QEMU notified the reset event 1.8 to 2.0 ms before the host began
+its first RPC in all three runs. The first RPC timed out in two runs and
+answered in the third. The reset does **not** leave QEMU after the RPC starts.
+The trace does not show when the guest handles the event or receives the
+request. The instrumentation patch and raw logs are kept with the local
+experiment, not in this repository. The three event times are in
+[qemu-reset-order.json](data/qemu-reset-order.json).
 
-The next trace should record QMP `cont`, QEMU's reset event, host
-connect/write/read, guest vsock receive and Kata-agent dispatch. Align the
-host and guest clocks with a marker before comparing their timestamps. Run
-it with the unchanged two-second deadline first.
-If the reset drops the first connection, test a patch that exposes a
-transport-ready signal or completes the reset before allowing the worker
-to call the agent. A bounded retry remains a recovery path, not proof that
-the transport is ready. Re-run the cold 35-round series and the isolation
-matrix before treating a patch as a latency fix.
+The next trace needs guest-side vsock reset, connection and receive events,
+plus Kata-agent accept and dispatch. It should keep the two-second deadline
+and compare a failing run with a fast run. A guest clock marker is needed
+before ordering guest events against host events. An empty connection before
+the RPC answered in five of five small control runs. A larger paired run is
+underway to see whether that result holds and what it costs. This is a
+workaround candidate, not a cause or a product fix. After any change, rerun
+the cold comparison and vsock isolation checks.
 
 For a presentation, the result is simple: a 3.563 s QEMU cold first-response
 p95 concealed a two-second wait on the first vsock RPC. Per-call tracing
-found the wait; the second connection answered in milliseconds. The QEMU
-reset path is the next hypothesis to test, not yet the cause.
+found the wait; the second connection answered in milliseconds. The reset
+event left QEMU before the first call, so the guest receive path is the next
+place to inspect.

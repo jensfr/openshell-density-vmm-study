@@ -72,7 +72,8 @@ checks are leads, not a qualified fix.
   execution profiles, plus the work needed to ship memory-preserving resume.
 - [Data](data/README.md): machine-readable aggregates and individual timing records.
 - [First-RPC trace](RPC-TRACE.md): evidence for QEMU's cold vsock stall and the next test.
-- [One-run demo](DEMO.md): commands to rerun the local lifecycle on virtlab2400.
+- [One-run demo](DEMO.md): commands to start QEMU, save and load state with
+  QMP, inspect the VM and rerun the matched comparison on virtlab2400.
 
 The `data` directory contains host-side timing and resource aggregates, plus
 individual timing records. It

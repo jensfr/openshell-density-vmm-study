@@ -106,10 +106,13 @@ empty vsock connection before the RPC gave five first-attempt successes and
 1.445 to 1.555 s first responses. Waiting 20 ms without that connection
 gave four successes and one timeout in five runs. These short, sequential
 arms locate the delay after the host writes the first request. They do not
-separate a vsock reset race from a guest-readiness delay. QEMU schedules a
-vsock transport-reset event after non-CPR state load; its timing needs a
-guest-side trace before treating a short retry or connection prime as a fix.
-The individual diagnostic timings are in `data/qemu-rpc-diagnosis.json`.
+separate lost guest reception from delayed guest processing. In a separate
+three-run trace, QEMU notified its post-load vsock transport-reset event
+1.8 to 2.0 ms before the first RPC began. Two first calls still timed out.
+The guest's handling of that event and the request remains untraced. The
+individual diagnostic timings are in `data/qemu-rpc-diagnosis.json` and
+`data/qemu-reset-order.json`. A short retry or connection prime is a
+workaround candidate, not a qualified fix.
 
 ## Verified cache and repeated Diff
 
