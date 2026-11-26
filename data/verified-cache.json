@@ -1,0 +1,1953 @@
+{
+  "qemu": {
+    "attempted": 140,
+    "accepted": 140,
+    "arms": {
+      "full-cold": {
+        "seconds": {
+          "count": 35,
+          "p50": 1.648281117,
+          "p95": 1.831586342,
+          "min": 1.567899427,
+          "max": 1.832623659
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 35,
+            "p50": 0.042350423,
+            "p95": 0.048208893,
+            "min": 0.031267037,
+            "max": 0.049813461
+          },
+          "cache_acquire": {
+            "count": 35,
+            "p50": 4.4413e-05,
+            "p95": 5.1713e-05,
+            "min": 4.1265e-05,
+            "max": 8.9662e-05
+          },
+          "first_sample": {
+            "count": 35,
+            "p50": 0.140198007,
+            "p95": 0.174156938,
+            "min": 0.132819198,
+            "max": 0.174706031
+          },
+          "migration_config": {
+            "count": 35,
+            "p50": 0.016499185,
+            "p95": 0.01777238,
+            "min": 0.012251526,
+            "max": 0.018133646
+          },
+          "qemu_start": {
+            "count": 35,
+            "p50": 0.087610101,
+            "p95": 0.100318543,
+            "min": 0.077633094,
+            "max": 0.146741386
+          },
+          "repair": {
+            "count": 35,
+            "p50": 0.061327131,
+            "p95": 0.063157368,
+            "min": 0.052747939,
+            "max": 0.065286734
+          },
+          "share_extraction": {
+            "count": 35,
+            "p50": 0.03373185,
+            "p95": 0.036608658,
+            "min": 0.031731058,
+            "max": 0.039850355
+          },
+          "thaw": {
+            "count": 35,
+            "p50": 0.015269011,
+            "p95": 0.016882851,
+            "min": 0.012788072,
+            "max": 0.017136835
+          },
+          "validation": {
+            "count": 35,
+            "p50": 1.08065513,
+            "p95": 1.275700954,
+            "min": 1.010380701,
+            "max": 1.276050121
+          },
+          "virtiofsd_start": {
+            "count": 35,
+            "p50": 0.051568118,
+            "p95": 0.051747735,
+            "min": 0.051426668,
+            "max": 0.051766478
+          },
+          "vm_state_load": {
+            "count": 35,
+            "p50": 0.113137029,
+            "p95": 0.121025509,
+            "min": 0.109812939,
+            "max": 0.157606803
+          }
+        }
+      },
+      "full-warm": {
+        "seconds": {
+          "count": 35,
+          "p50": 1.264586363,
+          "p95": 1.285625158,
+          "min": 1.233274001,
+          "max": 1.289533808
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 35,
+            "p50": 0.042728519,
+            "p95": 0.050923421,
+            "min": 0.034853587,
+            "max": 0.051471439
+          },
+          "cache_acquire": {
+            "count": 35,
+            "p50": 3.8353e-05,
+            "p95": 4.6466e-05,
+            "min": 3.623e-05,
+            "max": 5.4546e-05
+          },
+          "first_sample": {
+            "count": 35,
+            "p50": 0.140506299,
+            "p95": 0.155574243,
+            "min": 0.131139642,
+            "max": 0.156282787
+          },
+          "migration_config": {
+            "count": 35,
+            "p50": 0.016825951,
+            "p95": 0.01825336,
+            "min": 0.015459573,
+            "max": 0.019371194
+          },
+          "qemu_start": {
+            "count": 35,
+            "p50": 0.089457317,
+            "p95": 0.098626097,
+            "min": 0.07363487,
+            "max": 0.100772982
+          },
+          "repair": {
+            "count": 35,
+            "p50": 0.061304156,
+            "p95": 0.064310825,
+            "min": 0.058356349,
+            "max": 0.06449752
+          },
+          "share_extraction": {
+            "count": 35,
+            "p50": 0.035060765,
+            "p95": 0.038107943,
+            "min": 0.031958104,
+            "max": 0.047112285
+          },
+          "thaw": {
+            "count": 35,
+            "p50": 0.015096989,
+            "p95": 0.016960339,
+            "min": 0.013112056,
+            "max": 0.02048808
+          },
+          "validation": {
+            "count": 35,
+            "p50": 0.694346958,
+            "p95": 0.710516627,
+            "min": 0.682313891,
+            "max": 0.714222553
+          },
+          "virtiofsd_start": {
+            "count": 35,
+            "p50": 0.051513489,
+            "p95": 0.051860423,
+            "min": 0.051321003,
+            "max": 0.052734209
+          },
+          "vm_state_load": {
+            "count": 35,
+            "p50": 0.113334371,
+            "p95": 0.120721098,
+            "min": 0.106538249,
+            "max": 0.124875185
+          }
+        }
+      },
+      "verity-cold": {
+        "seconds": {
+          "count": 35,
+          "p50": 0.88543673,
+          "p95": 0.933799931,
+          "min": 0.83341633,
+          "max": 0.936227027
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 35,
+            "p50": 0.042103102,
+            "p95": 0.050480084,
+            "min": 0.032565154,
+            "max": 0.0513591
+          },
+          "cache_acquire": {
+            "count": 35,
+            "p50": 4.8685e-05,
+            "p95": 5.7266e-05,
+            "min": 4.1288e-05,
+            "max": 0.000163479
+          },
+          "first_sample": {
+            "count": 35,
+            "p50": 0.144509243,
+            "p95": 0.155727751,
+            "min": 0.139690657,
+            "max": 0.172120596
+          },
+          "migration_config": {
+            "count": 35,
+            "p50": 0.016869758,
+            "p95": 0.018787857,
+            "min": 0.011439943,
+            "max": 0.018796651
+          },
+          "qemu_start": {
+            "count": 35,
+            "p50": 0.088876408,
+            "p95": 0.096758694,
+            "min": 0.074869182,
+            "max": 0.098784883
+          },
+          "repair": {
+            "count": 35,
+            "p50": 0.061840557,
+            "p95": 0.066113745,
+            "min": 0.046946447,
+            "max": 0.067854682
+          },
+          "share_extraction": {
+            "count": 35,
+            "p50": 0.077818653,
+            "p95": 0.098371756,
+            "min": 0.062901779,
+            "max": 0.105442424
+          },
+          "thaw": {
+            "count": 35,
+            "p50": 0.015123282,
+            "p95": 0.016725311,
+            "min": 0.011860247,
+            "max": 0.033671107
+          },
+          "validation": {
+            "count": 35,
+            "p50": 0.00013918,
+            "p95": 0.000155372,
+            "min": 0.000129292,
+            "max": 0.00023511
+          },
+          "virtiofsd_start": {
+            "count": 35,
+            "p50": 0.051683707,
+            "p95": 0.052015472,
+            "min": 0.051447543,
+            "max": 0.052021051
+          },
+          "vm_state_load": {
+            "count": 35,
+            "p50": 0.379886752,
+            "p95": 0.428351925,
+            "min": 0.339226504,
+            "max": 0.44244141
+          }
+        }
+      },
+      "verity-warm": {
+        "seconds": {
+          "count": 35,
+          "p50": 0.564025033,
+          "p95": 0.589961741,
+          "min": 0.54676098,
+          "max": 0.594066354
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 35,
+            "p50": 0.045531747,
+            "p95": 0.052749546,
+            "min": 0.035190535,
+            "max": 0.056800743
+          },
+          "cache_acquire": {
+            "count": 35,
+            "p50": 4.1222e-05,
+            "p95": 4.8713e-05,
+            "min": 3.5417e-05,
+            "max": 5.0558e-05
+          },
+          "first_sample": {
+            "count": 35,
+            "p50": 0.140964593,
+            "p95": 0.159281632,
+            "min": 0.138132126,
+            "max": 0.172877967
+          },
+          "migration_config": {
+            "count": 35,
+            "p50": 0.016789142,
+            "p95": 0.017732902,
+            "min": 0.012195641,
+            "max": 0.018148999
+          },
+          "qemu_start": {
+            "count": 35,
+            "p50": 0.084587708,
+            "p95": 0.103117839,
+            "min": 0.070216677,
+            "max": 0.104143374
+          },
+          "repair": {
+            "count": 35,
+            "p50": 0.061294002,
+            "p95": 0.064300339,
+            "min": 0.056791184,
+            "max": 0.065254927
+          },
+          "share_extraction": {
+            "count": 35,
+            "p50": 0.030613241,
+            "p95": 0.037025086,
+            "min": 0.029036315,
+            "max": 0.041114834
+          },
+          "thaw": {
+            "count": 35,
+            "p50": 0.015307407,
+            "p95": 0.016304564,
+            "min": 0.012373236,
+            "max": 0.016667939
+          },
+          "validation": {
+            "count": 35,
+            "p50": 0.000125021,
+            "p95": 0.000141422,
+            "min": 0.000117266,
+            "max": 0.000166065
+          },
+          "virtiofsd_start": {
+            "count": 35,
+            "p50": 0.051524622,
+            "p95": 0.051796136,
+            "min": 0.051167869,
+            "max": 0.051817368
+          },
+          "vm_state_load": {
+            "count": 35,
+            "p50": 0.112809033,
+            "p95": 0.115301276,
+            "min": 0.108422263,
+            "max": 0.115417264
+          }
+        }
+      }
+    },
+    "excluded": [],
+    "misses": [
+      {
+        "batch": "cache-d2",
+        "miss_source_cold": {
+          "name": "miss_source_cold",
+          "start_ns": 1576969189264787,
+          "phases": [
+            {
+              "name": "copy_seal_hash",
+              "start_ns": 1576969189274138,
+              "completed": true,
+              "end_ns": 1576971661537693,
+              "seconds": 2.472263555
+            },
+            {
+              "name": "validation",
+              "start_ns": 1576971661749738,
+              "completed": true,
+              "end_ns": 1576971661935525,
+              "seconds": 0.000185787
+            },
+            {
+              "name": "share_extraction",
+              "start_ns": 1576971661942114,
+              "completed": true,
+              "end_ns": 1576971700184918,
+              "seconds": 0.038242804
+            },
+            {
+              "name": "virtiofsd_start",
+              "start_ns": 1576971700272283,
+              "completed": true,
+              "end_ns": 1576971751874549,
+              "seconds": 0.051602266
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1576971752129088,
+              "completed": true,
+              "end_ns": 1576971840321111,
+              "seconds": 0.088192023
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1576971840364651,
+              "completed": true,
+              "end_ns": 1576971856793418,
+              "seconds": 0.016428767
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1576971856977958,
+              "completed": true,
+              "end_ns": 1576971968595649,
+              "seconds": 0.111617691
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1576971969740307,
+              "completed": true,
+              "end_ns": 1576972041842334,
+              "seconds": 0.072102027
+            },
+            {
+              "name": "repair",
+              "start_ns": 1576972041879298,
+              "completed": true,
+              "end_ns": 1576972101844268,
+              "seconds": 0.05996497
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1576972101878718,
+              "completed": true,
+              "end_ns": 1576972116609115,
+              "seconds": 0.014730397
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1576972116666255,
+              "completed": true,
+              "end_ns": 1576972263358797,
+              "seconds": 0.146692542
+            }
+          ],
+          "end_ns": 1576972263383504,
+          "completed": true,
+          "seconds": 3.074118717,
+          "unattributed_seconds": 0.002095888
+        },
+        "miss_source_warm": {
+          "name": "miss_source_warm",
+          "start_ns": 1576972638847672,
+          "phases": [
+            {
+              "name": "copy_seal_hash",
+              "start_ns": 1576972638857888,
+              "completed": true,
+              "end_ns": 1576974927330968,
+              "seconds": 2.28847308
+            },
+            {
+              "name": "validation",
+              "start_ns": 1576974927592630,
+              "completed": true,
+              "end_ns": 1576974927784027,
+              "seconds": 0.000191397
+            },
+            {
+              "name": "share_extraction",
+              "start_ns": 1576974927791431,
+              "completed": true,
+              "end_ns": 1576974961799185,
+              "seconds": 0.034007754
+            },
+            {
+              "name": "virtiofsd_start",
+              "start_ns": 1576974961873719,
+              "completed": true,
+              "end_ns": 1576975014226535,
+              "seconds": 0.052352816
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1576975014428884,
+              "completed": true,
+              "end_ns": 1576975119481574,
+              "seconds": 0.10505269
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1576975119523160,
+              "completed": true,
+              "end_ns": 1576975134335501,
+              "seconds": 0.014812341
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1576975134489326,
+              "completed": true,
+              "end_ns": 1576975248121355,
+              "seconds": 0.113632029
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1576975249150963,
+              "completed": true,
+              "end_ns": 1576975289233264,
+              "seconds": 0.040082301
+            },
+            {
+              "name": "repair",
+              "start_ns": 1576975289265044,
+              "completed": true,
+              "end_ns": 1576975348983859,
+              "seconds": 0.059718815
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1576975349019844,
+              "completed": true,
+              "end_ns": 1576975363453621,
+              "seconds": 0.014433777
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1576975363491011,
+              "completed": true,
+              "end_ns": 1576975500478669,
+              "seconds": 0.136987658
+            }
+          ],
+          "end_ns": 1576975500504634,
+          "completed": true,
+          "seconds": 2.861656962,
+          "unattributed_seconds": 0.001912304
+        }
+      }
+    ],
+    "checkpoints": [
+      {
+        "batch": "cache-d2",
+        "seconds": 1.3309553
+      }
+    ],
+    "host_idle_percent": {
+      "count": 140,
+      "p50": 89.22856672748694,
+      "p95": 93.9871382636656,
+      "min": 70.03921568627452,
+      "max": 94.81218993621545
+    },
+    "unique_random_outputs": 140
+  },
+  "ch": {
+    "attempted": 200,
+    "accepted": 169,
+    "arms": {
+      "full-cold": {
+        "seconds": {
+          "count": 43,
+          "p50": 1.912840688,
+          "p95": 2.182778822,
+          "min": 1.759714437,
+          "max": 2.20265157
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 43,
+            "p50": 0.022369863,
+            "p95": 0.024989848,
+            "min": 0.021067103,
+            "max": 0.025960422
+          },
+          "cache_acquire": {
+            "count": 43,
+            "p50": 5.1889e-05,
+            "p95": 6.3836e-05,
+            "min": 4.6058e-05,
+            "max": 6.5029e-05
+          },
+          "first_sample": {
+            "count": 43,
+            "p50": 0.139289675,
+            "p95": 0.146675743,
+            "min": 0.134235706,
+            "max": 0.189971226
+          },
+          "repair": {
+            "count": 43,
+            "p50": 0.058138793,
+            "p95": 0.061086893,
+            "min": 0.054837844,
+            "max": 0.072482642
+          },
+          "restore_config": {
+            "count": 43,
+            "p50": 0.001921286,
+            "p95": 0.002290573,
+            "min": 0.00176163,
+            "max": 0.002985335
+          },
+          "share_extraction": {
+            "count": 43,
+            "p50": 0.034433188,
+            "p95": 0.03824306,
+            "min": 0.031060762,
+            "max": 0.073545455
+          },
+          "thaw": {
+            "count": 43,
+            "p50": 0.015138658,
+            "p95": 0.016511408,
+            "min": 0.013371549,
+            "max": 0.021567584
+          },
+          "validation": {
+            "count": 43,
+            "p50": 1.13558495,
+            "p95": 1.395048141,
+            "min": 0.951181814,
+            "max": 1.431842464
+          },
+          "virtiofsd_start": {
+            "count": 43,
+            "p50": 0.051570018,
+            "p95": 0.051814945,
+            "min": 0.051277267,
+            "max": 0.058891059
+          },
+          "vm_state_load": {
+            "count": 43,
+            "p50": 0.414863805,
+            "p95": 0.432355802,
+            "min": 0.392086377,
+            "max": 0.43743274
+          },
+          "vmm_start": {
+            "count": 43,
+            "p50": 0.052428997,
+            "p95": 0.052722763,
+            "min": 0.051637544,
+            "max": 0.052765928
+          }
+        }
+      },
+      "full-warm": {
+        "seconds": {
+          "count": 42,
+          "p50": 1.482917571,
+          "p95": 1.525997023,
+          "min": 1.388418172,
+          "max": 1.555908781
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 42,
+            "p50": 0.022612954499999997,
+            "p95": 0.025948896,
+            "min": 0.021124609,
+            "max": 0.029219244
+          },
+          "cache_acquire": {
+            "count": 42,
+            "p50": 4.3716e-05,
+            "p95": 5.1145e-05,
+            "min": 4.0509e-05,
+            "max": 5.7974e-05
+          },
+          "first_sample": {
+            "count": 42,
+            "p50": 0.14054718,
+            "p95": 0.153677233,
+            "min": 0.135822332,
+            "max": 0.155991128
+          },
+          "repair": {
+            "count": 42,
+            "p50": 0.058243946,
+            "p95": 0.064667374,
+            "min": 0.054330897,
+            "max": 0.084758057
+          },
+          "restore_config": {
+            "count": 42,
+            "p50": 0.0018728174999999999,
+            "p95": 0.002283933,
+            "min": 0.001160239,
+            "max": 0.007124157
+          },
+          "share_extraction": {
+            "count": 42,
+            "p50": 0.036107207,
+            "p95": 0.048625156,
+            "min": 0.0316798,
+            "max": 0.063093246
+          },
+          "thaw": {
+            "count": 42,
+            "p50": 0.0149006125,
+            "p95": 0.01666356,
+            "min": 0.012417594,
+            "max": 0.020635001
+          },
+          "validation": {
+            "count": 42,
+            "p50": 0.6873117715,
+            "p95": 0.706268502,
+            "min": 0.671427308,
+            "max": 0.711417722
+          },
+          "virtiofsd_start": {
+            "count": 42,
+            "p50": 0.051533722000000004,
+            "p95": 0.051981887,
+            "min": 0.003953981,
+            "max": 0.052044669
+          },
+          "vm_state_load": {
+            "count": 42,
+            "p50": 0.41177445349999997,
+            "p95": 0.435332056,
+            "min": 0.386455451,
+            "max": 0.472942486
+          },
+          "vmm_start": {
+            "count": 42,
+            "p50": 0.0524544265,
+            "p95": 0.052791362,
+            "min": 0.004895979,
+            "max": 0.053008045
+          }
+        }
+      },
+      "verity-cold": {
+        "seconds": {
+          "count": 42,
+          "p50": 1.549161341,
+          "p95": 1.670806268,
+          "min": 1.372719942,
+          "max": 1.718067942
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 42,
+            "p50": 0.0224842885,
+            "p95": 0.024948411,
+            "min": 0.017192605,
+            "max": 0.033633073
+          },
+          "cache_acquire": {
+            "count": 42,
+            "p50": 5.2469499999999996e-05,
+            "p95": 6.0828e-05,
+            "min": 4.5913e-05,
+            "max": 6.6147e-05
+          },
+          "first_sample": {
+            "count": 42,
+            "p50": 0.141632946,
+            "p95": 0.15192857,
+            "min": 0.132453581,
+            "max": 0.173332904
+          },
+          "repair": {
+            "count": 42,
+            "p50": 0.0582542235,
+            "p95": 0.061817368,
+            "min": 0.052203506,
+            "max": 0.093995111
+          },
+          "restore_config": {
+            "count": 42,
+            "p50": 0.002462318,
+            "p95": 0.002678502,
+            "min": 0.001528098,
+            "max": 0.002719975
+          },
+          "share_extraction": {
+            "count": 42,
+            "p50": 0.0721046325,
+            "p95": 0.099586994,
+            "min": 0.058089801,
+            "max": 0.103970585
+          },
+          "thaw": {
+            "count": 42,
+            "p50": 0.0149188225,
+            "p95": 0.018851355,
+            "min": 0.01360547,
+            "max": 0.031183648
+          },
+          "validation": {
+            "count": 42,
+            "p50": 0.00013433,
+            "p95": 0.000177067,
+            "min": 0.000125495,
+            "max": 0.00027069
+          },
+          "virtiofsd_start": {
+            "count": 42,
+            "p50": 0.051722176,
+            "p95": 0.05186415,
+            "min": 0.051045131,
+            "max": 0.05208898
+          },
+          "vm_state_load": {
+            "count": 42,
+            "p50": 1.131584402,
+            "p95": 1.224177701,
+            "min": 0.956231841,
+            "max": 1.30220183
+          },
+          "vmm_start": {
+            "count": 42,
+            "p50": 0.0524394185,
+            "p95": 0.052753762,
+            "min": 0.051848084,
+            "max": 0.05889488
+          }
+        }
+      },
+      "verity-warm": {
+        "seconds": {
+          "count": 42,
+          "p50": 0.7920220725,
+          "p95": 0.829673769,
+          "min": 0.764361078,
+          "max": 0.88369023
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 42,
+            "p50": 0.022545765500000002,
+            "p95": 0.026766578,
+            "min": 0.020986071,
+            "max": 0.042204511
+          },
+          "cache_acquire": {
+            "count": 42,
+            "p50": 4.50605e-05,
+            "p95": 5.2447e-05,
+            "min": 4.0289e-05,
+            "max": 5.8543e-05
+          },
+          "first_sample": {
+            "count": 42,
+            "p50": 0.14128211699999998,
+            "p95": 0.174632101,
+            "min": 0.132717815,
+            "max": 0.220134577
+          },
+          "repair": {
+            "count": 42,
+            "p50": 0.058344623,
+            "p95": 0.065934785,
+            "min": 0.053228846,
+            "max": 0.069237026
+          },
+          "restore_config": {
+            "count": 42,
+            "p50": 0.001895866,
+            "p95": 0.002044976,
+            "min": 0.001748136,
+            "max": 0.002234799
+          },
+          "share_extraction": {
+            "count": 42,
+            "p50": 0.031672058,
+            "p95": 0.034572083,
+            "min": 0.028928645,
+            "max": 0.035484306
+          },
+          "thaw": {
+            "count": 42,
+            "p50": 0.0150953845,
+            "p95": 0.018994065,
+            "min": 0.009277868,
+            "max": 0.028273554
+          },
+          "validation": {
+            "count": 42,
+            "p50": 0.000123264,
+            "p95": 0.00014137,
+            "min": 0.000113867,
+            "max": 0.000158964
+          },
+          "virtiofsd_start": {
+            "count": 42,
+            "p50": 0.051507985,
+            "p95": 0.051678816,
+            "min": 0.051218221,
+            "max": 0.051724154
+          },
+          "vm_state_load": {
+            "count": 42,
+            "p50": 0.4123907095,
+            "p95": 0.434912768,
+            "min": 0.395196727,
+            "max": 0.438536221
+          },
+          "vmm_start": {
+            "count": 42,
+            "p50": 0.0523155035,
+            "p95": 0.052673711,
+            "min": 0.051988616,
+            "max": 0.052837
+          }
+        }
+      }
+    },
+    "excluded": [
+      {
+        "batch": "cache-d2",
+        "name": "r11-verity-warm",
+        "idle": 61.58
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r11-full-warm",
+        "idle": 63.007400762502805
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r12-full-cold",
+        "idle": 60.14598540145985
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r12-verity-warm",
+        "idle": 63.392857142857146
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r12-full-warm",
+        "idle": 60.87863811092806
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r12-verity-cold",
+        "idle": 58.42012873025161
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r13-verity-warm",
+        "idle": 62.826911559193455
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r13-full-warm",
+        "idle": 59.704830053667266
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r13-verity-cold",
+        "idle": 62.1981981981982
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r13-full-cold",
+        "idle": 56.37488106565176
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r14-full-warm",
+        "idle": 59.87949067758072
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r14-verity-cold",
+        "idle": 59.841642954348636
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r14-full-cold",
+        "idle": 58.35180722891566
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r14-verity-warm",
+        "idle": 58.01696284329564
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r15-verity-cold",
+        "idle": 59.359320725588574
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r15-full-cold",
+        "idle": 58.885413704862096
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r15-verity-warm",
+        "idle": 62.568627450980394
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r15-full-warm",
+        "idle": 53.51481360008746
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r16-full-cold",
+        "idle": 49.631684683822826
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r16-verity-warm",
+        "idle": 48.90643985419198
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r16-full-warm",
+        "idle": 51.148341284810826
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r16-verity-cold",
+        "idle": 55.89774078478003
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r17-verity-warm",
+        "idle": 60.31483015741508
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r17-full-warm",
+        "idle": 59.48758111434325
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r17-verity-cold",
+        "idle": 61.04383627997094
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r17-full-cold",
+        "idle": 58.32226228885936
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r18-full-warm",
+        "idle": 58.59932187536537
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r18-verity-cold",
+        "idle": 53.94943752268054
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r18-full-cold",
+        "idle": 54.92687385740402
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r18-verity-warm",
+        "idle": 59.150449101796404
+      },
+      {
+        "batch": "cache-d2",
+        "name": "r19-verity-cold",
+        "idle": 61.26126126126126
+      }
+    ],
+    "misses": [
+      {
+        "batch": "cache-d2",
+        "miss_source_cold": {
+          "name": "miss_source_cold",
+          "start_ns": 1577174927768333,
+          "phases": [
+            {
+              "name": "copy_seal_hash",
+              "start_ns": 1577174927780360,
+              "completed": true,
+              "end_ns": 1577177180433266,
+              "seconds": 2.252652906
+            },
+            {
+              "name": "validation",
+              "start_ns": 1577177180671393,
+              "completed": true,
+              "end_ns": 1577177180857205,
+              "seconds": 0.000185812
+            },
+            {
+              "name": "share_extraction",
+              "start_ns": 1577177180864103,
+              "completed": true,
+              "end_ns": 1577177214290597,
+              "seconds": 0.033426494
+            },
+            {
+              "name": "virtiofsd_start",
+              "start_ns": 1577177214337610,
+              "completed": true,
+              "end_ns": 1577177265842968,
+              "seconds": 0.051505358
+            },
+            {
+              "name": "vmm_start",
+              "start_ns": 1577177265887803,
+              "completed": true,
+              "end_ns": 1577177318173511,
+              "seconds": 0.052285708
+            },
+            {
+              "name": "restore_config",
+              "start_ns": 1577177318222806,
+              "completed": true,
+              "end_ns": 1577177320195624,
+              "seconds": 0.001972818
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1577177320223789,
+              "completed": true,
+              "end_ns": 1577177725429493,
+              "seconds": 0.405205704
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1577177725587553,
+              "completed": true,
+              "end_ns": 1577177749068617,
+              "seconds": 0.023481064
+            },
+            {
+              "name": "repair",
+              "start_ns": 1577177749104405,
+              "completed": true,
+              "end_ns": 1577177807242778,
+              "seconds": 0.058138373
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1577177807276264,
+              "completed": true,
+              "end_ns": 1577177822451293,
+              "seconds": 0.015175029
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1577177822504886,
+              "completed": true,
+              "end_ns": 1577177959969309,
+              "seconds": 0.137464423
+            }
+          ],
+          "end_ns": 1577177959995686,
+          "completed": true,
+          "seconds": 3.032227353,
+          "unattributed_seconds": 0.000733664
+        },
+        "miss_source_warm": {
+          "name": "miss_source_warm",
+          "start_ns": 1577178329523407,
+          "phases": [
+            {
+              "name": "copy_seal_hash",
+              "start_ns": 1577178329533536,
+              "completed": true,
+              "end_ns": 1577180435479773,
+              "seconds": 2.105946237
+            },
+            {
+              "name": "validation",
+              "start_ns": 1577180435752021,
+              "completed": true,
+              "end_ns": 1577180435935178,
+              "seconds": 0.000183157
+            },
+            {
+              "name": "share_extraction",
+              "start_ns": 1577180435941940,
+              "completed": true,
+              "end_ns": 1577180468985384,
+              "seconds": 0.033043444
+            },
+            {
+              "name": "virtiofsd_start",
+              "start_ns": 1577180469036049,
+              "completed": true,
+              "end_ns": 1577180520525290,
+              "seconds": 0.051489241
+            },
+            {
+              "name": "vmm_start",
+              "start_ns": 1577180520571372,
+              "completed": true,
+              "end_ns": 1577180572943493,
+              "seconds": 0.052372121
+            },
+            {
+              "name": "restore_config",
+              "start_ns": 1577180572984361,
+              "completed": true,
+              "end_ns": 1577180574837825,
+              "seconds": 0.001853464
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1577180574863311,
+              "completed": true,
+              "end_ns": 1577180983943459,
+              "seconds": 0.409080148
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1577180984100486,
+              "completed": true,
+              "end_ns": 1577181005560784,
+              "seconds": 0.021460298
+            },
+            {
+              "name": "repair",
+              "start_ns": 1577181005595988,
+              "completed": true,
+              "end_ns": 1577181062541818,
+              "seconds": 0.05694583
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1577181062576570,
+              "completed": true,
+              "end_ns": 1577181077659737,
+              "seconds": 0.015083167
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1577181077713073,
+              "completed": true,
+              "end_ns": 1577181216926907,
+              "seconds": 0.139213834
+            }
+          ],
+          "end_ns": 1577181216952358,
+          "completed": true,
+          "seconds": 2.887428951,
+          "unattributed_seconds": 0.00075801
+        }
+      },
+      {
+        "batch": "cache-c1",
+        "miss_source_cold": {
+          "name": "miss_source_cold",
+          "start_ns": 1601615259732332,
+          "phases": [
+            {
+              "name": "copy_seal_hash",
+              "start_ns": 1601615259741687,
+              "completed": true,
+              "end_ns": 1601617636978738,
+              "seconds": 2.377237051
+            },
+            {
+              "name": "validation",
+              "start_ns": 1601617637234982,
+              "completed": true,
+              "end_ns": 1601617637421945,
+              "seconds": 0.000186963
+            },
+            {
+              "name": "share_extraction",
+              "start_ns": 1601617637428676,
+              "completed": true,
+              "end_ns": 1601617672741157,
+              "seconds": 0.035312481
+            },
+            {
+              "name": "virtiofsd_start",
+              "start_ns": 1601617672784196,
+              "completed": true,
+              "end_ns": 1601617724194144,
+              "seconds": 0.051409948
+            },
+            {
+              "name": "vmm_start",
+              "start_ns": 1601617724242730,
+              "completed": true,
+              "end_ns": 1601617776689237,
+              "seconds": 0.052446507
+            },
+            {
+              "name": "restore_config",
+              "start_ns": 1601617776737179,
+              "completed": true,
+              "end_ns": 1601617778661755,
+              "seconds": 0.001924576
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1601617778687421,
+              "completed": true,
+              "end_ns": 1601618168753496,
+              "seconds": 0.390066075
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1601618168890854,
+              "completed": true,
+              "end_ns": 1601618189817577,
+              "seconds": 0.020926723
+            },
+            {
+              "name": "repair",
+              "start_ns": 1601618189853242,
+              "completed": true,
+              "end_ns": 1601618247920423,
+              "seconds": 0.058067181
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1601618247954090,
+              "completed": true,
+              "end_ns": 1601618263831124,
+              "seconds": 0.015877034
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1601618263881226,
+              "completed": true,
+              "end_ns": 1601618407291414,
+              "seconds": 0.143410188
+            }
+          ],
+          "end_ns": 1601618407315214,
+          "completed": true,
+          "seconds": 3.147582882,
+          "unattributed_seconds": 0.000718155
+        },
+        "miss_source_warm": {
+          "name": "miss_source_warm",
+          "start_ns": 1601618778540474,
+          "phases": [
+            {
+              "name": "copy_seal_hash",
+              "start_ns": 1601618778550780,
+              "completed": true,
+              "end_ns": 1601620892455674,
+              "seconds": 2.113904894
+            },
+            {
+              "name": "validation",
+              "start_ns": 1601620892721940,
+              "completed": true,
+              "end_ns": 1601620892906894,
+              "seconds": 0.000184954
+            },
+            {
+              "name": "share_extraction",
+              "start_ns": 1601620892914108,
+              "completed": true,
+              "end_ns": 1601620926158390,
+              "seconds": 0.033244282
+            },
+            {
+              "name": "virtiofsd_start",
+              "start_ns": 1601620926203298,
+              "completed": true,
+              "end_ns": 1601620977742435,
+              "seconds": 0.051539137
+            },
+            {
+              "name": "vmm_start",
+              "start_ns": 1601620977783260,
+              "completed": true,
+              "end_ns": 1601621030194499,
+              "seconds": 0.052411239
+            },
+            {
+              "name": "restore_config",
+              "start_ns": 1601621030236055,
+              "completed": true,
+              "end_ns": 1601621032085808,
+              "seconds": 0.001849753
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1601621032111489,
+              "completed": true,
+              "end_ns": 1601621439361481,
+              "seconds": 0.407249992
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1601621439518846,
+              "completed": true,
+              "end_ns": 1601621462534139,
+              "seconds": 0.023015293
+            },
+            {
+              "name": "repair",
+              "start_ns": 1601621462567467,
+              "completed": true,
+              "end_ns": 1601621518852723,
+              "seconds": 0.056285256
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1601621518886905,
+              "completed": true,
+              "end_ns": 1601621532790009,
+              "seconds": 0.013903104
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1601621532841304,
+              "completed": true,
+              "end_ns": 1601621669643483,
+              "seconds": 0.136802179
+            }
+          ],
+          "end_ns": 1601621669670259,
+          "completed": true,
+          "seconds": 2.891129785,
+          "unattributed_seconds": 0.000739702
+        }
+      }
+    ],
+    "checkpoints": [
+      {
+        "batch": "cache-d2",
+        "seconds": 1.109182983
+      },
+      {
+        "batch": "cache-c1",
+        "seconds": 1.129836721
+      }
+    ],
+    "host_idle_percent": {
+      "count": 169,
+      "p50": 90.3584229390681,
+      "p95": 94.59336665152203,
+      "min": 76.50035421516041,
+      "max": 95.48213081591369
+    },
+    "unique_random_outputs": 200
+  },
+  "fc": {
+    "attempted": 140,
+    "accepted": 140,
+    "arms": {
+      "full-cold": {
+        "seconds": {
+          "count": 35,
+          "p50": 1.81075698,
+          "p95": 2.158999169,
+          "min": 1.561424858,
+          "max": 2.177999939
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 35,
+            "p50": 0.022197336,
+            "p95": 0.023039209,
+            "min": 0.020642807,
+            "max": 0.024140182
+          },
+          "cache_acquire": {
+            "count": 35,
+            "p50": 4.8964e-05,
+            "p95": 5.7423e-05,
+            "min": 4.3097e-05,
+            "max": 6.6015e-05
+          },
+          "disk_copy": {
+            "count": 35,
+            "p50": 0.068959608,
+            "p95": 0.076066298,
+            "min": 0.06252149,
+            "max": 0.079739832
+          },
+          "drive_patch": {
+            "count": 35,
+            "p50": 0.000995151,
+            "p95": 0.001130146,
+            "min": 0.000898851,
+            "max": 0.001271376
+          },
+          "first_sample": {
+            "count": 35,
+            "p50": 0.141567307,
+            "p95": 0.150758325,
+            "min": 0.132148403,
+            "max": 0.156807541
+          },
+          "repair": {
+            "count": 35,
+            "p50": 0.058300783,
+            "p95": 0.060769512,
+            "min": 0.054408524,
+            "max": 0.062744601
+          },
+          "thaw": {
+            "count": 35,
+            "p50": 0.01794102,
+            "p95": 0.018763656,
+            "min": 0.014880764,
+            "max": 0.019431034
+          },
+          "validation": {
+            "count": 35,
+            "p50": 1.425362348,
+            "p95": 1.789362501,
+            "min": 1.161583343,
+            "max": 1.808936516
+          },
+          "vm_state_load": {
+            "count": 35,
+            "p50": 0.024099669,
+            "p95": 0.027234458,
+            "min": 0.014175752,
+            "max": 0.031355051
+          },
+          "vmm_start": {
+            "count": 35,
+            "p50": 0.051907091,
+            "p95": 0.052201037,
+            "min": 0.05169007,
+            "max": 0.052243501
+          }
+        }
+      },
+      "full-warm": {
+        "seconds": {
+          "count": 35,
+          "p50": 1.181574053,
+          "p95": 1.219114848,
+          "min": 1.130555606,
+          "max": 1.251910344
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 35,
+            "p50": 0.022015118,
+            "p95": 0.024480097,
+            "min": 0.020132307,
+            "max": 0.024578989
+          },
+          "cache_acquire": {
+            "count": 35,
+            "p50": 4.1331e-05,
+            "p95": 5.2388e-05,
+            "min": 3.7595e-05,
+            "max": 6.3419e-05
+          },
+          "disk_copy": {
+            "count": 35,
+            "p50": 0.069086283,
+            "p95": 0.084577103,
+            "min": 0.062609178,
+            "max": 0.089210117
+          },
+          "drive_patch": {
+            "count": 35,
+            "p50": 0.001011649,
+            "p95": 0.001429305,
+            "min": 0.000899805,
+            "max": 0.001796312
+          },
+          "first_sample": {
+            "count": 35,
+            "p50": 0.137765748,
+            "p95": 0.146879769,
+            "min": 0.132293372,
+            "max": 0.146895186
+          },
+          "repair": {
+            "count": 35,
+            "p50": 0.057943783,
+            "p95": 0.060492946,
+            "min": 0.054076829,
+            "max": 0.143029773
+          },
+          "thaw": {
+            "count": 35,
+            "p50": 0.017620939,
+            "p95": 0.018556314,
+            "min": 0.010875337,
+            "max": 0.019512535
+          },
+          "validation": {
+            "count": 35,
+            "p50": 0.798007845,
+            "p95": 0.819312012,
+            "min": 0.766153215,
+            "max": 0.821866551
+          },
+          "vm_state_load": {
+            "count": 35,
+            "p50": 0.021419609,
+            "p95": 0.029363018,
+            "min": 0.017366207,
+            "max": 0.033712483
+          },
+          "vmm_start": {
+            "count": 35,
+            "p50": 0.051921174,
+            "p95": 0.052161007,
+            "min": 0.051706341,
+            "max": 0.052874957
+          }
+        }
+      },
+      "verity-cold": {
+        "seconds": {
+          "count": 35,
+          "p50": 0.852543341,
+          "p95": 1.0264448,
+          "min": 0.754953467,
+          "max": 1.033298481
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 35,
+            "p50": 0.185991759,
+            "p95": 0.231978236,
+            "min": 0.135763636,
+            "max": 0.236356297
+          },
+          "cache_acquire": {
+            "count": 35,
+            "p50": 4.7448e-05,
+            "p95": 6.1172e-05,
+            "min": 4.4636e-05,
+            "max": 7.0154e-05
+          },
+          "disk_copy": {
+            "count": 35,
+            "p50": 0.21250956,
+            "p95": 0.275972735,
+            "min": 0.178899982,
+            "max": 0.278106798
+          },
+          "drive_patch": {
+            "count": 35,
+            "p50": 0.001017495,
+            "p95": 0.001567747,
+            "min": 0.000825251,
+            "max": 0.001616754
+          },
+          "first_sample": {
+            "count": 35,
+            "p50": 0.213020884,
+            "p95": 0.25491233,
+            "min": 0.160817895,
+            "max": 0.286701008
+          },
+          "repair": {
+            "count": 35,
+            "p50": 0.112117826,
+            "p95": 0.169100862,
+            "min": 0.094898263,
+            "max": 0.184031246
+          },
+          "thaw": {
+            "count": 35,
+            "p50": 0.01768991,
+            "p95": 0.019571868,
+            "min": 0.014374777,
+            "max": 0.024598409
+          },
+          "validation": {
+            "count": 35,
+            "p50": 0.000159027,
+            "p95": 0.000249109,
+            "min": 0.000148952,
+            "max": 0.000336875
+          },
+          "vm_state_load": {
+            "count": 35,
+            "p50": 0.041347536,
+            "p95": 0.050992875,
+            "min": 0.030969476,
+            "max": 0.052952038
+          },
+          "vmm_start": {
+            "count": 35,
+            "p50": 0.052265069,
+            "p95": 0.052672681,
+            "min": 0.051813546,
+            "max": 0.071600561
+          }
+        }
+      },
+      "verity-warm": {
+        "seconds": {
+          "count": 35,
+          "p50": 0.372130787,
+          "p95": 0.401404565,
+          "min": 0.357901686,
+          "max": 0.406992922
+        },
+        "phases": {
+          "agent_connect": {
+            "count": 35,
+            "p50": 0.021983716,
+            "p95": 0.023036679,
+            "min": 0.019704926,
+            "max": 0.02349527
+          },
+          "cache_acquire": {
+            "count": 35,
+            "p50": 4.2076e-05,
+            "p95": 5.7107e-05,
+            "min": 3.8234e-05,
+            "max": 6.8657e-05
+          },
+          "disk_copy": {
+            "count": 35,
+            "p50": 0.060104059,
+            "p95": 0.075670952,
+            "min": 0.053052499,
+            "max": 0.098166051
+          },
+          "drive_patch": {
+            "count": 35,
+            "p50": 0.000996919,
+            "p95": 0.001409699,
+            "min": 0.000885963,
+            "max": 0.001427947
+          },
+          "first_sample": {
+            "count": 35,
+            "p50": 0.137380562,
+            "p95": 0.148343655,
+            "min": 0.133021835,
+            "max": 0.150336903
+          },
+          "repair": {
+            "count": 35,
+            "p50": 0.058175784,
+            "p95": 0.06087893,
+            "min": 0.054154585,
+            "max": 0.06327198
+          },
+          "thaw": {
+            "count": 35,
+            "p50": 0.017525692,
+            "p95": 0.018416067,
+            "min": 0.0154698,
+            "max": 0.01863193
+          },
+          "validation": {
+            "count": 35,
+            "p50": 0.000145535,
+            "p95": 0.000160381,
+            "min": 0.0001398,
+            "max": 0.0002378
+          },
+          "vm_state_load": {
+            "count": 35,
+            "p50": 0.021092131,
+            "p95": 0.029799891,
+            "min": 0.015614831,
+            "max": 0.029869411
+          },
+          "vmm_start": {
+            "count": 35,
+            "p50": 0.051786102,
+            "p95": 0.052181006,
+            "min": 0.051576784,
+            "max": 0.052298929
+          }
+        }
+      }
+    },
+    "excluded": [],
+    "misses": [
+      {
+        "batch": "cache-d2",
+        "miss_source_cold": {
+          "name": "miss_source_cold",
+          "start_ns": 1577434459086308,
+          "phases": [
+            {
+              "name": "copy_seal_hash",
+              "start_ns": 1577434459098233,
+              "completed": true,
+              "end_ns": 1577437070214437,
+              "seconds": 2.611116204
+            },
+            {
+              "name": "validation",
+              "start_ns": 1577437070491330,
+              "completed": true,
+              "end_ns": 1577437070760332,
+              "seconds": 0.000269002
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1577437070767525,
+              "completed": true,
+              "end_ns": 1577437136383582,
+              "seconds": 0.065616057
+            },
+            {
+              "name": "vmm_start",
+              "start_ns": 1577437136410013,
+              "completed": true,
+              "end_ns": 1577437188475691,
+              "seconds": 0.052065678
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1577437188521476,
+              "completed": true,
+              "end_ns": 1577437209678693,
+              "seconds": 0.021157217
+            },
+            {
+              "name": "drive_patch",
+              "start_ns": 1577437209707517,
+              "completed": true,
+              "end_ns": 1577437210710186,
+              "seconds": 0.001002669
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1577437210727250,
+              "completed": true,
+              "end_ns": 1577437231105124,
+              "seconds": 0.020377874
+            },
+            {
+              "name": "repair",
+              "start_ns": 1577437231134617,
+              "completed": true,
+              "end_ns": 1577437290883352,
+              "seconds": 0.059748735
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1577437290912232,
+              "completed": true,
+              "end_ns": 1577437309305089,
+              "seconds": 0.018392857
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1577437309333069,
+              "completed": true,
+              "end_ns": 1577437449515448,
+              "seconds": 0.140182379
+            }
+          ],
+          "end_ns": 1577437449552449,
+          "completed": true,
+          "seconds": 2.990466141,
+          "unattributed_seconds": 0.000537469
+        },
+        "miss_source_warm": {
+          "name": "miss_source_warm",
+          "start_ns": 1577437754107759,
+          "phases": [
+            {
+              "name": "copy_seal_hash",
+              "start_ns": 1577437754117226,
+              "completed": true,
+              "end_ns": 1577440297471682,
+              "seconds": 2.543354456
+            },
+            {
+              "name": "validation",
+              "start_ns": 1577440298482138,
+              "completed": true,
+              "end_ns": 1577440299199826,
+              "seconds": 0.000717688
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1577440299219714,
+              "completed": true,
+              "end_ns": 1577440413757003,
+              "seconds": 0.114537289
+            },
+            {
+              "name": "vmm_start",
+              "start_ns": 1577440413787001,
+              "completed": true,
+              "end_ns": 1577440465709969,
+              "seconds": 0.051922968
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1577440465761301,
+              "completed": true,
+              "end_ns": 1577440487787068,
+              "seconds": 0.022025767
+            },
+            {
+              "name": "drive_patch",
+              "start_ns": 1577440487817793,
+              "completed": true,
+              "end_ns": 1577440488864000,
+              "seconds": 0.001046207
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1577440488880732,
+              "completed": true,
+              "end_ns": 1577440508516126,
+              "seconds": 0.019635394
+            },
+            {
+              "name": "repair",
+              "start_ns": 1577440508548622,
+              "completed": true,
+              "end_ns": 1577440566625961,
+              "seconds": 0.058077339
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1577440566657099,
+              "completed": true,
+              "end_ns": 1577440583463004,
+              "seconds": 0.016805905
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1577440583492089,
+              "completed": true,
+              "end_ns": 1577440720635747,
+              "seconds": 0.137143658
+            }
+          ],
+          "end_ns": 1577440720667319,
+          "completed": true,
+          "seconds": 2.96655956,
+          "unattributed_seconds": 0.001292889
+        }
+      }
+    ],
+    "checkpoints": [
+      {
+        "batch": "cache-d2",
+        "seconds": 1.485306626
+      }
+    ],
+    "host_idle_percent": {
+      "count": 140,
+      "p50": 90.77407000176115,
+      "p95": 94.7117675083373,
+      "min": 70.06882413237663,
+      "max": 95.34662867996201
+    },
+    "unique_random_outputs": 140
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "series": [
+    "chc35"
+  ],
+  "cache": "cold-entry",
+  "disk_sha256": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06",
+  "attempted": 35,
+  "accepted": 35,
+  "paired_rounds": 0,
+  "excluded": [],
+  "backends": {
+    "ch": {
+      "accepted": 35,
+      "checkpoint_seconds": {
+        "count": 35,
+        "p50": 5.21489207,
+        "p95": 5.454052473,
+        "min": 5.076131481,
+        "max": 5.642476789
+      },
+      "first_response_seconds": {
+        "count": 35,
+        "p50": 3.840399572,
+        "p95": 4.177117833,
+        "min": 3.711609037,
+        "max": 5.069606569
+      },
+      "resume_total_seconds": {
+        "count": 35,
+        "p50": 5.118069453,
+        "p95": 5.422025281,
+        "min": 4.943349687,
+        "max": 6.539735586
+      },
+      "full_check_seconds": {
+        "count": 35,
+        "p50": 1.273244354,
+        "p95": 1.470044269,
+        "min": 1.213137533,
+        "max": 1.481458512
+      },
+      "agent_connect_seconds": {
+        "count": 35,
+        "p50": 0.016936427,
+        "p95": 0.019351925,
+        "min": 0.015136047,
+        "max": 0.023180412
+      },
+      "disk_copy_seconds": {
+        "count": 35,
+        "p50": 0.761440826,
+        "p95": 0.872793339,
+        "min": 0.715382115,
+        "max": 0.877807875
+      },
+      "snapshot_allocated_bytes": {
+        "count": 35,
+        "p50": 2164506624,
+        "p95": 2164506624,
+        "min": 2164506624,
+        "max": 2164506624
+      },
+      "memory_peak_bytes": {
+        "count": 35,
+        "p50": 4877115392,
+        "p95": 5446606848,
+        "min": 4865376256,
+        "max": 7036755968
+      },
+      "host_idle_percent": {
+        "count": 35,
+        "p50": 84.12716215542595,
+        "p95": 85.40391479710836,
+        "min": 82.59171464047861,
+        "max": 85.72472072843595
+      }
+    }
+  },
+  "qemu_first_response_migration_status": {},
+  "qemu_first_rpc": {
+    "failed_attempts": 0,
+    "runs_with_retry": 0,
+    "timeout_runs": 0
+  },
+  "paired_qemu_minus_fc": {
+    "checkpoint_seconds": null,
+    "first_response_seconds": null,
+    "resume_total_seconds": null,
+    "full_check_seconds": null,
+    "agent_connect_seconds": null,
+    "disk_copy_seconds": null,
+    "snapshot_allocated_bytes": null,
+    "memory_peak_bytes": null,
+    "host_idle_percent": null
+  }
+}
