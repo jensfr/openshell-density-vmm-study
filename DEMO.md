@@ -264,3 +264,17 @@ strace located disk-cache invalidation inside `cont`. The follow-up uses
 `QEMU_PRIVATE_DISK_CACHE=1` in the isolated `runner-cached` directory.
 The earlier demo commands keep their recorded binary and cache policy.
 Do not apply `drop-cache=false` to a mutable disk shared with another writer.
+
+To reproduce one pair with the latest cache setting, use a new name after
+the setup above:
+
+```sh
+sudo env QEMU_PRIVATE_DISK_CACHE=1 unshare --mount --propagation private bash \
+  "$root/resume-trace-20261126/runner-cached/run-matched-fast-kata.sh" \
+  "$root" democ1 1 cold-entry "$disk" 0 1 \
+  vsock-reset-gate-20261126/build/qemu-system-x86_64
+```
+
+Read `democ1/r01qemu/result.json` and `democ1/r01fc/result.json` for checkpoint
+and first/full-response times. Both drivers still use their recorded device
+and guest flush policies. See [Lessons learned](LESSONS-LEARNED.md).

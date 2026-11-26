@@ -43,7 +43,7 @@ for release, security response and support if CH became the product default.
 | Demand-paged restore tested here | Yes, Fast Snapshot Load from QEMU master | Yes, File and a private Uffd pager | No qualified OnDemand test |
 | Tested RAM load policy | Faults plus background load of remaining RAM | File mapping faults pages as used | Copy loads RAM before the first response |
 | Red Hat ownership today | Existing QEMU product and team | New support commitment needed | New support commitment needed |
-| Main engineering issue | Qualify the private reset gate, Fast Snapshot Load and private disk-cache policy | Block storage contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
+| Main engineering issue | Qualify the private reset gate, Fast Snapshot Load and private disk-cache policy | Block storage and guest flush contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
 
 QEMU and Firecracker ran in 30 warm and 30 cold pairs for the latest test.
 All 60 QEMU restores answered the first RPC without a retry or priming.

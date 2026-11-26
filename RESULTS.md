@@ -225,30 +225,40 @@ CH was not rerun here; its earlier Copy series remains a separate control.
 
 ## Resume API profile and private disk cache
 
-An unprofiled ten-pair warm control measured QEMU `cont` at 180 ms median,
-versus 1 ms for Firecracker's resume request. QEMU trace points and host
-strace then placed 190.672 ms in two `POSIX_FADV_DONTNEED` calls during block
-activation. With the existing `drop-cache=false` file option, both calls
-disappeared. This setting requires an unchanged base and private writable
-disk files with no external writer.
+A ten-pair warm control measured QEMU `cont` at 180 ms median, versus 1 ms
+for Firecracker's resume request. QEMU traces and host strace placed
+190.672 ms in two `POSIX_FADV_DONTNEED` calls during block activation.
+With `drop-cache=false`, both calls disappeared. This existing file option
+requires an unchanged base and private writable disks with no external writer.
 
-The unprofiled follow-up used five alternating pairs per condition. Every
-run passed, with no QEMU first-RPC retries. Seconds, median / p95:
+The 30-pair warm repeat accepted all 60 runs. The cold repeat needed one
+extra pair because one Firecracker run failed the host-idle gate. All 122
+lifecycles passed; 121 met the performance filter. The table uses the 120
+runs in complete accepted pairs and keeps the unpaired QEMU result separate.
+No QEMU first agent RPC retried. Seconds, median / p95:
 
-| Cache | Backend | First checked response | Resume API |
-|---|---|---:|---:|
-| Warm | QEMU, private disk cache | 0.581 / 0.603 | 0.024811 / 0.025495 |
-| Warm | Firecracker File | 0.452 / 0.463 | 0.001021 / 0.001088 |
-| Cold entry | QEMU, private disk cache | 1.332 / 1.407 | 0.023226 / 0.026735 |
-| Cold entry | Firecracker File | 1.435 / 1.497 | 0.001000 / 0.001730 |
+| Cache | Backend | Durable checkpoint | First checked response | Full 1 GiB response |
+|---|---|---:|---:|---:|
+| Warm | QEMU, private disk cache | 5.213 / 5.370 | 0.585 / 0.614 | 2.814 / 2.925 |
+| Warm | Firecracker File | 5.200 / 5.296 | 0.455 / 0.498 | 2.391 / 2.468 |
+| Cold entry | QEMU, private disk cache | 5.074 / 5.333 | 1.382 / 1.577 | 3.809 / 4.007 |
+| Cold entry | Firecracker File | 5.220 / 5.384 | 1.452 / 1.616 | 4.505 / 4.696 |
 
-QEMU still has a warm gap. The small cold sample does not establish a winner.
-Durable checkpoints remain around five seconds. Another checkpoint after
-changing 64 MiB and two independent clones passed full-state and private-disk
-checks. See [the profile report](RESUME-PROFILE.md) for attribution, storage
-conditions and reproduction. These 40 unprofiled control/pilot runs and two
-diagnostic profiles are in [separate data](data/resume-profile.json), outside
-the main 1,553-record dataset. CH was not rerun.
+QEMU's median resume API was 20 ms warm and 22 ms cold. Firecracker's was
+about 1 ms in both. QEMU still has a warm gap. Cold p95 values are close;
+this does not settle device cost, guest flush semantics or memory density.
+QEMU has more configured devices. A separate API check confirmed Firecracker's
+default `cache_type=Unsafe`; an explicit Writeback control is still needed.
+Checkpoint files are explicitly synced and sealed in both existing paths.
+CH was not rerun.
+
+Another checkpoint after changing 64 MiB and two independent clones passed
+full-state and private-disk checks. The [profile report](RESUME-PROFILE.md)
+records attribution, cache conditions, exclusions and reproduction. The
+[separate dataset](data/resume-profile.json) contains all 162 unprofiled
+control/pilot/validation runs, including the one excluded run, plus two
+diagnostic profiles and the configuration check. The main 1,553-record
+`runs.jsonl` dataset remains unchanged.
 
 ## Verified cache and repeated Diff
 

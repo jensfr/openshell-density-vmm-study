@@ -5,7 +5,7 @@ Private experiment, 26 November 2026. This continues the
 
 ## Question and method
 
-A slow QMP `cont` reply does not explain why QEMU is slower than Firecracker.
+A slow QMP `cont` reply alone does not identify the cause of the delay.
 The runner now measures both resume requests separately from the first agent
 RPC. QEMU sends `cont`; Firecracker loads with `resume_vm=false`, patches the
 private disk path, then sends `PATCH /vm {"state":"Resumed"}`.
@@ -77,6 +77,16 @@ external writer. A product implementation must enforce those file-lifetime
 and immutability conditions. This is an existing QEMU option, separate from
 the experimental vsock reset-gate patch.
 
+This is the host Linux page cache, shared by file inode and offset across
+processes. It is not a per-process or per-CPU cache. A bind mount of the same
+file shares that cache; a new file copy has its own inode. Cgroups account for
+pages but do not create private page caches. Linux can still reclaim these
+pages with `drop-cache=false`. Guest fsync and checkpoint sealing remain active.
+The unsafe case is a destination that retains old cached data while another
+host changes the same shared disk. Ordinary buffered writes to the same inode
+on one host normally share a coherent cache; another process alone does not
+imply stale pages. The prototype excludes external writers entirely.
+
 In the successful controlled profile `rsc01`, both cache-discard calls
 disappeared. Block activation took 1.341 ms. The profiled resume API call
 fell from 258.241 ms to 72.221 ms. Remaining device-notification and tracing
@@ -107,6 +117,14 @@ resume API fell from 180 ms to 25 ms and the first response from 0.742 s to
 0.581 s. Firecracker's median first response stayed at about 0.452 s. There
 is still a warm-restore gap after removing the cache-discard work.
 
+The configurations also differ in devices. QEMU starts a virtio NIC, balloon
+and virtio console. The Firecracker runner configures block, vsock and
+entropy devices, with no NIC or balloon. Neither test sends workload network
+traffic. The remaining gap includes process startup, migration setup and
+device setup; it cannot be assigned to an intrinsic VMM cost. After the
+repeat, compare profiles with a NIC on both backends and record the remaining
+device differences. Keep this as a separate experiment with new snapshots.
+
 `resume-trace-20261126/life-cache` used the normal guest and the same cache
 setting with cold-entry snapshots. Restore, another checkpoint after changing
 64 MiB, and two independent clones passed. The test checked full 1 GiB RAM
@@ -132,14 +150,56 @@ Seconds, median / p95:
 
 These five pairs show that the new setting also works with cold snapshot
 files in this test. They do not establish a cold-performance advantage.
-Both VMMs still exceed one second at the first-response boundary. Repeat
-30 warm and 30 cold pairs before replacing the published headline results.
+Both VMMs still exceed one second at the first-response boundary. The larger
+validation below supersedes the pilot values for comparison.
 
 The three restores in `life-cache` each have one successful
 `GetGuestDetails` attempt, with no failed attempt. That check permits retries;
 the log confirms none occurred. Time repair and entropy reseeding RPCs also
 returned successfully. This does not qualify clone identity or transport
 isolation for production.
+
+## Thirty-pair warm and cold validation
+
+`rcw30` completed 30 warm pairs. All 60 runs passed the host-idle gate.
+`rcc30` completed 30 cold pairs functionally, but its sixth Firecracker run
+failed the 70% host-idle gate. `rcc31` supplied one more valid cold pair.
+The cold comparison uses only the 30 complete accepted pairs. The unpaired
+accepted QEMU run stays in the data but is absent from this table. Across
+both conditions, 122 lifecycles passed, 121 met the performance filter and
+120 form the paired comparison. No QEMU first agent RPC retried in any of
+these runs. Guest assets, binaries and cache profiles match the pilots.
+
+Seconds, median / p95, 30 complete pairs per condition:
+
+| Cache | Backend | Durable checkpoint | First checked response | Full 1 GiB checked response |
+|---|---|---:|---:|---:|
+| Warm | QEMU, private disk cache | 5.213 / 5.370 | 0.585 / 0.614 | 2.814 / 2.925 |
+| Warm | Firecracker File | 5.200 / 5.296 | 0.455 / 0.498 | 2.391 / 2.468 |
+| Cold entry | QEMU, private disk cache | 5.074 / 5.333 | 1.382 / 1.577 | 3.809 / 4.007 |
+| Cold entry | Firecracker File | 5.220 / 5.384 | 1.452 / 1.616 | 4.505 / 4.696 |
+
+QEMU's resume API took 20.424 / 26.451 ms warm and 21.556 / 27.371 ms cold.
+Firecracker's request took 0.996 / 1.967 ms warm and 1.047 / 1.818 ms cold.
+The warm paired first-response gap remains. Cold first-response p95 values
+are close, while QEMU finishes the full cold read sooner in this profile.
+This does not establish equal memory density, device cost or guest flush
+semantics. CH was not rerun.
+
+## Firecracker cache controls
+
+Neither of the two Firecracker syscall traces (`rst05`, `rsc01`) contains a
+`fadvise64` call from state load through agent reconnection. The tested
+Firecracker path therefore retains the disk cache that QEMU normally drops.
+
+A configuration-only API check of the same Firecracker binary returned
+`cache_type=Unsafe` when the option was omitted, as it is in the benchmark.
+Setting `cache_type=Writeback` returned `Writeback`. This check did not boot
+a guest. The cache type controls guest flush support, separately from
+restore-time cache invalidation. The benchmark explicitly syncs and seals
+checkpoint files after source teardown, but it does not establish matching
+running-guest fsync behavior. Add a Writeback control and match essential
+devices before drawing a product-level backend conclusion.
 
 ## Reproduce the profile
 
@@ -163,12 +223,13 @@ Analyze the saved QEMU run locally:
 python3 tools/qemu-prototype/analyze_resume_profile.py PATH/TO/SERIES/r01qemu
 ```
 
-The diagnostic helpers live in `tools/qemu-prototype` in the private prototype
-working tree. The host commands require that prepared test environment.
-The trace patch is included here; raw logs are backed up on the laptop.
-Machine-readable controls, pilots and parsed profiles are in
-[`data/resume-profile.json`](data/resume-profile.json).
+Machine-readable controls, pilots and validation runs are in
+[`data/resume-profile.json`](data/resume-profile.json). It includes all
+162 attempts, the host-idle exclusion, selected pairs and the cache-policy
+check. The helpers live in `tools/qemu-prototype` in the private prototype
+working tree; host commands require that prepared environment.
 
-The next gates are a 30-pair repeat, memory after a small request and idle
-time, lifecycle/isolation qualification, durable-suspend attribution and
-a private OpenShell density slice. See [Decision](DECISION.md).
+The next gates are device/guest-flush controls, memory after a small request
+and idle time, lifecycle/isolation qualification, durable-suspend attribution
+and a private OpenShell density slice. See [Decision](DECISION.md) and
+[Lessons learned](LESSONS-LEARNED.md).

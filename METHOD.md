@@ -97,6 +97,22 @@ claims. The profiled interval starts before state loading and ends after
 agent reconnect. No host-wide tracing setting changed. These records remain
 separate from the 30-pair headline.
 
+The private-cache repeat added 30 warm pairs and 31 attempted cold pairs.
+One cold Firecracker run failed the host-idle gate. The latest headline uses
+30 complete accepted pairs per condition. It excludes the accepted partner
+of that one filtered run from the paired comparison. All attempts remain in
+`data/resume-profile.json`; `paired_comparisons` lists the selected records.
+The tested Firecracker API defaults to `cache_type=Unsafe` when omitted.
+Both runners sync and seal checkpoint files, but matching guest flush
+semantics needs a separate Writeback control.
+
+The device profiles differ too. QEMU has a virtio NIC, balloon and virtio
+console. The Firecracker runner creates block, vsock and entropy devices,
+with no NIC or balloon. Neither workload uses network traffic. These values
+compare the configured restore paths; they do not isolate an intrinsic VMM
+startup cost. A follow-up needs a NIC on both backends and an explicit device
+list before sizing a networked OpenShell worker.
+
 ## Earlier tests
 
 The 512 MiB matched OCI series used 64 MiB retained workload data. It used

@@ -223,3 +223,11 @@ found the wait. Guest tracing then showed a restore reset closing a newly
 created connection. A retry answered in milliseconds. Separate restore
 cost from reconnect failures before attributing a tail to the hypervisor's
 RAM-loading speed.
+
+## Follow-up: time inside the resume call
+
+After removing the observed RPC retry, a separate [resume profile](RESUME-PROFILE.md)
+found disk-cache invalidation inside QEMU’s `cont`. The existing `drop-cache`
+option avoids that work for the prototype’s unchanged base and private disk
+copies. It is separate from the reset-gate patch and requires a storage
+contract that excludes external writers.
