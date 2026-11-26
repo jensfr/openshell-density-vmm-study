@@ -35,7 +35,7 @@ def p95(values):
 
 def main():
     runs = [json.loads(line) for line in (ROOT / "runs.jsonl").read_text().splitlines()]
-    assert len(runs) == 1363
+    assert len(runs) == 1433
     assert len({(run["series"], run["backend"], run["run"]) for run in runs}) == len(runs)
     assert all(run["status"] == 0 for run in runs)
     groups = {
@@ -44,6 +44,7 @@ def main():
         "matched-fast-ch-warm.json": ("chw35",),
         "matched-fast-ch-cold.json": ("chc35",),
         "qemu-prime-cold.json": ("prm35b",),
+        "qemu-early-full-cold.json": ("efr35",),
     }
     for name, series in groups.items():
         aggregate = read(name)
@@ -54,7 +55,10 @@ def main():
         for backend, stats in aggregate["backends"].items():
             matching = [run for run in accepted if run["backend"] == backend]
             assert len(matching) == stats["accepted"]
-            for field in ("checkpoint_seconds", "first_response_seconds"):
+            fields = ("checkpoint_seconds", "first_response_seconds", "full_response_seconds") \
+                if name == "qemu-early-full-cold.json" else \
+                ("checkpoint_seconds", "first_response_seconds")
+            for field in fields:
                 assert abs(p95([run[field] for run in matching]) - stats[field]["p95"]) < 1e-8
 
     for name, series in (("matched-small-oci.json", "kata-series-match30a"),
@@ -132,12 +136,25 @@ def main():
     assert not any(not attempt["success"] and attempt["seconds"] >= 1.9
                    for run in primed for attempt in run["first_agent_rpc"])
 
+    early = [run for run in runs if run["series"] == "efr35"]
+    assert len(early) == 70 and all(run["accepted"] for run in early)
+    assert all(run["first_response_seconds"] < run["full_response_seconds"]
+               for run in early)
+    assert all(len(run["vsock_prime"]) == 1 and run["vsock_prime"][0]["success"]
+               for run in early if run["backend"] == "qemu")
+    for run in early:
+        if run["backend"] == "qemu":
+            resume = next(op for op in run["operations"] if op["name"] == "resume")
+            phases = [phase["name"] for phase in resume["phases"]]
+            assert phases.index("full_ram_check") < phases.index("background_ram_load")
+
     excluded = Counter(run["excluded"] for run in runs if not run["accepted"])
     print(f"Checked {len(runs)} runs; {sum(run['accepted'] for run in runs)} accepted; "
           f"exclusions: {dict(excluded)}")
     print(f"Cold QEMU first RPC: {len(timed_out)} two-second timeouts, "
           f"{len(answered)} without that timeout")
     print("Primed cold QEMU first RPC: 0 two-second timeouts in 35 runs")
+    print("Direct full read: 35 cold QEMU/Firecracker pairs checked")
 
 
 if __name__ == "__main__":

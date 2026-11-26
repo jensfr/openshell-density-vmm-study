@@ -27,7 +27,7 @@ STATUS_SERIES = (
     "kata-series-match30a", "kata-series-oci30a",
     "qemu-migration-qm30b",
     "diff-w30b", "diff-c30b", "diff-lw30", "diff-lc30",
-    "diff-fp30c", "diff-fp3c",
+    "diff-fp30c", "diff-fp3c", "prm35b", "efr35",
 )
 CACHE_SERIES = ("cache-d2", "cache-c1")
 NAME = re.compile(r"[A-Za-z0-9_.-]+\Z")
@@ -90,7 +90,7 @@ def status_run(series, entry):
                memory_peak_bytes=max((sample.get("cgroup", {}).get("memory_peak_bytes", 0)
                                       for sample in samples), default=0),
                operations=operations(report.get("operations", [])))
-    for field in ("checkpoint_seconds", "first_response_seconds"):
+    for field in ("checkpoint_seconds", "first_response_seconds", "full_response_seconds"):
         if field in result:
             run[field] = result[field]
     if status:
@@ -105,7 +105,7 @@ def status_run(series, entry):
              for item in run["operations"]):
         run["excluded"] = "operation incomplete"
     run["accepted"] = "excluded" not in run
-    if series in ("fmw30", "fmw05", "fmc35") and run["backend"] == "qemu":
+    if series in ("fmw30", "fmw05", "fmc35", "prm35b", "efr35") and run["backend"] == "qemu":
         attempts_file = directory / "resumed" / "probe-timings.jsonl"
         if attempts_file.is_file():
             attempts = [json.loads(line) for line in attempts_file.read_text().splitlines()]
@@ -114,6 +114,11 @@ def status_run(series, entry):
                 for attempt in attempts
                 if attempt.get("mode") == "rpc" and attempt.get("method") == "GetGuestDetails"
             ]
+            if series in ("prm35b", "efr35"):
+                run["vsock_prime"] = [
+                    {"seconds": attempt["seconds"], "success": attempt["success"]}
+                    for attempt in attempts if attempt.get("mode") == "connect-only"
+                ]
     return run
 
 
