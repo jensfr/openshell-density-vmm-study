@@ -1,2 +1,83 @@
-# openshell-density-vmm-study
-Private QEMU, Firecracker and Cloud Hypervisor suspend/resume test data and reports for OpenShell density.
+# OpenShell density: VM suspend and resume study
+
+Private research report, 26 November 2026. This repository is a record of
+local experiments on QEMU, Firecracker and Cloud Hypervisor (CH). It is not a
+release of an OpenShell backend.
+
+## Decision in one page
+
+Use **QEMU as the first Red Hat engineering candidate** for an OpenShell
+density worker. Keep **Firecracker in the same prototype as the latency
+challenger**. Keep CH as the control and as Agent Substrate's existing backend.
+Do not pick a supported product backend from these timings alone. None of the
+three passed a sub-second p95 for both a durable first checkpoint and a cold
+first response with the 1 GiB workload. The next decision requires a real
+OpenShell resume request and an agent action, plus isolation and recovery tests.
+
+QEMU has a Red Hat product and team. That lowers the cost of owning updates,
+security fixes and support. Firecracker gave the fastest first response in
+the latest cold test. That result gives it a clear place in the prototype.
+The cold QEMU path has a repeatable two-second agent-connection stall that
+needs a trace before any latency promise. CH v53 was tested with `Copy`
+restore. Its `OnDemand` mode was not qualified in this study.
+
+## Headline result
+
+One host, one vCPU, 1.5 GiB VM RAM, 1 GiB of nonzero OCI workload RAM, one
+512 MiB OCI disk and the same Kata kernel and Rust agent. Each entry is p95
+in seconds. QEMU used Fast Snapshot Load, Firecracker used `File`, and CH
+used `Copy`. There were 34 accepted warm QEMU/Firecracker pairs, 35 cold
+pairs and 35 CH runs per cache condition.
+
+| Snapshot files | Backend | Durable checkpoint | First 64 KiB response | Resume through full 1 GiB check |
+|---|---|---:|---:|---:|
+| Warm | QEMU | 5.416 | 0.830 | 3.663 |
+| Warm | Firecracker | 5.617 | 0.473 | 2.467 |
+| Warm | CH Copy | 5.405 | 1.712 | 3.007 |
+| Cold entry | QEMU | 5.353 | 3.563 | 6.045 |
+| Cold entry | Firecracker | 5.607 | 1.586 | 4.669 |
+| Cold entry | CH Copy | 5.454 | 4.177 | 5.422 |
+
+The checkpoint timer includes workload freeze, VM save, source teardown,
+private writable-disk capture, sync, fs-verity sealing and publication. The
+first-response timer includes a fresh VMM, private disk copy, agent reconnect,
+guest clock and entropy repair, thaw and the 64 KiB check. These timers do
+not include OpenShell, a Kata shim, CRI, a network request, cross-node
+transfer or an agent tool call. All three paths used a real VMM and Kata
+container. The host remained active with OpenShift services.
+
+QEMU and Firecracker ran in rotated order. CH ran afterward. QEMU used kernel
+AF_VSOCK; CH and Firecracker used hybrid sockets. The numbers compare the
+tested backend configurations, not identical device stacks. The sample size
+is too small to claim production tail latency.
+
+## What is in this repository
+
+- [Method](METHOD.md): hardware, workload, timer boundaries, cache controls
+  and comparison limits.
+- [Results](RESULTS.md): the useful test sequence, measurements, functional
+  checks and failures.
+- [Decision](DECISION.md): Red Hat product tradeoffs and the next selection
+  gates.
+- [OpenShell path](PRODUCT.md): one product with standard and density
+  execution profiles, plus the work needed to ship memory-preserving resume.
+- [Data](data/README.md): machine-readable aggregates behind the tables.
+
+The `data` directory contains host-side timing and resource aggregates. It
+does not contain VM RAM, guest disks, credentials or raw guest logs. Earlier
+one-off screening runs appear in the reports with their sample counts. They
+must not be mixed with the matched 30- and 35-run series.
+
+## What has been proved
+
+The harness booted real VMs, ran OCI containers through the Rust kata-agent,
+froze them, destroyed the source VMM, restored in a fresh process, checked
+state, checkpointed again and restored independent clones. On the tested
+amd64 host, QEMU local-mode vsock passed its isolation matrix. An earlier
+global-mode route reached a host canary, so host support must be checked
+before a worker starts a VM.
+
+This does not prove an OpenShell product path. No test drove `ResumeSandbox`,
+Kubernetes placement, Agent Sandbox, the Kata shim, a real agent action or
+traffic admission. Cross-node restore, power-loss recovery, durable volume
+consistency and multi-tenant confinement remain open.
