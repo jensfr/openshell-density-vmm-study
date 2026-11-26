@@ -147,3 +147,17 @@ memory summaries. These records are separate from the earlier 1,553 and
 162-record datasets. The [report](../MATCHED-DEVICES.md) explains the method,
 results and limits. Raw code, commands, logs and sampler setup failures are
 backed up on the laptop; guest RAM and disk images are not published.
+
+## Deferred QEMU loading pilot
+
+`deferred-load.json` contains four separate lifecycles: warm/cold snapshot
+files with deferred/normal background RAM loading. Each lifecycle restores
+four times and performs two full RAM validations through growing prefixes.
+A private QEMU patch and a newer probe are used in both modes. These records
+are separate from the earlier latency and memory datasets.
+
+Run `python3 data/check_deferred_load.py` from the repository root to check
+the exported counters. The raw exporter checked RAM hashes, cache state,
+matched devices, guest assets and zero memory-limit/swap events. The raw
+archives and exact runner versions are backed up on the laptop. The
+[report](../DEFERRED-LOAD.md) explains timers and limitations.

@@ -1,0 +1,1410 @@
+{
+  "format": 1,
+  "scope": "private QEMU deferred-load lifecycle proof; not capacity",
+  "runs": [
+    {
+      "run": "r01",
+      "mode": "deferred",
+      "cache": "warm",
+      "lifecycle": "passed",
+      "host_idle_percent": 86.41307061032792,
+      "full_read_method": "verified growing prefixes",
+      "runner_memory_max_bytes": 17179869184,
+      "runner_peak_memory_bytes": 11963486208,
+      "memory_limit_events": 0,
+      "swap": false,
+      "assets_sha256": {
+        "qemu": "439c0eb1c323f12a0364d5ad4e224a4472a0960f27c8e7a2cef560d0cb89a9c8",
+        "disk": "d4ef10c37eae7f964865e24e9adc3b7414f9ae5ad50a0cbb5b21f3663d23154a",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "64bbb05346aefed971eb8362b352871025a02c11b0516e2635e23f007f2726e2"
+      },
+      "restores": {
+        "resumed": {
+          "first_response_seconds": 0.68370817,
+          "full_check_seconds": null,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.002860751,
+              "collection_seconds": 0.094086575,
+              "vmm_pss_kib": 37152,
+              "vmm_anon_pss_kib": 23504,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 5119705088,
+              "cgroup_anon_bytes": 43487232,
+              "cgroup_file_bytes": 5012840448,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.298396897,
+              "collection_seconds": 0.093869238,
+              "vmm_pss_kib": 37468,
+              "vmm_anon_pss_kib": 23820,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 5119680512,
+              "cgroup_anon_bytes": 44265472,
+              "cgroup_file_bytes": 5012848640,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.045643816,
+              "collection_seconds": 0.09503905,
+              "vmm_pss_kib": 38172,
+              "vmm_anon_pss_kib": 24524,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 5120483328,
+              "cgroup_anon_bytes": 44990464,
+              "cgroup_file_bytes": 5012856832,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.003990247,
+              "collection_seconds": 0.097263593,
+              "vmm_pss_kib": 41640,
+              "vmm_anon_pss_kib": 27992,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 5124255744,
+              "cgroup_anon_bytes": 48541696,
+              "cgroup_file_bytes": 5012865024,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.033460629,
+              "collection_seconds": 0.097706181,
+              "vmm_pss_kib": 49536,
+              "vmm_anon_pss_kib": 35888,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 5132173312,
+              "cgroup_anon_bytes": 56709120,
+              "cgroup_file_bytes": 5012873216,
+              "snapshot_resident_bytes": 2149679104
+            }
+          ],
+          "prefix_reads": []
+        },
+        "generation-2": {
+          "first_response_seconds": 0.691209342,
+          "full_check_seconds": 19.80055387,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.003048807,
+              "collection_seconds": 0.072457494,
+              "vmm_pss_kib": 36132,
+              "vmm_anon_pss_kib": 22652,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 9664897024,
+              "cgroup_anon_bytes": 43569152,
+              "cgroup_file_bytes": 9498484736,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.276904016,
+              "collection_seconds": 0.071424885,
+              "vmm_pss_kib": 36500,
+              "vmm_anon_pss_kib": 23020,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 9664262144,
+              "cgroup_anon_bytes": 43892736,
+              "cgroup_file_bytes": 9498492928,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.051365056,
+              "collection_seconds": 0.067738051,
+              "vmm_pss_kib": 37148,
+              "vmm_anon_pss_kib": 23668,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 9664991232,
+              "cgroup_anon_bytes": 44560384,
+              "cgroup_file_bytes": 9498501120,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.033537071,
+              "collection_seconds": 0.076403562,
+              "vmm_pss_kib": 40628,
+              "vmm_anon_pss_kib": 27148,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 9668288512,
+              "cgroup_anon_bytes": 48091136,
+              "cgroup_file_bytes": 9498509312,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.046402407,
+              "collection_seconds": 0.06856751,
+              "vmm_pss_kib": 48840,
+              "vmm_anon_pss_kib": 35360,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 9676603392,
+              "cgroup_anon_bytes": 56582144,
+              "cgroup_file_bytes": 9498517504,
+              "snapshot_resident_bytes": 2149679104
+            }
+          ],
+          "prefix_reads": [
+            {
+              "prefix_mib": 64,
+              "seconds": 1.214419365
+            },
+            {
+              "prefix_mib": 128,
+              "seconds": 1.182123243
+            },
+            {
+              "prefix_mib": 256,
+              "seconds": 2.339545337
+            },
+            {
+              "prefix_mib": 512,
+              "seconds": 4.526158607
+            },
+            {
+              "prefix_mib": 768,
+              "seconds": 4.931406351
+            },
+            {
+              "prefix_mib": 1024,
+              "seconds": 5.60146835
+            }
+          ]
+        },
+        "terminated": {
+          "first_response_seconds": 0.649022148,
+          "full_check_seconds": null,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.002576431,
+              "collection_seconds": 0.099500472,
+              "vmm_pss_kib": 37168,
+              "vmm_anon_pss_kib": 23480,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10203414528,
+              "cgroup_anon_bytes": 43892736,
+              "cgroup_file_bytes": 10035531776,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.253425958,
+              "collection_seconds": 0.09636071,
+              "vmm_pss_kib": 37456,
+              "vmm_anon_pss_kib": 23768,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10203013120,
+              "cgroup_anon_bytes": 44638208,
+              "cgroup_file_bytes": 10035539968,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.002779568,
+              "collection_seconds": 0.093562214,
+              "vmm_pss_kib": 38152,
+              "vmm_anon_pss_kib": 24464,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10203963392,
+              "cgroup_anon_bytes": 45346816,
+              "cgroup_file_bytes": 10035548160,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.010322636,
+              "collection_seconds": 0.108336373,
+              "vmm_pss_kib": 41656,
+              "vmm_anon_pss_kib": 27968,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10207436800,
+              "cgroup_anon_bytes": 48926720,
+              "cgroup_file_bytes": 10035556352,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.003027576,
+              "collection_seconds": 0.098528775,
+              "vmm_pss_kib": 49600,
+              "vmm_anon_pss_kib": 35912,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10215759872,
+              "cgroup_anon_bytes": 57147392,
+              "cgroup_file_bytes": 10035564544,
+              "snapshot_resident_bytes": 2149679104
+            }
+          ],
+          "prefix_reads": []
+        },
+        "retry": {
+          "first_response_seconds": 0.682106774,
+          "full_check_seconds": 22.809520364,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.003104348,
+              "collection_seconds": 0.09323726,
+              "vmm_pss_kib": 37008,
+              "vmm_anon_pss_kib": 23572,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10740944896,
+              "cgroup_anon_bytes": 43966464,
+              "cgroup_file_bytes": 10572529664,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.297767581,
+              "collection_seconds": 0.098920517,
+              "vmm_pss_kib": 37324,
+              "vmm_anon_pss_kib": 23888,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10741637120,
+              "cgroup_anon_bytes": 44761088,
+              "cgroup_file_bytes": 10572537856,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.049422909,
+              "collection_seconds": 0.097740027,
+              "vmm_pss_kib": 38064,
+              "vmm_anon_pss_kib": 24628,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10742153216,
+              "cgroup_anon_bytes": 45522944,
+              "cgroup_file_bytes": 10572546048,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.010344824,
+              "collection_seconds": 0.095828503,
+              "vmm_pss_kib": 41520,
+              "vmm_anon_pss_kib": 28084,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10745696256,
+              "cgroup_anon_bytes": 49065984,
+              "cgroup_file_bytes": 10572554240,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.040748742,
+              "collection_seconds": 0.09678287,
+              "vmm_pss_kib": 49368,
+              "vmm_anon_pss_kib": 35932,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10753957888,
+              "cgroup_anon_bytes": 57184256,
+              "cgroup_file_bytes": 10572562432,
+              "snapshot_resident_bytes": 2149679104
+            }
+          ],
+          "prefix_reads": [
+            {
+              "prefix_mib": 64,
+              "seconds": 1.260595157
+            },
+            {
+              "prefix_mib": 128,
+              "seconds": 1.272027399
+            },
+            {
+              "prefix_mib": 256,
+              "seconds": 2.911900395
+            },
+            {
+              "prefix_mib": 512,
+              "seconds": 5.441264385
+            },
+            {
+              "prefix_mib": 768,
+              "seconds": 5.925983948
+            },
+            {
+              "prefix_mib": 1024,
+              "seconds": 5.992678639
+            }
+          ]
+        }
+      },
+      "checkpoint_1_seconds": 5.337853485,
+      "checkpoint_2_seconds": 6.126194879,
+      "checkpoint_2_drain_seconds": 0.885764051,
+      "termination_seconds": 0.11421663407236338,
+      "termination_returncode": 0,
+      "checks": {
+        "second_checkpoint_before_full_read": true,
+        "source_destroyed_before_publication": true,
+        "same_cid_reused_after_termination": true
+      },
+      "series": "dlw07"
+    },
+    {
+      "run": "r01",
+      "mode": "deferred",
+      "cache": "cold-entry",
+      "lifecycle": "passed",
+      "host_idle_percent": 84.89468778099894,
+      "full_read_method": "verified growing prefixes",
+      "runner_memory_max_bytes": 17179869184,
+      "runner_peak_memory_bytes": 11107774464,
+      "memory_limit_events": 0,
+      "swap": false,
+      "assets_sha256": {
+        "qemu": "439c0eb1c323f12a0364d5ad4e224a4472a0960f27c8e7a2cef560d0cb89a9c8",
+        "disk": "d4ef10c37eae7f964865e24e9adc3b7414f9ae5ad50a0cbb5b21f3663d23154a",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "64bbb05346aefed971eb8362b352871025a02c11b0516e2635e23f007f2726e2"
+      },
+      "restores": {
+        "resumed": {
+          "first_response_seconds": 1.67012806,
+          "full_check_seconds": null,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.002341742,
+              "collection_seconds": 0.078251899,
+              "vmm_pss_kib": 37016,
+              "vmm_anon_pss_kib": 23480,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 3465244672,
+              "cgroup_anon_bytes": 36114432,
+              "cgroup_file_bytes": 3418320896,
+              "snapshot_resident_bytes": 571662336
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.282056517,
+              "collection_seconds": 0.071951695,
+              "vmm_pss_kib": 37280,
+              "vmm_anon_pss_kib": 23744,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 3465355264,
+              "cgroup_anon_bytes": 36646912,
+              "cgroup_file_bytes": 3418529792,
+              "snapshot_resident_bytes": 571863040
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.007211944,
+              "collection_seconds": 0.072376306,
+              "vmm_pss_kib": 37932,
+              "vmm_anon_pss_kib": 24396,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 3466711040,
+              "cgroup_anon_bytes": 37314560,
+              "cgroup_file_bytes": 3418750976,
+              "snapshot_resident_bytes": 572076032
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.043967809,
+              "collection_seconds": 0.071183226,
+              "vmm_pss_kib": 41416,
+              "vmm_anon_pss_kib": 27880,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 3470774272,
+              "cgroup_anon_bytes": 40878080,
+              "cgroup_file_bytes": 3419525120,
+              "snapshot_resident_bytes": 572841984
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.05128951,
+              "collection_seconds": 0.070281555,
+              "vmm_pss_kib": 49208,
+              "vmm_anon_pss_kib": 35672,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 3487920128,
+              "cgroup_anon_bytes": 48914432,
+              "cgroup_file_bytes": 3428466688,
+              "snapshot_resident_bytes": 581726208
+            }
+          ],
+          "prefix_reads": []
+        },
+        "generation-2": {
+          "first_response_seconds": 1.891566186,
+          "full_check_seconds": 22.080345361,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.003534298,
+              "collection_seconds": 0.066656353,
+              "vmm_pss_kib": 36272,
+              "vmm_anon_pss_kib": 22728,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 7582420992,
+              "cgroup_anon_bytes": 35602432,
+              "cgroup_file_bytes": 7525363712,
+              "snapshot_resident_bytes": 573861888
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.271534133,
+              "collection_seconds": 0.065805175,
+              "vmm_pss_kib": 36552,
+              "vmm_anon_pss_kib": 23008,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 7582867456,
+              "cgroup_anon_bytes": 35893248,
+              "cgroup_file_bytes": 7526596608,
+              "snapshot_resident_bytes": 575086592
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.040590455,
+              "collection_seconds": 0.067603225,
+              "vmm_pss_kib": 37228,
+              "vmm_anon_pss_kib": 23684,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 7585988608,
+              "cgroup_anon_bytes": 36589568,
+              "cgroup_file_bytes": 7529136128,
+              "snapshot_resident_bytes": 577617920
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.021056416,
+              "collection_seconds": 0.066160216,
+              "vmm_pss_kib": 40616,
+              "vmm_anon_pss_kib": 27072,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 7598497792,
+              "cgroup_anon_bytes": 40054784,
+              "cgroup_file_bytes": 7538008064,
+              "snapshot_resident_bytes": 586444800
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.023697733,
+              "collection_seconds": 0.066199092,
+              "vmm_pss_kib": 48880,
+              "vmm_anon_pss_kib": 35336,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 7619780608,
+              "cgroup_anon_bytes": 48570368,
+              "cgroup_file_bytes": 7551279104,
+              "snapshot_resident_bytes": 599662592
+            }
+          ],
+          "prefix_reads": [
+            {
+              "prefix_mib": 64,
+              "seconds": 1.288593708
+            },
+            {
+              "prefix_mib": 128,
+              "seconds": 1.279640167
+            },
+            {
+              "prefix_mib": 256,
+              "seconds": 2.568940699
+            },
+            {
+              "prefix_mib": 512,
+              "seconds": 5.325798028
+            },
+            {
+              "prefix_mib": 768,
+              "seconds": 5.642227094
+            },
+            {
+              "prefix_mib": 1024,
+              "seconds": 5.969771105
+            }
+          ]
+        },
+        "terminated": {
+          "first_response_seconds": 1.877893536,
+          "full_check_seconds": null,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.0034528,
+              "collection_seconds": 0.069694345,
+              "vmm_pss_kib": 37158,
+              "vmm_anon_pss_kib": 23576,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8131846144,
+              "cgroup_anon_bytes": 36384768,
+              "cgroup_file_bytes": 8073281536,
+              "snapshot_resident_bytes": 573042688
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.27452499,
+              "collection_seconds": 0.071942253,
+              "vmm_pss_kib": 37402,
+              "vmm_anon_pss_kib": 23820,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8131883008,
+              "cgroup_anon_bytes": 36724736,
+              "cgroup_file_bytes": 8073445376,
+              "snapshot_resident_bytes": 573194240
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.049556672,
+              "collection_seconds": 0.068940113,
+              "vmm_pss_kib": 38066,
+              "vmm_anon_pss_kib": 24484,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8132354048,
+              "cgroup_anon_bytes": 37404672,
+              "cgroup_file_bytes": 8073633792,
+              "snapshot_resident_bytes": 573374464
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.032383572,
+              "collection_seconds": 0.070765923,
+              "vmm_pss_kib": 41526,
+              "vmm_anon_pss_kib": 27944,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8136572928,
+              "cgroup_anon_bytes": 40943616,
+              "cgroup_file_bytes": 8074448896,
+              "snapshot_resident_bytes": 574181376
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.041219583,
+              "collection_seconds": 0.072723686,
+              "vmm_pss_kib": 49346,
+              "vmm_anon_pss_kib": 35764,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8156938240,
+              "cgroup_anon_bytes": 49008640,
+              "cgroup_file_bytes": 8086458368,
+              "snapshot_resident_bytes": 586133504
+            }
+          ],
+          "prefix_reads": []
+        },
+        "retry": {
+          "first_response_seconds": 1.990178177,
+          "full_check_seconds": 22.864951454,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.003441836,
+              "collection_seconds": 0.06642451,
+              "vmm_pss_kib": 37092,
+              "vmm_anon_pss_kib": 23568,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8670388224,
+              "cgroup_anon_bytes": 36438016,
+              "cgroup_file_bytes": 8610332672,
+              "snapshot_resident_bytes": 573100032
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.271320791,
+              "collection_seconds": 0.068921013,
+              "vmm_pss_kib": 37340,
+              "vmm_anon_pss_kib": 23816,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8669892608,
+              "cgroup_anon_bytes": 36724736,
+              "cgroup_file_bytes": 8610443264,
+              "snapshot_resident_bytes": 573194240
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.043239694,
+              "collection_seconds": 0.068246443,
+              "vmm_pss_kib": 37996,
+              "vmm_anon_pss_kib": 24472,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8670818304,
+              "cgroup_anon_bytes": 37404672,
+              "cgroup_file_bytes": 8610623488,
+              "snapshot_resident_bytes": 573366272
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.025067564,
+              "collection_seconds": 0.073905124,
+              "vmm_pss_kib": 41464,
+              "vmm_anon_pss_kib": 27940,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8675160064,
+              "cgroup_anon_bytes": 40951808,
+              "cgroup_file_bytes": 8611545088,
+              "snapshot_resident_bytes": 574279680
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.045802863,
+              "collection_seconds": 0.083152758,
+              "vmm_pss_kib": 49288,
+              "vmm_anon_pss_kib": 35764,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8695291904,
+              "cgroup_anon_bytes": 49025024,
+              "cgroup_file_bytes": 8623550464,
+              "snapshot_resident_bytes": 586227712
+            }
+          ],
+          "prefix_reads": [
+            {
+              "prefix_mib": 64,
+              "seconds": 1.481607609
+            },
+            {
+              "prefix_mib": 128,
+              "seconds": 1.470049329
+            },
+            {
+              "prefix_mib": 256,
+              "seconds": 2.805602733
+            },
+            {
+              "prefix_mib": 512,
+              "seconds": 5.509145807
+            },
+            {
+              "prefix_mib": 768,
+              "seconds": 5.576211439
+            },
+            {
+              "prefix_mib": 1024,
+              "seconds": 6.016661879
+            }
+          ]
+        }
+      },
+      "checkpoint_1_seconds": 5.47727386,
+      "checkpoint_2_seconds": 8.153261395,
+      "checkpoint_2_drain_seconds": 2.796598523,
+      "termination_seconds": 0.11406112601980567,
+      "termination_returncode": 0,
+      "checks": {
+        "second_checkpoint_before_full_read": true,
+        "source_destroyed_before_publication": true,
+        "same_cid_reused_after_termination": true
+      },
+      "series": "dlc01"
+    },
+    {
+      "run": "r01",
+      "mode": "eager-control",
+      "cache": "warm",
+      "lifecycle": "passed",
+      "host_idle_percent": 85.76110310957901,
+      "full_read_method": "verified growing prefixes",
+      "runner_memory_max_bytes": 17179869184,
+      "runner_peak_memory_bytes": 11969134592,
+      "memory_limit_events": 0,
+      "swap": false,
+      "assets_sha256": {
+        "qemu": "439c0eb1c323f12a0364d5ad4e224a4472a0960f27c8e7a2cef560d0cb89a9c8",
+        "disk": "d4ef10c37eae7f964865e24e9adc3b7414f9ae5ad50a0cbb5b21f3663d23154a",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "64bbb05346aefed971eb8362b352871025a02c11b0516e2635e23f007f2726e2"
+      },
+      "restores": {
+        "resumed": {
+          "first_response_seconds": 0.557195515,
+          "full_check_seconds": null,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.003078833,
+              "collection_seconds": 0.112763263,
+              "vmm_pss_kib": 412646,
+              "vmm_anon_pss_kib": 399080,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 5369196544,
+              "cgroup_anon_bytes": 293498880,
+              "cgroup_file_bytes": 5012410368,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.267238987,
+              "collection_seconds": 0.115113579,
+              "vmm_pss_kib": 764234,
+              "vmm_anon_pss_kib": 750668,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 5731414016,
+              "cgroup_anon_bytes": 654671872,
+              "cgroup_file_bytes": 5012418560,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.035323814,
+              "collection_seconds": 0.126134139,
+              "vmm_pss_kib": 1216706,
+              "vmm_anon_pss_kib": 1203076,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 6329655296,
+              "cgroup_anon_bytes": 1251819520,
+              "cgroup_file_bytes": 5012426752,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.026473341,
+              "collection_seconds": 0.125639935,
+              "vmm_pss_kib": 1219986,
+              "vmm_anon_pss_kib": 1206356,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 6333276160,
+              "cgroup_anon_bytes": 1255186432,
+              "cgroup_file_bytes": 5012434944,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.033092859,
+              "collection_seconds": 0.125678098,
+              "vmm_pss_kib": 1224914,
+              "vmm_anon_pss_kib": 1211284,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 6338158592,
+              "cgroup_anon_bytes": 1260314624,
+              "cgroup_file_bytes": 5012443136,
+              "snapshot_resident_bytes": 2149679104
+            }
+          ],
+          "prefix_reads": []
+        },
+        "generation-2": {
+          "first_response_seconds": 0.605540345,
+          "full_check_seconds": 4.430916074,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.004155714,
+              "collection_seconds": 0.080372477,
+              "vmm_pss_kib": 390734,
+              "vmm_anon_pss_kib": 377104,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 9927581696,
+              "cgroup_anon_bytes": 307179520,
+              "cgroup_file_bytes": 9497780224,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.286043434,
+              "collection_seconds": 0.084254957,
+              "vmm_pss_kib": 769542,
+              "vmm_anon_pss_kib": 755912,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10318417920,
+              "cgroup_anon_bytes": 698617856,
+              "cgroup_file_bytes": 9497788416,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.023509248,
+              "collection_seconds": 0.087195874,
+              "vmm_pss_kib": 1224974,
+              "vmm_anon_pss_kib": 1211280,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 10882740224,
+              "cgroup_anon_bytes": 1260724224,
+              "cgroup_file_bytes": 9497796608,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.024877793,
+              "collection_seconds": 0.087664037,
+              "vmm_pss_kib": 1224978,
+              "vmm_anon_pss_kib": 1211284,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 10882863104,
+              "cgroup_anon_bytes": 1260728320,
+              "cgroup_file_bytes": 9497804800,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.047506147,
+              "collection_seconds": 0.08627306,
+              "vmm_pss_kib": 1224982,
+              "vmm_anon_pss_kib": 1211288,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 10882883584,
+              "cgroup_anon_bytes": 1260732416,
+              "cgroup_file_bytes": 9497812992,
+              "snapshot_resident_bytes": 2149679104
+            }
+          ],
+          "prefix_reads": [
+            {
+              "prefix_mib": 64,
+              "seconds": 0.145892424
+            },
+            {
+              "prefix_mib": 128,
+              "seconds": 0.229233488
+            },
+            {
+              "prefix_mib": 256,
+              "seconds": 0.442385552
+            },
+            {
+              "prefix_mib": 512,
+              "seconds": 0.888284677
+            },
+            {
+              "prefix_mib": 768,
+              "seconds": 1.220227485
+            },
+            {
+              "prefix_mib": 1024,
+              "seconds": 1.499266277
+            }
+          ]
+        },
+        "terminated": {
+          "first_response_seconds": 0.546287058,
+          "full_check_seconds": null,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.002323213,
+              "collection_seconds": 0.114113269,
+              "vmm_pss_kib": 413852,
+              "vmm_anon_pss_kib": 400160,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10448207872,
+              "cgroup_anon_bytes": 289222656,
+              "cgroup_file_bytes": 10034819072,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.267750656,
+              "collection_seconds": 0.114674552,
+              "vmm_pss_kib": 760916,
+              "vmm_anon_pss_kib": 747224,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10809896960,
+              "cgroup_anon_bytes": 651030528,
+              "cgroup_file_bytes": 10034827264,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.035592092,
+              "collection_seconds": 0.123582324,
+              "vmm_pss_kib": 1216876,
+              "vmm_anon_pss_kib": 1203060,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 11413143552,
+              "cgroup_anon_bytes": 1252216832,
+              "cgroup_file_bytes": 10034835456,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.022893628,
+              "collection_seconds": 0.12049916,
+              "vmm_pss_kib": 1220144,
+              "vmm_anon_pss_kib": 1206328,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 11416207360,
+              "cgroup_anon_bytes": 1255571456,
+              "cgroup_file_bytes": 10034843648,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.027108476,
+              "collection_seconds": 0.140256927,
+              "vmm_pss_kib": 1225080,
+              "vmm_anon_pss_kib": 1211264,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 11421315072,
+              "cgroup_anon_bytes": 1260707840,
+              "cgroup_file_bytes": 10034851840,
+              "snapshot_resident_bytes": 2149679104
+            }
+          ],
+          "prefix_reads": []
+        },
+        "retry": {
+          "first_response_seconds": 0.568707606,
+          "full_check_seconds": 4.495089578,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.002793422,
+              "collection_seconds": 0.11201774,
+              "vmm_pss_kib": 422596,
+              "vmm_anon_pss_kib": 409220,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 10996731904,
+              "cgroup_anon_bytes": 298885120,
+              "cgroup_file_bytes": 10571812864,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.266237483,
+              "collection_seconds": 0.112271155,
+              "vmm_pss_kib": 772188,
+              "vmm_anon_pss_kib": 758812,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 11357253632,
+              "cgroup_anon_bytes": 660467712,
+              "cgroup_file_bytes": 10571821056,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.031484426,
+              "collection_seconds": 0.133742028,
+              "vmm_pss_kib": 1216592,
+              "vmm_anon_pss_kib": 1203100,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 11951226880,
+              "cgroup_anon_bytes": 1252257792,
+              "cgroup_file_bytes": 10571829248,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.028608196,
+              "collection_seconds": 0.123148022,
+              "vmm_pss_kib": 1219876,
+              "vmm_anon_pss_kib": 1206384,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 11954442240,
+              "cgroup_anon_bytes": 1255632896,
+              "cgroup_file_bytes": 10571837440,
+              "snapshot_resident_bytes": 2149679104
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.042133627,
+              "collection_seconds": 0.118406463,
+              "vmm_pss_kib": 1224784,
+              "vmm_anon_pss_kib": 1211292,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 11959578624,
+              "cgroup_anon_bytes": 1260752896,
+              "cgroup_file_bytes": 10571845632,
+              "snapshot_resident_bytes": 2149679104
+            }
+          ],
+          "prefix_reads": [
+            {
+              "prefix_mib": 64,
+              "seconds": 0.168461002
+            },
+            {
+              "prefix_mib": 128,
+              "seconds": 0.240967014
+            },
+            {
+              "prefix_mib": 256,
+              "seconds": 0.443372359
+            },
+            {
+              "prefix_mib": 512,
+              "seconds": 0.896681817
+            },
+            {
+              "prefix_mib": 768,
+              "seconds": 1.189998346
+            },
+            {
+              "prefix_mib": 1024,
+              "seconds": 1.542611678
+            }
+          ]
+        }
+      },
+      "checkpoint_1_seconds": 5.505009232,
+      "checkpoint_2_seconds": 5.255291086,
+      "checkpoint_2_drain_seconds": 0.003918997,
+      "termination_seconds": 0.1644572459626943,
+      "termination_returncode": 0,
+      "checks": {
+        "second_checkpoint_before_full_read": true,
+        "source_destroyed_before_publication": true,
+        "same_cid_reused_after_termination": true
+      },
+      "series": "dlew01"
+    },
+    {
+      "run": "r01",
+      "mode": "eager-control",
+      "cache": "cold-entry",
+      "lifecycle": "passed",
+      "host_idle_percent": 85.89842122320478,
+      "full_read_method": "verified growing prefixes",
+      "runner_memory_max_bytes": 17179869184,
+      "runner_peak_memory_bytes": 11107954688,
+      "memory_limit_events": 0,
+      "swap": false,
+      "assets_sha256": {
+        "qemu": "439c0eb1c323f12a0364d5ad4e224a4472a0960f27c8e7a2cef560d0cb89a9c8",
+        "disk": "d4ef10c37eae7f964865e24e9adc3b7414f9ae5ad50a0cbb5b21f3663d23154a",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "64bbb05346aefed971eb8362b352871025a02c11b0516e2635e23f007f2726e2"
+      },
+      "restores": {
+        "resumed": {
+          "first_response_seconds": 1.340852606,
+          "full_check_seconds": null,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.00263709,
+              "collection_seconds": 0.079523353,
+              "vmm_pss_kib": 232274,
+              "vmm_anon_pss_kib": 218600,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 3784900608,
+              "cgroup_anon_bytes": 193990656,
+              "cgroup_file_bytes": 3579023360,
+              "snapshot_resident_bytes": 732651520
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.283601021,
+              "collection_seconds": 0.08924524,
+              "vmm_pss_kib": 380166,
+              "vmm_anon_pss_kib": 366492,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 4104892416,
+              "cgroup_anon_bytes": 354590720,
+              "cgroup_file_bytes": 3738451968,
+              "snapshot_resident_bytes": 892071936
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.025982891,
+              "collection_seconds": 0.098248559,
+              "vmm_pss_kib": 702954,
+              "vmm_anon_pss_kib": 689280,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 4761755648,
+              "cgroup_anon_bytes": 683073536,
+              "cgroup_file_bytes": 4065628160,
+              "snapshot_resident_bytes": 1223434240
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.038790404,
+              "collection_seconds": 0.175035617,
+              "vmm_pss_kib": 1220556,
+              "vmm_anon_pss_kib": 1206776,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 5891371008,
+              "cgroup_anon_bytes": 1248006144,
+              "cgroup_file_bytes": 4627271680,
+              "snapshot_resident_bytes": 1780834304
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.049430156,
+              "collection_seconds": 0.120570201,
+              "vmm_pss_kib": 1225024,
+              "vmm_anon_pss_kib": 1211244,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 5895909376,
+              "cgroup_anon_bytes": 1252708352,
+              "cgroup_file_bytes": 4627279872,
+              "snapshot_resident_bytes": 1780834304
+            }
+          ],
+          "prefix_reads": []
+        },
+        "generation-2": {
+          "first_response_seconds": 1.479477417,
+          "full_check_seconds": 4.488479685,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.002295464,
+              "collection_seconds": 0.068971128,
+              "vmm_pss_kib": 178960,
+              "vmm_anon_pss_kib": 165384,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 7822700544,
+              "cgroup_anon_bytes": 161820672,
+              "cgroup_file_bytes": 7639691264,
+              "snapshot_resident_bytes": 693760000
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.273556619,
+              "collection_seconds": 0.074459457,
+              "vmm_pss_kib": 300836,
+              "vmm_anon_pss_kib": 287260,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8059031552,
+              "cgroup_anon_bytes": 277377024,
+              "cgroup_file_bytes": 7762259968,
+              "snapshot_resident_bytes": 811905024
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.051450578,
+              "collection_seconds": 0.077928329,
+              "vmm_pss_kib": 627008,
+              "vmm_anon_pss_kib": 613432,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8727302144,
+              "cgroup_anon_bytes": 609386496,
+              "cgroup_file_bytes": 8095252480,
+              "snapshot_resident_bytes": 1149083648
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.043122662,
+              "collection_seconds": 0.084958287,
+              "vmm_pss_kib": 1224872,
+              "vmm_anon_pss_kib": 1211232,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 10016686080,
+              "cgroup_anon_bytes": 1252696064,
+              "cgroup_file_bytes": 8738611200,
+              "snapshot_resident_bytes": 1792364544
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.010534717,
+              "collection_seconds": 0.09189598,
+              "vmm_pss_kib": 1224876,
+              "vmm_anon_pss_kib": 1211236,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 10016702464,
+              "cgroup_anon_bytes": 1252700160,
+              "cgroup_file_bytes": 8738619392,
+              "snapshot_resident_bytes": 1792364544
+            }
+          ],
+          "prefix_reads": [
+            {
+              "prefix_mib": 64,
+              "seconds": 0.149468547
+            },
+            {
+              "prefix_mib": 128,
+              "seconds": 0.23332338
+            },
+            {
+              "prefix_mib": 256,
+              "seconds": 0.474977229
+            },
+            {
+              "prefix_mib": 512,
+              "seconds": 0.884354395
+            },
+            {
+              "prefix_mib": 768,
+              "seconds": 1.166331671
+            },
+            {
+              "prefix_mib": 1024,
+              "seconds": 1.573732644
+            }
+          ]
+        },
+        "terminated": {
+          "first_response_seconds": 1.374600019,
+          "full_check_seconds": null,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.002654108,
+              "collection_seconds": 0.072487054,
+              "vmm_pss_kib": 183542,
+              "vmm_anon_pss_kib": 169996,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8384655360,
+              "cgroup_anon_bytes": 166772736,
+              "cgroup_file_bytes": 8195149824,
+              "snapshot_resident_bytes": 700428288
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.276507228,
+              "collection_seconds": 0.0772561,
+              "vmm_pss_kib": 289342,
+              "vmm_anon_pss_kib": 275796,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8589643776,
+              "cgroup_anon_bytes": 267456512,
+              "cgroup_file_bytes": 8300048384,
+              "snapshot_resident_bytes": 805310464
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.006866723,
+              "collection_seconds": 0.089967551,
+              "vmm_pss_kib": 619158,
+              "vmm_anon_pss_kib": 605612,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 9247813632,
+              "cgroup_anon_bytes": 597266432,
+              "cgroup_file_bytes": 8628711424,
+              "snapshot_resident_bytes": 1136672768
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.010490565,
+              "collection_seconds": 0.097676296,
+              "vmm_pss_kib": 1220264,
+              "vmm_anon_pss_kib": 1206656,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 10552520704,
+              "cgroup_anon_bytes": 1247944704,
+              "cgroup_file_bytes": 9277415424,
+              "snapshot_resident_bytes": 1782611968
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.039503595,
+              "collection_seconds": 0.097420647,
+              "vmm_pss_kib": 1224856,
+              "vmm_anon_pss_kib": 1211248,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 10556932096,
+              "cgroup_anon_bytes": 1252712448,
+              "cgroup_file_bytes": 9277423616,
+              "snapshot_resident_bytes": 1782611968
+            }
+          ],
+          "prefix_reads": []
+        },
+        "retry": {
+          "first_response_seconds": 1.441733181,
+          "full_check_seconds": 4.435388389,
+          "points": [
+            {
+              "scheduled_seconds": 0,
+              "seconds_after_response": 0.002212823,
+              "collection_seconds": 0.075704094,
+              "vmm_pss_kib": 186154,
+              "vmm_anon_pss_kib": 172516,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 8923160576,
+              "cgroup_anon_bytes": 166834176,
+              "cgroup_file_bytes": 8731537408,
+              "snapshot_resident_bytes": 699817984
+            },
+            {
+              "scheduled_seconds": 0.25,
+              "seconds_after_response": 0.27932476,
+              "collection_seconds": 0.077841549,
+              "vmm_pss_kib": 298618,
+              "vmm_anon_pss_kib": 284980,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 9142530048,
+              "cgroup_anon_bytes": 273752064,
+              "cgroup_file_bytes": 8844824576,
+              "snapshot_resident_bytes": 813084672
+            },
+            {
+              "scheduled_seconds": 1,
+              "seconds_after_response": 1.010473647,
+              "collection_seconds": 0.085081451,
+              "vmm_pss_kib": 610474,
+              "vmm_anon_pss_kib": 596836,
+              "migration_status": "postcopy-active",
+              "cgroup_current_bytes": 9785098240,
+              "cgroup_anon_bytes": 596549632,
+              "cgroup_file_bytes": 9163612160,
+              "snapshot_resident_bytes": 1131864064
+            },
+            {
+              "scheduled_seconds": 5,
+              "seconds_after_response": 5.009342687,
+              "collection_seconds": 0.092949462,
+              "vmm_pss_kib": 1220456,
+              "vmm_anon_pss_kib": 1206704,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 11089883136,
+              "cgroup_anon_bytes": 1248014336,
+              "cgroup_file_bytes": 9813807104,
+              "snapshot_resident_bytes": 1782001664
+            },
+            {
+              "scheduled_seconds": 30,
+              "seconds_after_response": 30.037485633,
+              "collection_seconds": 0.091561463,
+              "vmm_pss_kib": 1225032,
+              "vmm_anon_pss_kib": 1211280,
+              "migration_status": "completed",
+              "cgroup_current_bytes": 11094560768,
+              "cgroup_anon_bytes": 1252761600,
+              "cgroup_file_bytes": 9813815296,
+              "snapshot_resident_bytes": 1782001664
+            }
+          ],
+          "prefix_reads": [
+            {
+              "prefix_mib": 64,
+              "seconds": 0.168032919
+            },
+            {
+              "prefix_mib": 128,
+              "seconds": 0.232466446
+            },
+            {
+              "prefix_mib": 256,
+              "seconds": 0.419591456
+            },
+            {
+              "prefix_mib": 512,
+              "seconds": 0.939088141
+            },
+            {
+              "prefix_mib": 768,
+              "seconds": 1.199591632
+            },
+            {
+              "prefix_mib": 1024,
+              "seconds": 1.469744444
+            }
+          ]
+        }
+      },
+      "checkpoint_1_seconds": 5.512983152,
+      "checkpoint_2_seconds": 5.362401858,
+      "checkpoint_2_drain_seconds": 0.00350867,
+      "termination_seconds": 0.16442526690661907,
+      "termination_returncode": 0,
+      "checks": {
+        "second_checkpoint_before_full_read": true,
+        "source_destroyed_before_publication": true,
+        "same_cid_reused_after_termination": true
+      },
+      "series": "dlec01"
+    }
+  ]
+}
