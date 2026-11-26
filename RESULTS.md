@@ -183,6 +183,46 @@ is `data/qemu-early-full-cold.json`; the `efr35` rows in `data/runs.jsonl`
 contain each attempt. This measures a synthetic full-memory hash, not a
 finished model or tool action.
 
+## Private reset gate, matched warm and cold
+
+The experimental QEMU binary then ran 30 warm and 30 cold-entry pairs with
+Firecracker. All 120 runs passed, with no exclusions. The normal guest,
+kernel, OCI disk and probe hashes match across both backends and cache arms.
+The runner used no priming connection, no fixed delay and the same two-second
+RPC deadline. Both VMMs started the full 1 GiB read after the first response.
+
+Seconds, p50 / p95:
+
+| Snapshot files | Backend | Durable checkpoint | First checked response | Full 1 GiB checked response |
+|---|---|---:|---:|---:|
+| Warm | QEMU with gate | 5.246 / 5.387 | 0.762 / 0.788 | 3.021 / 3.154 |
+| Warm | Firecracker File | 5.315 / 5.400 | 0.454 / 0.481 | 2.421 / 2.476 |
+| Cold entry | QEMU with gate | 5.043 / 5.197 | 1.489 / 1.574 | 3.900 / 4.108 |
+| Cold entry | Firecracker File | 5.246 / 5.442 | 1.423 / 1.594 | 4.407 / 4.519 |
+
+All 60 QEMU restores answered the first agent RPC on the first attempt.
+All 60 first checked responses arrived during `postcopy-active`. The guest
+checked 1 GiB after that response; QEMU's backing file remained held until
+background loading completed. Every final resource record shows no VMM
+process left after cleanup.
+
+The paired cold first-response difference was 53 ms at median, with QEMU
+slower. Their p95 values are close; they do not establish a winner for that
+boundary. QEMU completed the full cold read sooner in this series, while
+Firecracker was faster in the warm series. Neither achieved the sub-second
+full-checkpoint or cold-response target.
+
+The warm QEMU `agent_connect` phase includes QMP `cont`. That call took
+197 ms at p50 and 245 ms at p95; the first agent RPC took 24 ms and 29 ms.
+The remaining warm delay therefore needs a QEMU resume-path trace. Removing
+the reset race does not remove all of the warm latency difference.
+
+Aggregates: [warm](data/qemu-reset-gate-warm.json) and
+[cold](data/qemu-reset-gate-cold.json). Individual records are `gtw30` and
+`gtc30` in `data/runs.jsonl`. [The patch report](RPC-TRACE.md#private-qemu-gate-experiment)
+records the Linux-specific assumption and remaining correctness checks.
+CH was not rerun here; its earlier Copy series remains a separate control.
+
 ## Verified cache and repeated Diff
 
 A verified local cache avoided repeating full SHA-256 for each restore. With

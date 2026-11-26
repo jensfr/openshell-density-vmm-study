@@ -37,7 +37,7 @@ those files and verified zero resident pages before restore. It did not evict
 the guest image, kernel, VMM binary or host services. It is a cold-snapshot
 test, not a cold-host test.
 
-The latest QEMU and Firecracker runs alternated order. One Firecracker warm
+The original same-disk QEMU and Firecracker runs alternated order. One Firecracker warm
 run missed the idle gate, leaving 35 accepted QEMU runs and 34 accepted
 Firecracker runs, or 34 accepted pairs. All 35 cold pairs passed. CH followed
 in separate warm and cold series of 35 accepted runs each. p95 uses nearest
@@ -75,6 +75,17 @@ establish equal resident memory after a small request. This test then scans
 all 1 GiB, which hides that distinction. A density test must also measure
 small requests followed by idle periods, including guest RAM, VMM memory,
 snapshot page cache and backing-file lifetime.
+
+The private QEMU reset-gate comparison used another 30 warm and 30 cold-entry
+pairs in alternating order. All 120 runs passed the same idle and cache
+checks. It used the normal guest and original probe binary for both VMMs,
+no priming connection and the two-second RPC deadline. QEMU's full read
+started before its background-load wait. The QEMU binary changed to
+`4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b`.
+The source is `a7ae6d28cc50` plus the private reset-gate patch. This series
+tests that experimental build; it does not replace the original results.
+The records separate QMP `cont` from the first agent RPC, since both appear
+inside the runner's `agent_connect` phase. CH was not rerun in this series.
 
 ## Earlier tests
 

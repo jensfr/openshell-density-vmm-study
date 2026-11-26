@@ -15,69 +15,59 @@ first response with the 1 GiB workload. The next decision requires a real
 OpenShell resume request and an agent action, plus isolation and recovery tests.
 
 QEMU has a Red Hat product and team. That lowers the cost of owning updates,
-security fixes and support. QEMU and Firecracker both reached about 1.6 s
-p95 for the first response in the latest matched cold run. Firecracker remains
-a useful latency control in the prototype.
-The unprimed cold QEMU path had a repeatable two-second first-agent-RPC stall. The
-host writes the request, receives no reply, then succeeds on a new connection.
-Guest traces now show a restore-time vsock reset closing a newly created
-connection. A repair still needs qualification. CH v53 was tested with `Copy`
-restore. Its `OnDemand` mode was not qualified in this study.
+security fixes and support. The private reset-gate build now reaches roughly
+the same cold first-response p95 as Firecracker without a priming connection
+or RPC retry. Firecracker remains faster with warm snapshot files. The gate
+still needs qualification beyond this Linux guest and host. CH v53 was tested
+with `Copy`; its `OnDemand` mode remains unqualified.
 
 ## Headline result
 
 One host, one vCPU, 1.5 GiB VM RAM, 1 GiB of nonzero OCI workload RAM, one
 512 MiB OCI disk and the same Kata kernel and Rust agent. Each entry is p95
-in seconds. QEMU used Fast Snapshot Load, Firecracker used `File`, and CH
-used `Copy`. There were 34 accepted warm QEMU/Firecracker pairs, 35 cold
-pairs and 35 CH runs per cache condition.
-This table is the unprimed three-backend baseline. The later QEMU controls
-are reported below.
+in seconds. QEMU used Fast Snapshot Load with the private reset gate.
+Firecracker used `File`. There were 30 accepted pairs per cache condition,
+with no failures or exclusions. Both started the full read after the first
+checked response.
 
-| Snapshot files | Backend | Durable checkpoint | First 64 KiB response | Resume through full 1 GiB check |
+| Snapshot files | Backend | Durable checkpoint | First 64 KiB response | Full 1 GiB checked response |
 |---|---|---:|---:|---:|
-| Warm | QEMU | 5.416 | 0.830 | 3.663 |
-| Warm | Firecracker | 5.617 | 0.473 | 2.467 |
-| Warm | CH Copy | 5.405 | 1.712 | 3.007 |
-| Cold entry | QEMU | 5.353 | 3.563 | 6.045 |
-| Cold entry | Firecracker | 5.607 | 1.586 | 4.669 |
-| Cold entry | CH Copy | 5.454 | 4.177 | 5.422 |
+| Warm | QEMU, private gate | 5.387 | 0.788 | 3.154 |
+| Warm | Firecracker | 5.400 | 0.481 | 2.476 |
+| Cold entry | QEMU, private gate | 5.197 | 1.574 | 4.108 |
+| Cold entry | Firecracker | 5.442 | 1.594 | 4.519 |
+
+QEMU had no failed first RPC in all 60 restores, without priming or a shorter
+deadline. Guest traces first identified a reset that closed a newly created
+connection. The private gate holds new data until Linux returns the reset
+buffer. Eleven diagnostic restores, an old-connection reset control, another
+checkpoint and independent clones passed. This is an experimental repair,
+not a general virtio reset contract. See [the trace and patch](RPC-TRACE.md).
+
+The cold first-response p95 values are close. QEMU was 53 ms slower at median
+within the paired rounds. QEMU completed the full cold 1 GiB check sooner;
+Firecracker completed the warm check sooner. Neither meets the sub-second
+target for a full durable checkpoint or a cold first response here.
 
 The checkpoint timer includes workload freeze, VM save, source teardown,
 private writable-disk capture, sync, fs-verity sealing and publication. The
 first-response timer includes a fresh VMM, private disk copy, agent reconnect,
-guest clock and entropy repair, thaw and the 64 KiB check. These timers do
-not include OpenShell, a Kata shim, CRI, a network request, cross-node
-transfer or an agent tool call. All three paths used a real VMM and Kata
-container. The host remained active with OpenShift services.
+guest clock and entropy repair, thaw and the 64 KiB check. These are synthetic
+guest responses, not OpenShell requests or completed agent actions. QEMU uses
+kernel AF_VSOCK; Firecracker uses a hybrid socket. The host kept its OpenShift
+services running, and every run passed the 70% host-idle gate.
 
-QEMU and Firecracker ran in rotated order. CH ran afterward. QEMU used kernel
-AF_VSOCK; CH and Firecracker used hybrid sockets. The numbers compare the
-tested backend configurations, not identical device stacks. The sample size
-is too small to claim production tail latency.
+CH's earlier separate Copy series reached the first response in 1.712 s warm
+and 4.177 s cold at p95. It was not rerun in the reset-gate comparison, and
+these values cannot judge CH OnDemand. The original unmodified-QEMU results,
+the two-second timeout cases and the priming controls remain in
+[Results](RESULTS.md) and the individual data.
 
-The cold QEMU tail came mainly from the first agent RPC. It timed out after
-two seconds in 22 of 35 runs. Those runs reached the first response in
-3.468 s at median, 2.033 s later than their paired Firecracker runs. In
-the other 13 rounds, QEMU took 1.474 s at median, 0.075 s later than
-Firecracker. A new vsock connection answered the same RPC in milliseconds.
-Ten later debug-kernel traces link failed first calls to guest reset
-processing after the new connection. A socket-identity trace confirms that
-the reset closes the new socket. The shorter retry and connection-prime
-checks remain workarounds, not a qualified fix. See [the trace](RPC-TRACE.md).
-
-A second 35-pair cold run opened and closed an empty vsock connection before
-QEMU's first agent RPC. QEMU then reached the first checked response in
-1.576 s p95, versus Firecracker's 1.526 s. No QEMU call hit the two-second
-timeout, though three first calls failed quickly and retried. This does not
-establish a production tail.
-
-The next 35-pair cold run let QEMU read the full 1 GiB while its background
-load continued. QEMU's first response took 1.587 s p95 and its full checked
-response took 4.094 s. Firecracker took 1.608 s and 4.710 s. All 70 runs
-passed the idle gate. QEMU's earlier 6.033 s full-check total included a wait
-for background loading before the read. These are synthetic guest responses,
-not completed agent actions or OpenShell request times.
+Fast response also does not establish equal memory density. QEMU loads the
+remaining RAM in the background. Firecracker File faults pages as used.
+The next density check needs a small request followed by idle time, before
+any full RAM scan. QEMU's remaining warm delay also needs a trace: QMP `cont`
+took 197 ms at median, while the first agent RPC took 24 ms.
 
 ## What is in this repository
 
@@ -105,7 +95,8 @@ must not be mixed with the matched 30- and 35-run series.
 The harness booted real VMs, ran OCI containers through the Rust kata-agent,
 froze them, destroyed the source VMM, restored in a fresh process, checked
 state, checkpointed again and restored independent clones. On the tested
-amd64 host, QEMU local-mode vsock passed its isolation matrix. An earlier
+amd64 host, the earlier QEMU 11.1.3 local-mode vsock path passed its isolation
+matrix. The reset-gate build still needs that matrix repeated. An earlier
 global-mode route reached a host canary, so host support must be checked
 before a worker starts a VM.
 

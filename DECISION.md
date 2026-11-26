@@ -17,9 +17,10 @@ separate costs. The broad
 QEMU product name is not a measurement of this profile's runtime cost.
 
 Firecracker stays in the prototype because its `File` restore answered the
-small hot probe quickly with cold snapshot files. QEMU matched that response
-time after vsock priming. The direct 1 GiB read test put QEMU ahead in the
-tested series, so both remain useful controls for OpenShell work.
+small hot probe quickly with cold snapshot files. QEMU's private reset gate
+now reaches roughly the same cold first-response p95 without priming.
+Firecracker remains faster with warm files. QEMU completed the full cold
+1 GiB read sooner in the latest series, so both remain useful controls.
 
 Firecracker's block storage model fits the proposed density path. The product
 cost is new Red Hat ownership and the limits of its API: no tested virtio-fs
@@ -35,15 +36,17 @@ for release, security response and support if CH became the product default.
 
 | Question | QEMU | Firecracker | CH |
 |---|---|---|---|
-| First cold response, latest direct-read p95 | 1.587 s with vsock prime | 1.608 s | 4.177 s in earlier Copy series |
-| Full 1 GiB response, latest direct-read p95 | 4.094 s | 4.710 s | 5.422 s in earlier Copy series |
-| Full first checkpoint, tested p95 | 5.270 s | 5.467 s | 5.454 s in earlier Copy series |
+| First cold response, latest p95 | 1.574 s with private gate | 1.594 s | 4.177 s in earlier Copy series |
+| First warm response, latest p95 | 0.788 s with private gate | 0.481 s | 1.712 s in earlier Copy series |
+| Full cold 1 GiB response, latest p95 | 4.108 s | 4.519 s | 5.422 s in earlier Copy series |
+| Full first checkpoint in cold series, p95 | 5.197 s | 5.442 s | 5.454 s in earlier Copy series |
 | Demand-paged restore tested here | Yes, Fast Snapshot Load from QEMU master | Yes, File and a private Uffd pager | No qualified OnDemand test |
 | Tested RAM load policy | Faults plus background load of remaining RAM | File mapping faults pages as used | Copy loads RAM before the first response |
 | Red Hat ownership today | Existing QEMU product and team | New support commitment needed | New support commitment needed |
-| Main engineering issue | Fix and qualify the observed vsock reset race; new feature qualification | Block storage contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
+| Main engineering issue | Qualify the private reset gate and Fast Snapshot Load; trace remaining warm delay | Block storage contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
 
-QEMU and Firecracker ran in 35 paired cold rounds for the latest read test.
+QEMU and Firecracker ran in 30 warm and 30 cold pairs for the latest test.
+All 60 QEMU restores answered the first RPC without a retry or priming.
 CH's Copy values came from an earlier separate series. The table does not
 rank all possible builds or settle support. No VMM has met the stated
 sub-second p95 goal for both durable first checkpoint and cold first response

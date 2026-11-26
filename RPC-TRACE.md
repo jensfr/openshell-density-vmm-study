@@ -205,6 +205,12 @@ normal-kernel lifecycle are backed up on the laptop. The archive SHA-256 is
 The QEMU binary SHA-256 is
 `4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b`.
 
+The normal-kernel comparison then passed 30 warm and 30 cold QEMU/Firecracker
+pairs. None of the 60 QEMU restores needed a first-RPC retry. First-response
+p95 was 0.788 s warm and 1.574 s cold for QEMU, versus 0.481 s and 1.594 s
+for Firecracker. The [matched results](RESULTS.md#private-reset-gate-matched-warm-and-cold)
+keep the full-check and checkpoint boundaries separate.
+
 This is a private experiment, not a qualified QEMU fix. Returning an event
 buffer is not a defined virtio reset acknowledgment. Other guests, packed
 queues, device reset and snapshots while reset is pending need separate
