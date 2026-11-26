@@ -214,14 +214,41 @@ full-checkpoint or cold-response target.
 
 The warm QEMU `agent_connect` phase includes QMP `cont`. That call took
 197 ms at p50 and 245 ms at p95; the first agent RPC took 24 ms and 29 ms.
-The remaining warm delay therefore needs a QEMU resume-path trace. Removing
-the reset race does not remove all of the warm latency difference.
+The later resume-path profile below identifies disk-cache invalidation in
+that call. Removing the reset race alone leaves a warm latency difference.
 
 Aggregates: [warm](data/qemu-reset-gate-warm.json) and
 [cold](data/qemu-reset-gate-cold.json). Individual records are `gtw30` and
 `gtc30` in `data/runs.jsonl`. [The patch report](RPC-TRACE.md#private-qemu-gate-experiment)
 records the Linux-specific assumption and remaining correctness checks.
 CH was not rerun here; its earlier Copy series remains a separate control.
+
+## Resume API profile and private disk cache
+
+An unprofiled ten-pair warm control measured QEMU `cont` at 180 ms median,
+versus 1 ms for Firecracker's resume request. QEMU trace points and host
+strace then placed 190.672 ms in two `POSIX_FADV_DONTNEED` calls during block
+activation. With the existing `drop-cache=false` file option, both calls
+disappeared. This setting requires an unchanged base and private writable
+disk files with no external writer.
+
+The unprofiled follow-up used five alternating pairs per condition. Every
+run passed, with no QEMU first-RPC retries. Seconds, median / p95:
+
+| Cache | Backend | First checked response | Resume API |
+|---|---|---:|---:|
+| Warm | QEMU, private disk cache | 0.581 / 0.603 | 0.024811 / 0.025495 |
+| Warm | Firecracker File | 0.452 / 0.463 | 0.001021 / 0.001088 |
+| Cold entry | QEMU, private disk cache | 1.332 / 1.407 | 0.023226 / 0.026735 |
+| Cold entry | Firecracker File | 1.435 / 1.497 | 0.001000 / 0.001730 |
+
+QEMU still has a warm gap. The small cold sample does not establish a winner.
+Durable checkpoints remain around five seconds. Another checkpoint after
+changing 64 MiB and two independent clones passed full-state and private-disk
+checks. See [the profile report](RESUME-PROFILE.md) for attribution, storage
+conditions and reproduction. These 40 unprofiled control/pilot runs and two
+diagnostic profiles are in [separate data](data/resume-profile.json), outside
+the main 1,553-record dataset. CH was not rerun.
 
 ## Verified cache and repeated Diff
 

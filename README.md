@@ -66,8 +66,14 @@ the two-second timeout cases and the priming controls remain in
 Fast response also does not establish equal memory density. QEMU loads the
 remaining RAM in the background. Firecracker File faults pages as used.
 The next density check needs a small request followed by idle time, before
-any full RAM scan. QEMU's remaining warm delay also needs a trace: QMP `cont`
-took 197 ms at median, while the first agent RPC took 24 ms.
+any full RAM scan.
+
+A later [resume profile](RESUME-PROFILE.md) found disk-cache invalidation
+inside QEMU's `cont`. Keeping the cache for private disk copies reduced the
+warm first response from 0.742 s to 0.581 s at median; Firecracker stayed at
+0.452 s. The cold pilot reached 1.332 s for QEMU and 1.435 s for Firecracker.
+The new setting passed five pairs per condition and another checkpoint with
+clones. These pilot results do not replace the 30-pair table above.
 
 ## What is in this repository
 
@@ -81,6 +87,7 @@ took 197 ms at median, while the first agent RPC took 24 ms.
   execution profiles, plus the work needed to ship memory-preserving resume.
 - [Data](data/README.md): machine-readable aggregates and individual timing records.
 - [First-RPC trace](RPC-TRACE.md): evidence for QEMU's cold vsock stall and the next test.
+- [Resume profile](RESUME-PROFILE.md): syscall attribution and the private-disk cache experiment.
 - [One-run demo](DEMO.md): commands to start QEMU, save and load state with
   QMP, inspect the VM and rerun the matched comparison on virtlab2400.
 

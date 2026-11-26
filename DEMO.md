@@ -256,3 +256,11 @@ In the checked `mdq02` run, QMP save took 1.270 s, the demo checkpoint took
 single-run demo timers include separate shell and Podman calls. They omit
 fs-verity publication and do not enforce cold snapshot file pages. Use the
 matched series above for backend comparisons.
+
+## Inspect the resume cache finding
+
+The [resume profile](RESUME-PROFILE.md) shows how QEMU trace points and host
+strace located disk-cache invalidation inside `cont`. The follow-up uses
+`QEMU_PRIVATE_DISK_CACHE=1` in the isolated `runner-cached` directory.
+The earlier demo commands keep their recorded binary and cache policy.
+Do not apply `drop-cache=false` to a mutable disk shared with another writer.

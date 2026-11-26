@@ -1,0 +1,97 @@
+--- a/monitor/qmp-cmds.c
++++ b/monitor/qmp-cmds.c
+@@ -33,6 +33,7 @@
+ #include "hw/mem/memory-device.h"
+ #include "hw/intc/intc.h"
+ #include "migration/misc.h"
++#include "trace.h"
+ 
+ NameInfo *qmp_query_name(Error **errp)
+ {
+@@ -90,6 +91,7 @@
+         return;
+     }
+ 
++    trace_qmp_cont_stage("reset_io_status");
+     for (blk = blk_next(NULL); blk; blk = blk_next(blk)) {
+         blk_iostatus_reset(blk);
+     }
+@@ -109,11 +111,14 @@
+          * inactivated to allow the destination to take control. Need to
+          * get control back now.
+          */
++        trace_qmp_cont_stage("block_activate_enter");
+         if (!migration_block_activate(&local_err)) {
+             error_propagate(errp, local_err);
+             return;
+         }
++        trace_qmp_cont_stage("block_activate_exit");
+         vm_start();
++        trace_qmp_cont_stage("vm_start_exit");
+     }
+ }
+ 
+--- a/monitor/trace-events
++++ b/monitor/trace-events
+@@ -9,6 +9,9 @@
+ monitor_protocol_event_queue(uint32_t event, void *qdict, uint64_t rate) "event=%d data=%p rate=%" PRId64
+ monitor_suspend(void *ptr, int cnt) "mon %p: %d"
+ 
++# qmp-cmds.c
++qmp_cont_stage(const char *stage) "%s"
++
+ # qmp.c
+ monitor_qmp_in_band_enqueue(void *req, void *mon, unsigned len) "%p mon %p len %u"
+ monitor_qmp_in_band_dequeue(void *req, unsigned len) "%p len %u"
+--- a/system/runstate.c
++++ b/system/runstate.c
+@@ -491,6 +491,7 @@
+     RunState state = vm_was_suspended ? RUN_STATE_SUSPENDED : RUN_STATE_RUNNING;
+     RunState requested;
+ 
++    trace_vm_resume_stage("prepare_enter");
+     qemu_vmstop_requested(&requested);
+     if (runstate_is_running() && requested == RUN_STATE__MAX) {
+         return -1;
+@@ -512,14 +513,19 @@
+      * WHPX accelerator needs to know whether we are going to step
+      * any CPUs, before starting the first one.
+      */
++    trace_vm_resume_stage("accel_pre_resume_enter");
+     accel_pre_resume(MACHINE(qdev_get_machine()), step_pending);
++    trace_vm_resume_stage("accel_pre_resume_exit");
+ 
+     /* We are sending this now, but the CPUs will be resumed shortly later */
+     qapi_event_send_resume();
+ 
++    trace_vm_resume_stage("enable_ticks_enter");
+     cpu_enable_ticks();
++    trace_vm_resume_stage("enable_ticks_exit");
+     runstate_set(state);
+     vm_state_notify(1, state);
++    trace_vm_resume_stage("notify_exit");
+     vm_was_suspended = false;
+     return ret;
+ }
+@@ -527,7 +533,9 @@
+ void vm_start(void)
+ {
+     if (!vm_prepare_start(false)) {
++        trace_vm_resume_stage("vcpus_enter");
+         resume_all_vcpus();
++        trace_vm_resume_stage("vcpus_exit");
+     }
+ }
+ 
+--- a/system/trace-events
++++ b/system/trace-events
+@@ -43,6 +43,9 @@
+ # cpus.c
+ vm_stop_flush_all(int ret) "ret %d"
+ 
++# runstate.c
++vm_resume_stage(const char *stage) "%s"
++
+ # vl.c
+ vm_state_notify(int running, int reason, const char *reason_str) "running %d reason %d (%s)"
+ runstate_set(int current_state, const char *current_state_str, int new_state, const char *new_state_str) "current_run_state %d (%s) new_state %d (%s)"

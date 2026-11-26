@@ -87,6 +87,16 @@ tests that experimental build; it does not replace the original results.
 The records separate QMP `cont` from the first agent RPC, since both appear
 inside the runner's `agent_connect` phase. CH was not rerun in this series.
 
+The later [resume profile](RESUME-PROFILE.md) measures Firecracker's separate
+resume request on the same monotonic clock. Ten unprofiled warm control pairs
+retain QEMU's default file-cache policy. Five warm and five cold-entry pilot
+pairs disable cache dropping on incoming QEMU's private disk files. Guest and
+VMM hashes match across these controls. Two separate QEMU stage/host-strace
+runs explain the change; their end-to-end times are excluded from performance
+claims. The profiled interval starts before state loading and ends after
+agent reconnect. No host-wide tracing setting changed. These records remain
+separate from the 30-pair headline.
+
 ## Earlier tests
 
 The 512 MiB matched OCI series used 64 MiB retained workload data. It used
