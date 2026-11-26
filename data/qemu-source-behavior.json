@@ -1,0 +1,14 @@
+{
+  "base_commit": "a7ae6d28cc50d93ca12fdc82f5cbbaeee04285b4",
+  "file_sha256": {
+    "migration/postcopy-ram.c": "e94f848d909e79298111a881a89a7809a30a23c27800c0bbc0d8a10c2602b0b5",
+    "migration/savevm.c": "1c301fd9bb19685481773acf188c9e8948d408ec4592375f52206939e542925f",
+    "docs/devel/migration/fast-snapshot-load.rst": "a0e9351c4dc23fae4b318773271b2b04c556371dac94470229dc56cec30eba14"
+  },
+  "behavior": [
+    "qemu_loadvm_run_fast_snapshot_load starts postcopy_ram_eager_load_setup",
+    "postcopy_ram_eager_load_thread visits all RAM blocks and loads pending pages",
+    "The base documentation says the eager thread permits migration-state completion"
+  ],
+  "scope": "base source inspection; the tested build adds the private vsock reset gate"
+}

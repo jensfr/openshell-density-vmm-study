@@ -115,8 +115,35 @@ control.
 
 The `gtw30` and `gtc30` run records include file-content hashes, VM size,
 cache mode, QEMU RPC attempts and the QMP `cont` duration, the time for QEMU's
-resume command,. The checker verifies shared guest files across all 120
+resume command. The checker verifies shared guest files across all 120
 records and zero first-RPC retries in the 60 QEMU restores. The standard-kernel
 save/restore sequence and both benchmark series are backed up under
 `/Users/jfreiman/tmp/openshell-density-vmm-study/vsock-reset-gate-20261126/`.
 The raw archives contain logs and timing records, not guest RAM or disks.
+
+## Matched-device timing and memory follow-up
+
+`matched-devices.json` contains 142 separate records: 122 timing attempts
+and 20 memory runs. Timing tables use 30 complete accepted pairs per cache;
+one warm QEMU run missed the 70% host-idle rule and an extra pair replaced
+it. The unpaired successful Firecracker run remains in the file. All 142
+application-state checks passed.
+
+Both VMs have one NIC, no balloon, and guest flush support enabled. The memory
+pilot has five pairs per cache and delays the full 1 GiB check by 30 seconds.
+Its full-response timers include that deliberate wait and must not be used
+as ordinary latency results. PSS, cgroup charges and file residency overlap
+and must remain separate. Actual sample times and collection costs are kept.
+
+From this repository's root, run:
+
+```sh
+python3 data/check_matched_devices.py
+```
+
+The checker recomputes timing and memory statistics, checks the pair counts,
+cache state, shared guest assets and the link between individual runs and
+memory summaries. These records are separate from the earlier 1,553 and
+162-record datasets. The [report](../MATCHED-DEVICES.md) explains the method,
+results and limits. Raw code, commands, logs and sampler setup failures are
+backed up on the laptop; guest RAM and disk images are not published.
