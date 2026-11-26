@@ -36,7 +36,7 @@ for release, security response and support if CH became the product default.
 | Full first checkpoint, same test p95 | 5.353 s | 5.607 s | 5.454 s |
 | Demand-paged restore tested here | Yes, Fast Snapshot Load from QEMU master | Yes, File and a private Uffd pager | No qualified OnDemand test |
 | Red Hat ownership today | Existing QEMU product and team | New support commitment needed | New support commitment needed |
-| Main engineering issue | Cold vsock/postcopy tail; new feature qualification | Block storage contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
+| Main engineering issue | Cold first-RPC vsock tail; new feature qualification | Block storage contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
 
 The table is a snapshot of tested configurations. It is not a ranking of all
 possible builds or a support decision. No VMM has met the stated sub-second

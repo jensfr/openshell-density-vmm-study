@@ -81,9 +81,35 @@ for Firecracker. Cold-entry p95 was 3.563 s versus 1.586 s. CH Copy reached
 QEMU reported active postcopy at every warm first response and 32 of 35
 cold first responses. In 22 cold runs its first agent RPC hit a two-second
 timeout, then a retry worked. The guest logged one `GetGuestDetails` call
-per run, which places the failure before agent dispatch. A vsock and page
-fault trace is needed to locate the wait. The cold result is a repeatable
-tail in this configuration, not a random one-off.
+per run, which places the failure before agent dispatch. A guest-side vsock
+and page-fault trace is still needed to locate the wait. The cold result is a
+repeatable tail in this configuration.
+
+The 22 timeout runs reached the first response in 3.468 s at median; the
+other 13 took 1.474 s. Against the Firecracker run in the same round, the
+median QEMU delay was 2.033 s in the timeout group and 0.075 s in the other
+group. These are subsets of the same 35-run test, not new backend profiles.
+
+## QEMU first-RPC diagnosis
+
+A traced probe opened a new AF_VSOCK connection in 1 to 25 ms and wrote the
+51 to 52 byte ttrpc request immediately. Its read then waited until the
+two-second deadline in two diagnostic runs. Raising the deadline to five
+seconds left the first request unanswered in all five runs. A fresh
+connection returned the same RPC in 4 to 9 ms. Each guest console recorded
+one `get_guest_details` call, consistent with only the retry reaching the
+Kata-agent dispatcher.
+
+With a 200-ms first-attempt deadline, three of five runs retried and all
+five reached the first response in 1.515 to 1.822 s. Opening and closing an
+empty vsock connection before the RPC gave five first-attempt successes and
+1.445 to 1.555 s first responses. Waiting 20 ms without that connection
+gave four successes and one timeout in five runs. These short, sequential
+arms locate the delay after the host writes the first request. They do not
+separate a vsock reset race from a guest-readiness delay. QEMU schedules a
+vsock transport-reset event after non-CPR state load; its timing needs a
+guest-side trace before treating a short retry or connection prime as a fix.
+The individual diagnostic timings are in `data/qemu-rpc-diagnosis.json`.
 
 ## Verified cache and repeated Diff
 

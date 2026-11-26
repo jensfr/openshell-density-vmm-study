@@ -17,8 +17,9 @@ OpenShell resume request and an agent action, plus isolation and recovery tests.
 QEMU has a Red Hat product and team. That lowers the cost of owning updates,
 security fixes and support. Firecracker gave the fastest first response in
 the latest cold test. That result gives it a clear place in the prototype.
-The cold QEMU path has a repeatable two-second agent-connection stall that
-needs a trace before any latency promise. CH v53 was tested with `Copy`
+The cold QEMU path has a repeatable two-second first-agent-RPC stall. The
+host writes the request, receives no reply, then succeeds on a new connection.
+The guest-side cause needs a trace before any latency promise. CH v53 was tested with `Copy`
 restore. Its `OnDemand` mode was not qualified in this study.
 
 ## Headline result
@@ -51,6 +52,14 @@ AF_VSOCK; CH and Firecracker used hybrid sockets. The numbers compare the
 tested backend configurations, not identical device stacks. The sample size
 is too small to claim production tail latency.
 
+The cold QEMU tail came mainly from the first agent RPC. It timed out after
+two seconds in 22 of 35 runs. Those runs reached the first response in
+3.468 s at median, 2.033 s later than their paired Firecracker runs. In
+the other 13 rounds, QEMU took 1.474 s at median, 0.075 s later than
+Firecracker. A new vsock connection answered the same RPC in milliseconds.
+The guest-side cause is still unknown; the shorter retry and connection-prime
+checks are leads, not a qualified fix.
+
 ## What is in this repository
 
 - [Method](METHOD.md): hardware, workload, timer boundaries, cache controls
@@ -61,9 +70,11 @@ is too small to claim production tail latency.
   gates.
 - [OpenShell path](PRODUCT.md): one product with standard and density
   execution profiles, plus the work needed to ship memory-preserving resume.
-- [Data](data/README.md): machine-readable aggregates behind the tables.
+- [Data](data/README.md): machine-readable aggregates and individual timing records.
+- [One-run demo](DEMO.md): commands to rerun the local lifecycle on virtlab2400.
 
-The `data` directory contains host-side timing and resource aggregates. It
+The `data` directory contains host-side timing and resource aggregates, plus
+individual timing records. It
 does not contain VM RAM, guest disks, credentials or raw guest logs. Earlier
 one-off screening runs appear in the reports with their sample counts. They
 must not be mixed with the matched 30- and 35-run series.
