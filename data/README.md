@@ -21,6 +21,7 @@ The reports round values to three decimal places.
 | `qemu-rpc-diagnosis.json` | `rpco1`, `rpco2`, `rpco5`, `rpcfast`, `rpcpr1`, `rpcdl1` | Small QEMU cold-restore controls for the first agent-RPC stall. |
 | `qemu-reset-order.json` | `vst02` | Three QEMU event-path traces around the first agent RPC. |
 | `qemu-guest-agent-trace.json` | `agt06` to `agt10` | Nine traced QEMU lifecycles and one host-disk failure, with per-attempt read times and guest dispatch counts. |
+| `qemu-guest-vsock-trace.json` | `vsk01` to `vsk03` | Ten debug-kernel lifecycles with packet/reset order, accept events and per-attempt RPC times. Diagnosis only. |
 | `qemu-prime-cold.json` | `prm35b` | 35 paired cold-entry QEMU/Firecracker runs with an empty vsock connection before QEMU's first agent RPC. |
 | `qemu-early-full-cold.json` | `efr35` | 35 paired cold-entry runs with QEMU's full 1 GiB read before its background RAM wait. |
 
@@ -42,3 +43,9 @@ The published aggregate files preserve every aggregate currently present in
 that working tree, plus the first-use warm and cold summaries from the test
 host. One-off checks without a repeated series appear in
 [Results](../RESULTS.md) with their sample counts and limits.
+
+`export_guest_vsock_trace.py` reads the separate raw guest-kernel trace
+archive. It exports event order on the guest monotonic clock and asset
+hashes. It omits RPC bodies and replaces kernel addresses with labels.
+An address label can recur for a new socket after the previous socket closes.
+These ten records do not change the 1,433 performance-series records above.
