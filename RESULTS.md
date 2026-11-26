@@ -8,6 +8,12 @@ test containers used OCI, the standard container image format. We did not send
 an OpenShell or Agent Sandbox request or use the Kata shim, the runtime
 component normally called by Kubernetes.
 
+The later [deferred-loading pilot](DEFERRED-LOAD.md) tests a different QEMU
+policy: leave unused RAM unloaded until the guest reads it or another save
+requires it. Four lifecycles passed, with much lower process RAM and a larger
+cost for later reads and saves. Those pilot results use a newer probe and
+remain separate from the timing comparisons below.
+
 ## How to read the tests
 
 A checkpoint or snapshot saves VM memory, virtual-device state and the disk

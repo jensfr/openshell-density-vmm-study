@@ -28,6 +28,13 @@ RAM for QEMU after 30 seconds, versus 63 MiB for Firecracker. QEMU loads the
 rest of saved RAM in the background, while Firecracker File leaves unused
 pages in its file. These process counts do not measure whole-worker capacity.
 
+A later [private QEMU experiment](DEFERRED-LOAD.md) kept process RAM near
+48 MiB by delaying background loading. Warm and cold lifecycles passed,
+including another checkpoint and full data checks. It also exposed a cost:
+reading unused RAM later took longer, and the next save needed an extra
+0.89 s warm or 2.80 s cold to load the remaining pages. These are four pilot
+lifecycles with a newer test image, separate from the timing comparison below.
+
 This is a recommendation for the next prototype, not a product selection. QEMU
 uses an experimental patch. We still need security and failure tests,
 a memory-capacity test, and an actual
@@ -127,6 +134,7 @@ here. These values do not describe its `OnDemand` demand-paged restore option.
 - [Connection-race investigation](RPC-TRACE.md): why the first request stalled.
 - [Resume-command investigation](RESUME-PROFILE.md): the disk-cache delay.
 - [Matched devices and memory](MATCHED-DEVICES.md): the later timing baseline and RAM after a small response.
+- [Deferred QEMU loading](DEFERRED-LOAD.md): low process RAM, another save/restore and the later read cost.
 - [Data](data/README.md): measurements and commands to check the numbers.
 
 ## What has been proved

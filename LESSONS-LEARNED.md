@@ -172,6 +172,31 @@ response times do not imply similar memory use. Process PSS excludes other
 file cache and worker costs; measure concurrent restores before making a
 sandbox-capacity claim.
 
+## 7. Leaving RAM unloaded moves cost to later work
+
+A private patch delayed QEMU's background loader and kept its demand-fault
+handler active. With the same binary, guest and disk, switching background
+loading off kept process PSS near 48 MiB after 30 seconds instead of about
+1,196 MiB. Four lifecycles passed across warm/cold files and both modes.
+The deferred path saved again before reading all application RAM, restored
+that new snapshot, and verified the full original 1 GiB.
+
+The next full save first loaded the missing pages, adding 0.89 seconds warm
+or 2.80 seconds cold. Reading all RAM in growing checked sections took about
+20 to 23 seconds, versus 4.4 seconds with normal loading. The timer includes
+repeated prefix reads. These are four pilot lifecycles, not a new p95
+comparison with Firecracker.
+
+The first large request hit a deadline in the guest test application. Guest
+stderr and its exit status separated that error from a QEMU crash. A slow
+hash also exposed a clock-check mistake: the guest recorded its timestamp
+before hashing, so the test must check it against the request interval.
+
+**Lesson:** Low resident RAM has a cost when the application later reads
+unused state. Test the next checkpoint too. Keep the snapshot available
+while the VM needs it, and count the whole worker before claiming density.
+The [report and data](DEFERRED-LOAD.md) retain the method and limits.
+
 ## Short version for slides
 
 - Guest event logs explained a two-second request timeout: a restore reset

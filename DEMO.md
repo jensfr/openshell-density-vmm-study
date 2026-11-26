@@ -144,6 +144,52 @@ full durable save still takes about five seconds. The tested cards and flush
 settings now match; console and connection implementations still differ. See
 [Method](METHOD.md) before treating this as a product comparison.
 
+## Repeat the private demand-loading experiment
+
+The [later QEMU pilot](DEFERRED-LOAD.md) keeps unused RAM unloaded while
+the VM runs. It uses another private patch and its own newer OCI test image.
+It is separate from the QEMU/Firecracker timing comparison above.
+
+On the prepared host, check that no other test is running and at least 7 GiB
+of disk space is free. This runner uses a 16 GiB container limit, while the
+VM still has 1.5 GiB. Pick a new short output name:
+
+```sh
+sudo unshare --mount --propagation private bash \
+  "$root/deferred-load-20261126/runner-v6/run-deferred-fast-kata.sh" \
+  "$root" dlm01 warm deferred 1
+sudo jq '{lifecycle, mode, cache, second_checkpoint_before_full_read,
+  source_destroyed_before_publication, same_cid_reused_after_termination}' \
+  "$root/dlm01/r01/result.json"
+sudo jq '.samples[] | {after_seconds: .scheduled_seconds,
+  pss_mib: (.vm_processes[0].Pss_kib / 1024), state: .migration.status}' \
+  "$root/dlm01/r01/resumed/idle-memory.json"
+sudo jq '.operations[] | select(.name == "checkpoint_2") |
+  {seconds, phases: [.phases[] | {name, seconds}]}' \
+  "$root/dlm01/r01/measurements.json"
+```
+
+Replace `deferred` with `eager-control` and use a new name to re-enable normal
+background loading in the same QEMU binary. Replace `warm` with `cold-entry`
+to evict and check snapshot-file pages. The runner records four 30-second
+observation windows, so expect several minutes for a complete run.
+The resume operation's total includes those deliberate waits. Its
+`first_sample` phase ends at the first response; `validation` starts the
+restore timer. Their timestamps in `measurements.json` give that interval.
+
+The private binary reads `QEMU_TEST_DEFER_FAST_LOAD=1` from its environment.
+The runner sets this, keeps snapshot files open, and uses the normal QMP
+load/continue commands. Before the next save it pauses the containers, stops
+the VM and calls `x-fast-snapshot-load-drain`. It waits for loading to finish
+before saving a complete new snapshot. Inspect each VM's `qemu.argv.json`
+and `qmp.jsonl` for the exact process and control commands. Do not add this
+flag to the older manual helpers, which lack the required drain sequence.
+
+The runner verifies the original full RAM hash through growing read sections.
+It removes only its synthetic disks and snapshots after success and retains
+commands, logs and results. Do not compare its section-scan total with the
+older single-request full-check timer.
+
 ## Watch the actual VM processes
 
 In a second terminal, run this while a test is active:

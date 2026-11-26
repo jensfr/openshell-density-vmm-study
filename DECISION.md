@@ -92,6 +92,13 @@ loads the remaining saved RAM in the background; Firecracker File leaves
 unused pages in its file. These process counts are not a whole-worker
 capacity measurement. This is the main unresolved density tradeoff.
 
+A [private follow-up](DEFERRED-LOAD.md) kept QEMU near 48 MiB of process PSS
+by delaying background loading. Four warm/cold lifecycles passed, including
+another save before reading all RAM. The remaining pages added 0.89 s warm
+or 2.80 s cold to that next save. Later full scans also took longer. This
+removes the assumption that QEMU must always load all RAM immediately; it
+does not settle worker capacity or the best policy for a real agent.
+
 ## Selection gates
 
 Before selecting a supported backend:
@@ -101,6 +108,8 @@ Before selecting a supported backend:
    from the same immutable snapshot within a declared host budget. Measure
    the whole worker and shared file cache, rather than multiplying process
    memory figures. Qualify CH OnDemand as a demand-paged control.
+   Profile QEMU's deferred fault path and test bounded read-ahead before
+   committing to its loading policy.
 2. **Measure an OpenShell task.** Time a resume request through a working
    endpoint and a completed agent/tool action. Run at least 30 accepted
    warm and cold cases per backend. Keep failed and excluded runs. Record

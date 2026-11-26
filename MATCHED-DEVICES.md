@@ -133,3 +133,8 @@ The [data file](data/matched-devices.json) keeps the timing and memory runs
 separate. Earlier setup attempts stopped on a missing tool, a disk-space
 check and sampler bookkeeping errors. Their records remain in the laptop
 backup. They are outside the reported comparisons.
+
+The later [deferred-loading experiment](DEFERRED-LOAD.md) uses a private QEMU
+patch and a newer probe. It keeps process RAM near 48 MiB and passes another
+save/restore, but later full scans and the next save take longer. Keep that
+four-lifecycle proof separate from this dataset and its timing statistics.

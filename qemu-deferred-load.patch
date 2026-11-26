@@ -1,0 +1,86 @@
+diff --git a/migration/migration.h b/migration/migration.h
+--- a/migration/migration.h
++++ b/migration/migration.h
+@@ -145,6 +145,8 @@
+ 
+     /* Thread to load pages eagerly in fast snapshot load case */
+     bool have_eager_load_thread;
++    /* Private experiment: keep demand loading active until an explicit drain. */
++    bool deferred_fast_load;
+     QemuThread eager_load_thread;
+ 
+     /* For the kernel to send us notifications */
+diff --git a/migration/savevm.c b/migration/savevm.c
+--- a/migration/savevm.c
++++ b/migration/savevm.c
+@@ -3040,7 +3040,11 @@
+     migrate_set_state(&mis->state, MIGRATION_STATUS_POSTCOPY_DEVICE,
+                       MIGRATION_STATUS_POSTCOPY_ACTIVE);
+ 
+-    postcopy_ram_eager_load_setup(mis);
++    mis->deferred_fast_load =
++        g_strcmp0(g_getenv("QEMU_TEST_DEFER_FAST_LOAD"), "1") == 0;
++    if (!mis->deferred_fast_load) {
++        postcopy_ram_eager_load_setup(mis);
++    }
+ }
+ 
+ int qemu_loadvm_state_main(QEMUFile *f, MigrationIncomingState *mis,
+diff --git a/migration/migration.c b/migration/migration.c
+--- a/migration/migration.c
++++ b/migration/migration.c
+@@ -746,7 +746,8 @@
+ 
+ static bool migration_incoming_has_postcopy_thread(MigrationIncomingState *mis)
+ {
+-    return mis->have_listen_thread || mis->have_eager_load_thread;
++    return mis->have_listen_thread || mis->have_eager_load_thread ||
++           mis->deferred_fast_load;
+ }
+ 
+ static void coroutine_fn
+@@ -1339,6 +1340,24 @@
+     return info;
+ }
+ 
++void qmp_x_fast_snapshot_load_drain(Error **errp)
++{
++    MigrationIncomingState *mis = migration_incoming_get_current();
++
++    if (!mis->deferred_fast_load ||
++        mis->state != MIGRATION_STATUS_POSTCOPY_ACTIVE ||
++        postcopy_state_get() != POSTCOPY_INCOMING_RUNNING) {
++        error_setg(errp, "No deferred fast snapshot load is active");
++        return;
++    }
++    if (runstate_is_running()) {
++        error_setg(errp, "Stop the VM before draining deferred snapshot RAM");
++        return;
++    }
++    mis->deferred_fast_load = false;
++    postcopy_ram_eager_load_setup(mis);
++}
++
+ void qmp_migrate_start_postcopy(Error **errp)
+ {
+     MigrationState *s = migrate_get_current();
+diff --git a/qapi/migration.json b/qapi/migration.json
+--- a/qapi/migration.json
++++ b/qapi/migration.json
+@@ -2199,3 +2199,16 @@
+   'data': { 'job-id': 'str',
+             'tag': 'str',
+             'devices': ['str'] } }
++
++##
++# @x-fast-snapshot-load-drain:
++#
++# Start loading pending RAM in the private deferred-load experiment.
++# The VM must be stopped.  Wait for query-migrate to report completed
++# before starting an outgoing migration or releasing the snapshot.
++#
++# Features:
++#
++# @unstable: Private experiment, not a supported interface.
++##
++{ 'command': 'x-fast-snapshot-load-drain', 'features': [ 'unstable' ] }
