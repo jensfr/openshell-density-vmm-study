@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-26",
+  "metric": "first_response_seconds",
+  "statistic": "p95",
+  "units": "seconds",
+  "stages": [
+    {
+      "change": "Run while RAM loads",
+      "warm": {
+        "qemu": 0.829600268,
+        "fc": 0.473237162
+      },
+      "cold": {
+        "qemu": 3.563212311,
+        "fc": 1.586259166
+      }
+    },
+    {
+      "change": "Repair reset order",
+      "warm": {
+        "qemu": 0.788133374,
+        "fc": 0.480922243
+      },
+      "cold": {
+        "qemu": 1.574016835,
+        "fc": 1.593763107
+      }
+    },
+    {
+      "change": "Keep private disk cache",
+      "warm": {
+        "qemu": 0.613817037,
+        "fc": 0.498384529
+      },
+      "cold": {
+        "qemu": 1.576637918,
+        "fc": 1.616049237
+      }
+    }
+  ],
+  "sources": [
+    "matched-fast-warm.json",
+    "matched-fast-cold.json",
+    "qemu-reset-gate-warm.json",
+    "qemu-reset-gate-cold.json",
+    "resume-profile.json"
+  ],
+  "limits": [
+    "Separate series, not additive speedups.",
+    "Device and guest disk-flush policies differ.",
+    "Synthetic 64 KiB check, not a real OpenShell action."
+  ]
+}
