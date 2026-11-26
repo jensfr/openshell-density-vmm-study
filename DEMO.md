@@ -21,10 +21,13 @@ root=/var/home/core/qemu-lifecycle-20261121
 disk=$root/fast-snapshot-20261125/oci-layer-warm1/containers.ext4
 sudo podman ps --format '{{.Names}} {{.Status}}'
 sha256sum "$disk"
+df -h "$root"
 ```
 
 The disk hash should be
 `7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06`.
+Check free space before a run. A trace run failed during fs-verity sealing
+when `/var` reached 100% usage.
 Choose new short series names for each run. These two commands make one cold
 checkpoint and restore per backend:
 

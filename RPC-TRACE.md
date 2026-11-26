@@ -86,14 +86,39 @@ two-second wait in 35 cold runs, but three first RPCs still failed quickly.
 It is a workaround candidate, not a cause or a product fix. After any
 transport change, rerun the cold comparison and vsock isolation checks.
 
-An attempt to enable `agent.log=trace` stopped before the snapshot. The
-tested guest boots its root filesystem read-only. At trace level, Kata's
-policy code tries to create `/tmp/policy.jsonl`. That failed with `EROFS`,
-and the agent aborted because policy initialization returned an error. The
-guest console shows the error and subsequent kernel panic. This is a trace
-setup failure, not evidence about the vsock restore path. The next trace
-needs a writable policy log location or a local Kata-agent change that keeps
-policy loading fail-closed while making the optional debug log nonfatal.
+The first attempt to enable `agent.log=trace` stopped before the snapshot.
+The guest boots its root filesystem read-only. Kata tried to create
+`/tmp/policy.jsonl`, got `EROFS` and aborted policy initialization. We then
+made a separate guest image whose init script mounts a tmpfs at `/tmp` and
+execs the same Rust kata-agent as PID 1. Policy loading still fails closed.
+The measured guest image was left unchanged.
+
+Nine QEMU lifecycles with this trace image passed. Three first RPC reads hit
+the two-second deadline; their retries answered in 6 to 8 ms. The other six
+first reads answered in 15 to 106 ms. Each resumed guest logged one
+`get_guest_details` dispatch. The two failed first calls in `agt07` reached
+the first checked response in 3.668 and 3.704 s; four fast calls in that
+series took 1.468 to 1.682 s. The trace-level agent log still has no socket
+accept or packet-receive event. It confirms the earlier dispatch boundary,
+not the guest-kernel cause. The nine individual records are in
+[qemu-guest-agent-trace.json](data/qemu-guest-agent-trace.json).
+
+A second trace image tried to enable the guest kernel's
+`virtio_transport_recv_pkt` event. Its init script ran, but never reported
+that tracefs was ready before teardown. The mount or event failure needs a
+direct diagnostic. One more run failed while sealing the checkpoint: `/var`
+was full, fs-verity returned `EIO` and Podman reported `ENOSPC`. That run is
+recorded as a failed setup, not a vsock result. Its logs and the nine passing
+runs are backed up on the laptop in
+`/Users/jfreiman/tmp/openshell-density-vmm-study/guest-vsock-trace-20261126.tar.gz`.
+The archive contains logs and timings, not VM RAM or disk images. The host
+had 12 GiB free after its generated trace scratch disks were removed.
+
+Before another series, check free space and verify the pinned guest kernel's
+tracefs support. If it lacks the needed event, use a trace-enabled guest
+kernel or add a small Kata-agent accept log to a private debug build. Compare
+the guest receive path in a timeout and a fast run before changing the
+transport.
 
 For a presentation, the result is simple: a 3.563 s QEMU cold first-response
 p95 concealed a two-second wait on the first vsock RPC. Per-call tracing
