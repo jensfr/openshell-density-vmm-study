@@ -64,6 +64,12 @@ sealing and publication. `first_response_seconds` starts before the private
 disk copy and ends after agent reconnect, time and entropy repair, thaw and
 the first 64-KiB response. The full 1-GiB check continues afterward.
 
+A checked single cold-entry run on 26 November returned 5.243 s checkpoint
+and 1.528 s first response for QEMU, 5.595 s and 1.542 s for Firecracker,
+and 5.670 s and 4.360 s for CH. Another QEMU run answered in 3.538 s after
+the first agent RPC waited two seconds. This variation is why the comparison
+uses repeated runs. The live demo proves the lifecycle, not its p95.
+
 To see the QEMU RPC stall, run the separate instrumented profile. It records
 only timing and byte counts for the first `GetGuestDetails` attempt. The
 `probe_io write` line confirms that the 52-byte ttrpc request was written;

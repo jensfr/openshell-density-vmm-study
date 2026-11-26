@@ -71,6 +71,7 @@ checks are leads, not a qualified fix.
 - [OpenShell path](PRODUCT.md): one product with standard and density
   execution profiles, plus the work needed to ship memory-preserving resume.
 - [Data](data/README.md): machine-readable aggregates and individual timing records.
+- [First-RPC trace](RPC-TRACE.md): evidence for QEMU's cold vsock stall and the next test.
 - [One-run demo](DEMO.md): commands to rerun the local lifecycle on virtlab2400.
 
 The `data` directory contains host-side timing and resource aggregates, plus
