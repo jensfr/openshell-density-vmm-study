@@ -2,8 +2,9 @@
 
 ## Recommendation
 
-Start the OpenShell density prototype with **QEMU**. Test **Firecracker**
-through the same worker interface. Keep **Cloud Hypervisor (CH)** as a
+Keep **QEMU** as the Red Hat ownership candidate and **Firecracker** as
+the density comparison. Resolve the memory-capacity gate before choosing
+the first OpenShell worker backend. Keep **Cloud Hypervisor (CH)** as a
 reference. Here, a backend is the hypervisor program that runs each VM. The
 density design aims to free host RAM while agents are idle, so one OpenShift
 node can hold more sandboxes over time.
@@ -29,14 +30,17 @@ QEMU 11.1.3 executable was about 9 MiB. That excludes shared libraries and VM
 RAM. The newer Fast Snapshot Load build needs its own size and memory check.
 The size of a general QEMU installation does not measure this reduced setup.
 
-QEMU now gets close to Firecracker's cold first-response time in our test. It
+QEMU now has close first-response times in the matched-device test.
+Its background loader still brings the saved RAM into private host memory,
+which matters for sandboxes that wake briefly and then do little work. It
 still needs qualification of Fast Snapshot Load, the experimental
 connection-reset patch and the rule for retaining private disk caches. Fast
 Snapshot Load came from QEMU master, not the earlier 11.1.3 release.
 
 ## Why keep the other two candidates
 
-**Firecracker** remains faster with warm snapshot files. Its narrow device set
+**Firecracker** has a small warm first-response advantage in the latest
+profile and keeps much less process-resident RAM in the single-VM pilot. Its narrow device set
 and block-disk model fit the proposed worker. Red Hat would need a new support
 commitment. The tested API has no virtio-fs shared-directory device. It also
 stores a disk path in the snapshot; that path must exist when loading it. Our
@@ -60,10 +64,10 @@ GiB of data in a 1.5 GiB VM.
 
 | Measurement | QEMU, latest experimental setup | Firecracker, same comparison | CH, earlier separate Copy test |
 |---|---:|---:|---:|
-| First small response, warm | 0.614 | 0.498 | 1.712 |
-| First small response, cold | 1.577 | 1.616 | 4.177 |
-| Full 1 GiB check, cold | 4.007 | 4.696 | 5.422 |
-| Save complete first checkpoint, cold | 5.333 | 5.384 | 5.454 |
+| First small response, warm | 0.612 | 0.588 | 1.712 |
+| First small response, cold | 1.535 | 1.787 | 4.177 |
+| Full 1 GiB check, cold | 4.000 | 4.912 | 5.422 |
+| Save complete first checkpoint, cold | 5.304 | 5.236 | 5.454 |
 
 A checkpoint is the memory, device state and disk files saved so the
 application can continue. The save timer includes ending the original VM
@@ -72,22 +76,31 @@ only 64 KiB of application data, after a new VM process has loaded enough
 state to continue. It is not a completed agent task.
 
 The latest QEMU/Firecracker table uses 30 complete accepted pairs per cache
-condition. All 122 application-state tests passed. One Firecracker run failed
-the host-load rule; an extra pair supplied the replacement. QEMU had no first
-management-request retry in its 61 restores. Its network card, memory balloon
-and console still differ from Firecracker's device setup. Guest disk-flush
-behavior also differs. These numbers cannot choose a product backend alone.
-See [Method](METHOD.md) and [Results](RESULTS.md).
+condition. All 122 application-state tests passed. One warm QEMU run failed
+the host-load rule; an extra pair supplied the replacement. Neither VM has
+a balloon. Both have a NIC and guest disk-flush support enabled. Consoles and
+connection implementations still differ. No accepted QEMU restore retried
+its first agent request. CH ran earlier with a different profile, so its
+column is context, rather than a matched three-way ranking.
+See [matched devices and memory](MATCHED-DEVICES.md).
+
+The separate five-pair memory pilot per cache found about 1,196 MiB of VMM
+process PSS for QEMU after 30 seconds, versus 63 MiB for Firecracker, with
+similar warm and cold results. PSS counts resident process pages and divides
+shared pages among their users. All later full-state checks passed. QEMU
+loads the remaining saved RAM in the background; Firecracker File leaves
+unused pages in its file. These process counts are not a whole-worker
+capacity measurement. This is the main unresolved density tradeoff.
 
 ## Selection gates
 
 Before selecting a supported backend:
 
-1. **Make the comparison fairer.** Use a network card on both QEMU and
-   Firecracker. Test a baseline without a balloon on either, then measure
-   memory-return features separately. Test Firecracker `Writeback`, which
-   supports guest disk flushes, against the existing default-cache result.
-   Keep each change visible in the records and create new snapshots.
+1. **Resolve the memory gate.** The NIC/no-balloon/Writeback timing control
+   and single-VM memory pilot are complete. Now restore 1, 2, 4 and 8 copies
+   from the same immutable snapshot within a declared host budget. Measure
+   the whole worker and shared file cache, rather than multiplying process
+   memory figures. Qualify CH OnDemand as a demand-paged control.
 2. **Measure an OpenShell task.** Time a resume request through a working
    endpoint and a completed agent/tool action. Run at least 30 accepted
    warm and cold cases per backend. Keep failed and excluded runs. Record
@@ -101,9 +114,10 @@ Before selecting a supported backend:
    Check clocks, fresh random-number state, credentials and network policy.
 4. **Measure capacity.** Run many idle and waking sandboxes within a declared
    node memory and storage budget. Count guest RAM, hypervisor memory, saved-file
-   cache, loader memory and the worker itself. Observe memory after one small
-   request followed by idle time, before reading all saved RAM. QEMU loads
-   remaining RAM in the background; Firecracker File loads pages as used.
+   cache, loader memory and the worker itself. The single-VM pilot already
+   observes one small request followed by 30 seconds before reading all RAM.
+   QEMU loads remaining RAM in the background; Firecracker File loads pages
+   as used. This does not establish whole-node sandbox capacity.
 5. **Own the released version.** Use a supportable QEMU release with the
    required feature, or accept the cost of maintaining patches. Qualify CH
    OnDemand before judging its demand-paged path. Test Firecracker's saved

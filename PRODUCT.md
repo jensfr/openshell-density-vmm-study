@@ -132,11 +132,14 @@ also needs a stated CPU and kernel compatibility policy.
 
 ## Delivery stages
 
-1. Build one private density compute driver with one worker Pod, two sandboxes
-   and QEMU. Through the OpenShell API, run an agent action, save its state,
+1. Resolve the [memory-capacity gate](MATCHED-DEVICES.md) before choosing the
+   first worker backend. QEMU remains the Red Hat ownership candidate;
+   Firecracker is the density comparison. Then build one private density
+   compute driver with one worker Pod and two sandboxes.
+   Through the OpenShell API, run an agent action, save its state,
    end its VM process, restore it and complete another action. Keep the same
    sandbox endpoint. Prove that only the authorized copy serves requests.
-   Add Firecracker behind the same interface; keep CH as a reference.
+   Test the other candidate through the same interface; keep CH as a reference.
 2. Compare warm, cold and simultaneous restores with that agent workload.
    Record time to a ready endpoint and completed action, CPU, storage
    reads/writes, peak and steady memory, saved bytes, cache hits and failures.

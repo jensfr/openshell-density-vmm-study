@@ -165,22 +165,38 @@ keeps the snapshot file until background loading finishes.
 `resume_total_seconds` can include later loader waiting and runner cleanup.
 The correction changed the full-read comparison, not first-response latency.
 
-## Devices and disk-write behavior still differ
+## Device and disk-write controls
 
-QEMU has a virtual network card, memory balloon and virtio console.
-Firecracker has disks, vsock and a random-data device, but no network card or
+In the earlier resume-profile comparison, QEMU had a virtual network card,
+memory balloon and virtio console. Firecracker had disks, vsock and a
+random-data device, but no network card or
 balloon in these runs. A balloon allows the guest to return memory to the
 host; it is not required for save/restore. Neither workload sent network
-traffic. The next baseline should include networking on both and omit balloons
-on both, then test memory-return features separately.
+traffic. These differences apply to that historical comparison.
 
 The tested Firecracker configuration defaults to `cache_type=Unsafe` when the
 runner omits that field. It does not advertise guest disk-flush support. An
 API-only check accepted `Writeback`, which does support guest flushes. A flush
-asks storage to finish writes that the guest needs to preserve. We still need
-a VM test with Writeback. Both existing checkpoint paths sync and seal files
-after ending the original VM. That does not make their running-guest flush
+asks storage to finish writes that the guest needs to preserve. Both
+checkpoint paths sync and seal files after ending the original VM.
+That does not make their running-guest flush
 behavior equal.
+
+The later [matched-device comparison](MATCHED-DEVICES.md) ran 30 accepted
+pairs per cache condition with one NIC on both VMs, no balloon, and explicit
+Firecracker `Writeback` against QEMU `cache.no-flush=false`. It checks NIC
+presence before save and after restore, with a fresh private host TAP each
+time. No network traffic runs. Consoles and host-to-guest connection
+implementations still differ. Changed profiles use new snapshots.
+
+A separate five-pair memory pilot per cache condition samples after the
+first small response, then at 0.25, 1, 5 and 30 seconds. The full 1 GiB read
+runs only afterward. The application heartbeat keeps writing a small file.
+Sample collection takes about a tenth of a second; the first observation is
+a window, rather than a count at the exact response instant. Actual sample
+times and collection costs are in the data. These runs stay outside ordinary
+restore-latency tables because their full-read timer includes the 30-second
+wait. Process PSS, cgroup charges and file residency are separate counts.
 
 ## Earlier tests
 
@@ -208,10 +224,11 @@ an OpenShell request, placement, policy, credential renewal, network setup,
 traffic admission or a completed agent tool action. We have not established
 how much wake delay agents tolerate, memory capacity, or cost per sandbox.
 
-The full 1 GiB scan touches every application page. To measure memory saved by
-demand paging, we must first observe a small request followed by idle time.
-Count guest RAM, hypervisor memory, shared file cache, any separate loader,
-and how long saved files must remain available.
+The full 1 GiB scan touches every application page. The later memory pilot
+observes a small request followed by 30 seconds before that scan. It does not
+measure whole-worker capacity. That requires concurrent restores from one
+shared snapshot, accounting for private RAM, file cache, the worker and any
+loader. Saved files must remain available while a running VM needs them.
 
 No arm64 KVM timing, compatible cross-node restore, host reboot, power-loss
 recovery, CSI persistent-volume test or production security qualification was

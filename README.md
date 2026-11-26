@@ -15,18 +15,22 @@ The operating system inside the VM is called the **guest**.
 
 ## Decision in one page
 
-Start the Red Hat OpenShell density prototype with **QEMU**. Keep
-**Firecracker** in the same prototype for comparison. Keep CH as a reference,
+Keep **QEMU** as the Red Hat ownership candidate and **Firecracker** as
+the density comparison. Resolve their memory-capacity difference before
+choosing the first OpenShell worker backend. Keep CH as a reference,
 including its existing use in Agent Substrate.
 
 Red Hat already has a QEMU product and team. That gives QEMU an ownership
-advantage for updates, security fixes and support. Our latest QEMU setup also
-gets close to Firecracker's cold restore time. Firecracker remains faster when
-snapshot files are already cached in host RAM.
+advantage for updates, security fixes and support. The latest comparison has
+close first-response times with a network card and guest flush support on both
+VMs. A separate warm memory pilot found about 1,196 MiB of process-resident
+RAM for QEMU after 30 seconds, versus 63 MiB for Firecracker. QEMU loads the
+rest of saved RAM in the background, while Firecracker File leaves unused
+pages in its file. These process counts do not measure whole-worker capacity.
 
 This is a recommendation for the next prototype, not a product selection. QEMU
-uses an experimental patch. We still need security and failure tests, matched
-devices and disk-write behavior, a memory-capacity test, and an actual
+uses an experimental patch. We still need security and failure tests,
+a memory-capacity test, and an actual
 OpenShell agent task. CH's demand-paged restore remains untested here.
 
 ## Headline result
@@ -48,10 +52,10 @@ cache condition. A pair is one run of each hypervisor with the same setup.
 
 | Snapshot files | Hypervisor | Save complete checkpoint | First small response | Full memory check complete |
 |---|---|---:|---:|---:|
-| Warm | QEMU, experimental patch and private disk cache | 5.370 | 0.614 | 2.925 |
-| Warm | Firecracker | 5.296 | 0.498 | 2.468 |
-| Cold | QEMU, experimental patch and private disk cache | 5.333 | 1.577 | 4.007 |
-| Cold | Firecracker | 5.384 | 1.616 | 4.696 |
+| Warm | QEMU, experimental patch and private disk cache | 5.348 | 0.612 | 2.875 |
+| Warm | Firecracker | 5.206 | 0.588 | 2.660 |
+| Cold | QEMU, experimental patch and private disk cache | 5.304 | 1.535 | 4.000 |
+| Cold | Firecracker | 5.236 | 1.787 | 4.912 |
 
 **Warm** means the saved files were already in the host's RAM cache. **Cold**
 means we removed those files from that cache and checked this before restore.
@@ -70,15 +74,15 @@ and checking 64 KiB of its data. The second ends after checking all 1 GiB.
 Neither measures a completed model request, tool call or OpenShell API
 request.
 
-All 122 save/restore tests passed their application-state checks. One cold
-Firecracker run failed the host-load rule, so we ran an extra pair. Its
-successful QEMU partner stays in the data but is excluded from the table. The
+All 122 save/restore tests in this new profile passed their application-state
+checks. One warm QEMU run failed the host-load rule, so we ran an extra pair.
+Its successful Firecracker partner stays in the data but is excluded from the table. The
 table uses 120 runs in complete accepted pairs.
 
 ## How QEMU got closer to Firecracker
 
-[The step-by-step graph](PROGRESS.md) shows the starting point, the two
-problems we found and the resulting times.
+[The step-by-step graph](PROGRESS.md) shows the earlier tuning stages and the
+two problems we found. The table above adds the later device-profile control.
 
 ![QEMU restore-time progression](progress.png)
 
@@ -87,26 +91,25 @@ is still loading from the saved file. We then found two separate delays:
 
 - A restore-time reset of the host-to-guest connection could close a newly
   opened connection. The first request then waited two seconds and retried.
-  Our experimental QEMU patch removed that observed failure. All 61 QEMU
-  restores in the latest validation answered the first request without retry.
+  Our experimental QEMU patch removed that observed failure. All 60 selected
+  QEMU restores in the new device-profile comparison answered without retry.
 - QEMU spent about 190 ms discarding cached disk pages in a diagnostic run.
   Keeping that cache for our unchanged base image and private writable disks
   reduced the median `cont` resume command from 180 to 20 ms. The existing
   `drop-cache=false` option requires those storage conditions.
 
-The latest median first response was 0.585 s for QEMU and 0.455 s for
-Firecracker warm, and 1.382 s versus 1.452 s cold. A **median** is the middle
+The latest median first response was 0.587 s for QEMU and 0.545 s for
+Firecracker warm, and 1.433 s versus 1.600 s cold. A **median** is the middle
 result. Read [the measurement
 history](RESULTS.md#how-qemu-closed-the-first-response-gap) for each step and
 the limits of comparing separate experiments.
 
-QEMU still had more devices: a network card, a memory balloon and a virtual
-console. Firecracker had no network card or balloon in these tests. A balloon
-lets the guest return memory to the host; it is optional for save/restore.
-Firecracker's drive setting also did not offer the same guest disk-flush
-behavior. Both tests wrote checkpoint files to storage before reporting save
-success. We need matching devices and guest flush behavior before assigning
-the remaining warm delay to the hypervisor itself.
+The new profile has one network card on both VMs, no balloon, and guest disk
+flush requests enabled. A balloon lets the guest return memory to the host;
+it is optional for save/restore. The test checks card presence but sends no
+network traffic. Console and host-to-guest connection implementations still
+differ. [Matched devices and memory](MATCHED-DEVICES.md) gives the controls,
+memory observations and comparison limits.
 
 CH's earlier `Copy` setup, which loads RAM before the guest continues, reached
 1.712 s warm and 4.177 s cold at p95. CH ran separately and was not rerun
@@ -123,6 +126,7 @@ here. These values do not describe its `OnDemand` demand-paged restore option.
 - [One-run demo](DEMO.md): setup, commands, expected output and timing fields.
 - [Connection-race investigation](RPC-TRACE.md): why the first request stalled.
 - [Resume-command investigation](RESUME-PROFILE.md): the disk-cache delay.
+- [Matched devices and memory](MATCHED-DEVICES.md): the later timing baseline and RAM after a small response.
 - [Data](data/README.md): measurements and commands to check the numbers.
 
 ## What has been proved

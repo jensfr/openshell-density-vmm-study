@@ -75,11 +75,12 @@ Choose a new short name such as `democ1`; do not reuse an existing output
 directory. This runs one QEMU test and one Firecracker test, one after the
 other. Each saves a checkpoint and restores it. QEMU uses the experimental
 connection-reset patch and the private-disk cache setting from the latest
-report. Firecracker keeps its recorded device and disk-cache setup.
+report. Both VMs now have one NIC, no balloon, and guest disk flushes enabled.
 
 ```sh
-sudo env QEMU_PRIVATE_DISK_CACHE=1 unshare --mount --propagation private bash \
-  "$root/resume-trace-20261126/runner-cached/run-matched-fast-kata.sh" \
+sudo env QEMU_PRIVATE_DISK_CACHE=1 VMM_MATCHED_DEVICES=1 \
+  unshare --mount --propagation private bash \
+  "$root/matched-devices-20261126/runner-v6/run-matched-fast-kata.sh" \
   "$root" democ1 1 cold-entry "$disk" 0 1 \
   vsock-reset-gate-20261126/build/qemu-system-x86_64
 for backend in qemu fc; do
@@ -94,6 +95,30 @@ snapshot files from the host's RAM cache and checks that before restoring. Use
 whole host cache. `0 1` disables the old empty-connection workaround and
 starts QEMU's full memory check while background loading can still run.
 `unshare` gives the test a private view of host filesystem mounts.
+
+To observe RAM before the full check, run a separate pair with a new name:
+
+```sh
+sudo env QEMU_PRIVATE_DISK_CACHE=1 VMM_MATCHED_DEVICES=1 VMM_IDLE_WINDOW=30 \
+  unshare --mount --propagation private bash \
+  "$root/matched-devices-20261126/runner-v6/run-matched-fast-kata.sh" \
+  "$root" demom1 1 warm "$disk" 0 1 \
+  vsock-reset-gate-20261126/build/qemu-system-x86_64
+for backend in qemu fc; do
+  sudo jq '.samples[] | {after_seconds: .scheduled_seconds,
+    vmm_pss_mib: ([.vm_processes[].Pss_kib] | add / 1024),
+    collection_seconds: ((.end_ns - .start_ns) / 1000000000)}' \
+    "$root/demom1/r01$backend/resumed/idle-memory.json"
+done
+```
+
+PSS counts the process's resident RAM and divides shared pages among users.
+This samples around the first response, then 0.25, 1, 5 and 30 seconds later.
+The heartbeat keeps running, but no application request reads the saved 1 GiB
+until after observation. Each sample takes about a tenth of a second. Use
+`cold-entry` for the cold control. The memory run's `full_response_seconds`
+includes the deliberate 30-second wait, so do not compare it with the ordinary
+latency table. Process PSS excludes other cache and worker costs.
 
 `QEMU_PRIVATE_DISK_CACHE=1` keeps QEMU's virtual-disk cache on restore. Use it
 only with this prepared unchanged base and private writable disks. Do not copy
@@ -113,10 +138,10 @@ sudo jq '.operations[] | select(.name == "resume") | {seconds, phases: [.phases[
   "$root/democ1/r01qemu/measurements.json"
 ```
 
-The current p95 values are 0.614 s warm / 1.577 s cold for QEMU's first
-response and 0.498 / 1.616 s for Firecracker. A single run can differ. The
-full durable save still takes about five seconds. Devices and guest requests
-to finish disk writes are not yet matched between the backends. See
+The current p95 values are 0.612 s warm / 1.535 s cold for QEMU's first
+response and 0.588 / 1.787 s for Firecracker. A single run can differ. The
+full durable save still takes about five seconds. The tested cards and flush
+settings now match; console and connection implementations still differ. See
 [Method](METHOD.md) before treating this as a product comparison.
 
 ## Watch the actual VM processes

@@ -110,8 +110,9 @@ seconds.
 
 QEMU loads the remaining RAM in the background. Firecracker File loads pages
 as the guest uses them. Reading every page immediately after restore hides how
-much RAM a mostly idle sandbox would retain. We must measure one small request
-followed by idle time before making a memory-capacity claim.
+much RAM a mostly idle sandbox would retain. The later pilot delays that
+read and exposes the memory difference described below. A capacity claim
+still needs concurrent restores and whole-worker accounting.
 
 Reading a whole saved file to hash it also warms the host cache. The later
 tests recorded cached pages and used Linux fs-verity file-integrity checks
@@ -125,29 +126,51 @@ measurements](data/verified-cache.json).
 
 ## 5. Equal workload does not mean equal device or durability policy
 
-QEMU had a virtual network card, memory balloon and console. Firecracker had
-disks, vsock and a random-data device, with no network card or balloon. A
-balloon lets the guest return RAM to the host. It is optional for saving and
-restoring state. QEMU used Linux kernel vsock; Firecracker connected its vsock
-channel to a host Unix socket. These differences remain in the numbers, even
-though neither workload sent network traffic.
+The earlier resume-profile test had a NIC and balloon on QEMU but neither
+on Firecracker. Firecracker also used its default `cache_type=Unsafe`, which
+does not advertise guest disk-flush support. A flush asks storage to finish
+writes that the guest needs to preserve. Syncing and sealing checkpoint files
+after the original VM ends does not equal running-guest flush support.
 
-The tested Firecracker API returned `cache_type=Unsafe` when the field was
-omitted, as in our runner. That mode does not advertise guest disk-flush
-support. The API accepted `Writeback`, which supports guest flushes, but we
-have not yet booted and measured that control. A **flush** asks storage to
-finish writes that the guest needs to preserve. Both current runners write and
-seal checkpoint files after ending the original VM process; that does not make
-running-guest flush behavior equal.
+The follow-up used new snapshots with a NIC on each VM, no balloon and
+Firecracker `Writeback` against QEMU `cache.no-flush=false`. It checked the
+NIC before saving and after restoring. Thirty accepted pairs per cache
+condition put warm first-response p95 at 0.612 s for QEMU and 0.588 s for
+Firecracker. Cold p95 was 1.535 s and 1.787 s. No network traffic ran; consoles
+and host-to-guest connection implementations still differ. Changing several
+settings together does not isolate any single device's cost.
 
-The latest cold comparison has 30 complete accepted pairs. QEMU's first
-response took 1.382 s median / 1.577 s p95; Firecracker took 1.452 / 1.616 s.
-One Firecracker run failed the host-load rule and an extra pair replaced it.
-The excluded run and its successful QEMU partner remain in the records.
+**Lesson:** Match required devices and disk-write behavior before assigning
+the remaining delay to the hypervisor. Keep the older results with their
+original profile. See [the follow-up](MATCHED-DEVICES.md).
 
-**Lesson:** Match essential devices and disk-write behavior before assigning
-the remaining delay to the hypervisor itself. Close cold times do not yet
-prove equal memory capacity or suitability for production.
+## 6. Early execution does not mean unused RAM stays unloaded
+
+We delayed the full 1 GiB application check until 30 seconds after the first
+small response. QEMU's warm process PSS grew from about 401 MiB in the first
+observation window to 1,196 MiB at 30 seconds. Firecracker stayed near 63 MiB
+at 30 seconds. Five cold pairs confirmed about the same final counts, with
+QEMU background loading complete by the five-second sample. All later full
+state checks passed. PSS counts resident process pages and divides shared pages
+among their users. Most QEMU PSS was private anonymous RAM.
+
+The source explains the result: QEMU Fast Snapshot Load starts a background
+thread that loads pending pages so incoming migration can finish. Firecracker
+File maps the saved RAM file and loads pages as the guest uses them. Removing
+QEMU's loader alone would leave migration unfinished and change later saves,
+cleanup and the time snapshot files must stay available.
+
+The sampler itself needed fixes. It first looked up a file absent from the
+QEMU snapshot, then a redundant clock check compared a saved response timestamp
+with host time 30 seconds later. The corrected clock check runs at receipt.
+The failed attempts stay outside the final pilot, with their raw records
+preserved. Each sample takes about a tenth of a second, so the first sample
+is an observation window, not an instantaneous reading.
+
+**Lesson:** Measure memory before a test reads every saved page. Similar
+response times do not imply similar memory use. Process PSS excludes other
+file cache and worker costs; measure concurrent restores before making a
+sandbox-capacity claim.
 
 ## Short version for slides
 
@@ -157,7 +180,8 @@ prove equal memory capacity or suitability for production.
 - QEMU event logs plus `strace` found about 190 ms spent discarding disk cache.
   An existing option for our private files reduced median `cont` from 180
   to 20 ms in untraced controls and validation.
-- Warm first response reached 585 ms median for QEMU and 455 ms for Firecracker.
-  Cold p95 was close, 1.577 s and 1.616 s, in the tested configurations.
-- A fast small response does not establish density. Devices, guest flushes,
-  memory use, security and a real OpenShell action need their own tests.
+- With matched NIC/flush settings, warm first-response p95 was 612 ms for
+  QEMU and 588 ms for Firecracker; cold p95 was 1.535 s and 1.787 s.
+- Warm process PSS after 30 seconds was about 1,196 MiB for QEMU and 63 MiB
+  for Firecracker. Shared-snapshot capacity, security and a real OpenShell
+  action still need their own tests.

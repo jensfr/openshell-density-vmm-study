@@ -416,7 +416,8 @@ QEMU's median resume API was 20 ms warm and 22 ms cold. Firecracker's was
 about 1 ms in both. QEMU still has a warm gap. Cold p95 values are close; this
 does not settle device cost, guest flush semantics or memory density. QEMU has
 more configured devices. A separate API check confirmed Firecracker's default
-`cache_type=Unsafe`; an explicit Writeback control is still needed. Checkpoint
+`cache_type=Unsafe`. The later [matched-device control](MATCHED-DEVICES.md)
+completed the NIC, no-balloon and Writeback comparison with new snapshots. Checkpoint
 files are explicitly synced and sealed in both existing paths. CH was not
 rerun.
 

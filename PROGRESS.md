@@ -2,7 +2,10 @@
 
 We began by checking that a saved application could continue in a new VM
 process. We then made the workload larger, compared QEMU with Firecracker,
-and investigated the remaining delays. The graph shows that sequence.
+and investigated the remaining delays. The graph shows that earlier sequence.
+The later [matched-device and memory experiment](MATCHED-DEVICES.md) adds
+controls for network cards and disk flushes. It also tests RAM after a small
+response. Use that report for the latest comparison.
 
 ![QEMU and Firecracker first-response times through the experiments](progress.png)
 
@@ -52,8 +55,9 @@ and 3 use 30 complete accepted pairs per cache condition.
 
 The response checks 64 KiB of a synthetic application's memory after agent
 reconnection, clock/random-state repair and application continuation. It is
-not a completed OpenShell agent task. QEMU still has more devices, and guest
-requests to finish disk writes are handled differently. The full save of
+not a completed OpenShell agent task. The graph uses the earlier profiles
+with different devices and guest flush settings. The linked follow-up
+controls those differences and adds the memory pilot. The full save of
 memory, disk and checked checkpoint files still takes about five seconds.
 Memory capacity, security and a real OpenShell action remain to be tested.
 

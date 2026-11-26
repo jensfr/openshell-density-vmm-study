@@ -276,7 +276,8 @@ attempts, the host-load exclusion, selected pairs and the cache-policy check.
 The helpers live in `tools/qemu-prototype` in the private prototype working
 tree; host commands require that prepared environment.
 
-Next, match devices and guest disk-flush behavior, measure memory after a
-small request followed by idle time, and test isolation and failures. Then
-split the save time by operation and connect a private worker to OpenShell.
+The later [matched-device experiment](MATCHED-DEVICES.md) completed the
+device/flush comparison, sampled RAM after a small response, and split save
+time by operation. Shared-snapshot capacity, isolation and failures remain
+open before connecting a private worker to OpenShell.
 See [Decision](DECISION.md) and [Lessons learned](LESSONS-LEARNED.md).
