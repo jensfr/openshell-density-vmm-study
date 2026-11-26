@@ -9,6 +9,15 @@ durations, but no guest response bodies, RAM, disk contents, credentials or
 guest logs. All timing fields use seconds unless a key states another unit.
 The reports round values to three decimal places.
 
+`resume-profile.json` is a separate experiment. It contains 40 accepted
+unprofiled runs: ten warm default-cache pairs (`rtw10`), five warm private-cache
+pairs (`rcw05`) and five cold private-cache pairs (`rcc05`). It also contains
+two diagnostic profiles and the result of a recheckpoint/clone check. It
+does not add records to `runs.jsonl`. Each new record includes asset hashes,
+API/RPC durations and ordered monotonic timestamps. Run
+`python3 data/check_resume_profile.py` to check counts, timings and aggregates.
+See [the report](../RESUME-PROFILE.md) for the limits of the five-pair pilots.
+
 | File prefix | Source series | Meaning |
 |---|---|---|
 | `matched-fast-` | `matched-fast-20261125` | Earlier 1 GiB same-disk QEMU, Firecracker and CH warm/cold comparison. |

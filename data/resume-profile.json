@@ -1,0 +1,3096 @@
+{
+  "scope": "Direct Rust kata-agent and synthetic OCI workload; no shim or OpenShell",
+  "units": "seconds unless a field states another unit",
+  "date": "2026-11-26",
+  "aggregates": {
+    "rtw10": {
+      "series": [
+        "rtw10"
+      ],
+      "cache": "warm",
+      "disk_sha256": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06",
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "attempted": 20,
+      "accepted": 20,
+      "paired_rounds": 10,
+      "excluded": [],
+      "backends": {
+        "fc": {
+          "accepted": 10,
+          "checkpoint_seconds": {
+            "count": 10,
+            "p50": 5.294561107,
+            "p95": 5.465053835,
+            "min": 5.125943161,
+            "max": 5.465053835
+          },
+          "first_response_seconds": {
+            "count": 10,
+            "p50": 0.452008136,
+            "p95": 0.493288913,
+            "min": 0.42741541,
+            "max": 0.493288913
+          },
+          "resume_total_seconds": {
+            "count": 10,
+            "p50": 2.3939414205,
+            "p95": 2.448919204,
+            "min": 2.337410371,
+            "max": 2.448919204
+          },
+          "full_check_seconds": {
+            "count": 10,
+            "p50": 1.9426798255,
+            "p95": 1.972610155,
+            "min": 1.909912983,
+            "max": 1.972610155
+          },
+          "agent_connect_seconds": {
+            "count": 10,
+            "p50": 0.020525862,
+            "p95": 0.022154061,
+            "min": 0.019483214,
+            "max": 0.022154061
+          },
+          "disk_copy_seconds": {
+            "count": 10,
+            "p50": 0.2606830405,
+            "p95": 0.293547023,
+            "min": 0.243513813,
+            "max": 0.293547023
+          },
+          "snapshot_allocated_bytes": {
+            "count": 10,
+            "p50": 2164441088.0,
+            "p95": 2164441088,
+            "min": 2164441088,
+            "max": 2164441088
+          },
+          "memory_peak_bytes": {
+            "count": 10,
+            "p50": 3757897728.0,
+            "p95": 4833370112,
+            "min": 3439628288,
+            "max": 4833370112
+          },
+          "host_idle_percent": {
+            "count": 10,
+            "p50": 85.59159351478675,
+            "p95": 86.5616221626683,
+            "min": 82.92406075139888,
+            "max": 86.5616221626683
+          },
+          "full_response_seconds": {
+            "count": 10,
+            "p50": 2.3939147185,
+            "p95": 2.448897052,
+            "min": 2.337387544,
+            "max": 2.448897052
+          }
+        },
+        "qemu": {
+          "accepted": 10,
+          "checkpoint_seconds": {
+            "count": 10,
+            "p50": 5.223517874000001,
+            "p95": 5.304935824,
+            "min": 5.139591386,
+            "max": 5.304935824
+          },
+          "first_response_seconds": {
+            "count": 10,
+            "p50": 0.7417024805,
+            "p95": 0.779209908,
+            "min": 0.725492043,
+            "max": 0.779209908
+          },
+          "resume_total_seconds": {
+            "count": 10,
+            "p50": 2.9772043025,
+            "p95": 3.149219758,
+            "min": 2.946303641,
+            "max": 3.149219758
+          },
+          "full_check_seconds": {
+            "count": 10,
+            "p50": 2.2416629835,
+            "p95": 2.362673188,
+            "min": 2.18075245,
+            "max": 2.362673188
+          },
+          "agent_connect_seconds": {
+            "count": 10,
+            "p50": 0.2060753735,
+            "p95": 0.221093126,
+            "min": 0.189209379,
+            "max": 0.221093126
+          },
+          "disk_copy_seconds": {
+            "count": 10,
+            "p50": 0.26204327,
+            "p95": 0.276979154,
+            "min": 0.257497196,
+            "max": 0.276979154
+          },
+          "snapshot_allocated_bytes": {
+            "count": 10,
+            "p50": 1770893312.0,
+            "p95": 1771028480,
+            "min": 1770655744,
+            "max": 1771028480
+          },
+          "memory_peak_bytes": {
+            "count": 10,
+            "p50": 4024457216.0,
+            "p95": 5793628160,
+            "min": 4018425856,
+            "max": 5793628160
+          },
+          "host_idle_percent": {
+            "count": 10,
+            "p50": 84.81982822176579,
+            "p95": 86.43453696880374,
+            "min": 84.40273668639053,
+            "max": 86.43453696880374
+          },
+          "full_response_seconds": {
+            "count": 10,
+            "p50": 2.971942547,
+            "p95": 3.143894371,
+            "min": 2.941418193,
+            "max": 3.143894371
+          }
+        }
+      },
+      "qemu_first_response_migration_status": {
+        "postcopy-active": 10
+      },
+      "qemu_full_read_migration_status": {
+        "completed": 10
+      },
+      "qemu_first_rpc": {
+        "failed_attempts": 0,
+        "runs_with_retry": 0,
+        "timeout_runs": 0
+      },
+      "qemu_agent_connect_parts": {
+        "qmp_cont_seconds": {
+          "count": 10,
+          "p50": 0.1796500935,
+          "p95": 0.19458645,
+          "min": 0.160406975,
+          "max": 0.19458645
+        },
+        "agent_rpc_seconds": {
+          "count": 10,
+          "p50": 0.02426508,
+          "p95": 0.026516766,
+          "min": 0.020570326,
+          "max": 0.026516766
+        }
+      },
+      "resume_parts": {
+        "fc": {
+          "resume_api_seconds": {
+            "count": 10,
+            "p50": 0.0010171874999999999,
+            "p95": 0.001417886,
+            "min": 0.000871932,
+            "max": 0.001417886
+          },
+          "resume_protocol_seconds": {
+            "count": 10,
+            "p50": 0.0008675025,
+            "p95": 0.001269751,
+            "min": 0.000720291,
+            "max": 0.001269751
+          },
+          "agent_rpc_wait_seconds": {
+            "count": 10,
+            "p50": 0.0195475365,
+            "p95": 0.021140726,
+            "min": 0.018479839,
+            "max": 0.021140726
+          }
+        },
+        "qemu": {
+          "resume_api_seconds": {
+            "count": 10,
+            "p50": 0.1796500935,
+            "p95": 0.19458645,
+            "min": 0.160406975,
+            "max": 0.19458645
+          },
+          "resume_protocol_seconds": {
+            "count": 10,
+            "p50": 0.179477994,
+            "p95": 0.194429535,
+            "min": 0.160285855,
+            "max": 0.194429535
+          },
+          "agent_rpc_wait_seconds": {
+            "count": 10,
+            "p50": 0.024895201,
+            "p95": 0.027057489,
+            "min": 0.02114116,
+            "max": 0.027057489
+          }
+        }
+      },
+      "paired_qemu_minus_fc": {
+        "checkpoint_seconds": {
+          "count": 10,
+          "p50": -0.04895788049999972,
+          "p95": 0.07516205899999928,
+          "min": -0.32546244899999976,
+          "max": 0.07516205899999928
+        },
+        "first_response_seconds": {
+          "count": 10,
+          "p50": 0.2895888405,
+          "p95": 0.33677101400000004,
+          "min": 0.246999898,
+          "max": 0.33677101400000004
+        },
+        "resume_total_seconds": {
+          "count": 10,
+          "p50": 0.5920457155000001,
+          "p95": 0.7776769219999999,
+          "min": 0.5075975920000002,
+          "max": 0.7776769219999999
+        },
+        "full_check_seconds": {
+          "count": 10,
+          "p50": 0.30753688150000014,
+          "p95": 0.448925032,
+          "min": 0.20814229500000003,
+          "max": 0.448925032
+        },
+        "agent_connect_seconds": {
+          "count": 10,
+          "p50": 0.1851171875,
+          "p95": 0.200869174,
+          "min": 0.168839958,
+          "max": 0.200869174
+        },
+        "disk_copy_seconds": {
+          "count": 10,
+          "p50": -0.000398059499999992,
+          "p95": 0.018052471000000014,
+          "min": -0.027383038999999998,
+          "max": 0.018052471000000014
+        },
+        "snapshot_allocated_bytes": {
+          "count": 10,
+          "p50": -393547776.0,
+          "p95": -393412608,
+          "min": -393785344,
+          "max": -393412608
+        },
+        "memory_peak_bytes": {
+          "count": 10,
+          "p50": 310482944.0,
+          "p95": 960258048,
+          "min": -656695296,
+          "max": 960258048
+        },
+        "host_idle_percent": {
+          "count": 10,
+          "p50": -0.5453553896070673,
+          "p95": 2.373571061351953,
+          "min": -2.034944425575546,
+          "max": 2.373571061351953
+        },
+        "full_response_seconds": {
+          "count": 10,
+          "p50": 0.586688157,
+          "p95": 0.7723757309999999,
+          "min": 0.5027346189999999,
+          "max": 0.7723757309999999
+        }
+      }
+    },
+    "rcw05": {
+      "series": [
+        "rcw05"
+      ],
+      "cache": "warm",
+      "disk_sha256": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06",
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "attempted": 10,
+      "accepted": 10,
+      "paired_rounds": 5,
+      "excluded": [],
+      "backends": {
+        "fc": {
+          "accepted": 5,
+          "checkpoint_seconds": {
+            "count": 5,
+            "p50": 5.267558295,
+            "p95": 5.422089585,
+            "min": 5.212683534,
+            "max": 5.422089585
+          },
+          "first_response_seconds": {
+            "count": 5,
+            "p50": 0.451979986,
+            "p95": 0.46274154,
+            "min": 0.445858698,
+            "max": 0.46274154
+          },
+          "resume_total_seconds": {
+            "count": 5,
+            "p50": 2.388040896,
+            "p95": 2.443046401,
+            "min": 2.378839754,
+            "max": 2.443046401
+          },
+          "full_check_seconds": {
+            "count": 5,
+            "p50": 1.932899408,
+            "p95": 1.980237323,
+            "min": 1.92811309,
+            "max": 1.980237323
+          },
+          "agent_connect_seconds": {
+            "count": 5,
+            "p50": 0.020210006,
+            "p95": 0.021055425,
+            "min": 0.018924962,
+            "max": 0.021055425
+          },
+          "disk_copy_seconds": {
+            "count": 5,
+            "p50": 0.259285083,
+            "p95": 0.267525037,
+            "min": 0.254645237,
+            "max": 0.267525037
+          },
+          "snapshot_allocated_bytes": {
+            "count": 5,
+            "p50": 2164441088,
+            "p95": 2164441088,
+            "min": 2164441088,
+            "max": 2164441088
+          },
+          "memory_peak_bytes": {
+            "count": 5,
+            "p50": 3776733184,
+            "p95": 4566761472,
+            "min": 3439427584,
+            "max": 4566761472
+          },
+          "host_idle_percent": {
+            "count": 5,
+            "p50": 85.28601470420423,
+            "p95": 85.96935028479102,
+            "min": 83.5069641957451,
+            "max": 85.96935028479102
+          },
+          "full_response_seconds": {
+            "count": 5,
+            "p50": 2.38801815,
+            "p95": 2.443023013,
+            "min": 2.378816332,
+            "max": 2.443023013
+          }
+        },
+        "qemu": {
+          "accepted": 5,
+          "checkpoint_seconds": {
+            "count": 5,
+            "p50": 5.216742852,
+            "p95": 5.446197706,
+            "min": 5.069101653,
+            "max": 5.446197706
+          },
+          "first_response_seconds": {
+            "count": 5,
+            "p50": 0.580966341,
+            "p95": 0.603308633,
+            "min": 0.566133737,
+            "max": 0.603308633
+          },
+          "resume_total_seconds": {
+            "count": 5,
+            "p50": 2.812679655,
+            "p95": 2.890425945,
+            "min": 2.746015283,
+            "max": 2.890425945
+          },
+          "full_check_seconds": {
+            "count": 5,
+            "p50": 2.20108573,
+            "p95": 2.285325692,
+            "min": 2.171799181,
+            "max": 2.285325692
+          },
+          "agent_connect_seconds": {
+            "count": 5,
+            "p50": 0.050582583,
+            "p95": 0.053532543,
+            "min": 0.037505941,
+            "max": 0.053532543
+          },
+          "disk_copy_seconds": {
+            "count": 5,
+            "p50": 0.264831762,
+            "p95": 0.279688461,
+            "min": 0.259579328,
+            "max": 0.279688461
+          },
+          "snapshot_allocated_bytes": {
+            "count": 5,
+            "p50": 1770635264,
+            "p95": 1770811392,
+            "min": 1770549248,
+            "max": 1770811392
+          },
+          "memory_peak_bytes": {
+            "count": 5,
+            "p50": 5218447360,
+            "p95": 6328283136,
+            "min": 4554215424,
+            "max": 6328283136
+          },
+          "host_idle_percent": {
+            "count": 5,
+            "p50": 84.843528177273,
+            "p95": 86.18865429124746,
+            "min": 83.85200661074558,
+            "max": 86.18865429124746
+          },
+          "full_response_seconds": {
+            "count": 5,
+            "p50": 2.807389647,
+            "p95": 2.885645234,
+            "min": 2.740629212,
+            "max": 2.885645234
+          }
+        }
+      },
+      "qemu_first_response_migration_status": {
+        "postcopy-active": 5
+      },
+      "qemu_full_read_migration_status": {
+        "completed": 5
+      },
+      "qemu_first_rpc": {
+        "failed_attempts": 0,
+        "runs_with_retry": 0,
+        "timeout_runs": 0
+      },
+      "qemu_agent_connect_parts": {
+        "qmp_cont_seconds": {
+          "count": 5,
+          "p50": 0.024811351,
+          "p95": 0.025494905,
+          "min": 0.014636455,
+          "max": 0.025494905
+        },
+        "agent_rpc_seconds": {
+          "count": 5,
+          "p50": 0.02317581,
+          "p95": 0.026786234,
+          "min": 0.021026021,
+          "max": 0.026786234
+        }
+      },
+      "resume_parts": {
+        "fc": {
+          "resume_api_seconds": {
+            "count": 5,
+            "p50": 0.001021156,
+            "p95": 0.001087772,
+            "min": 0.000900635,
+            "max": 0.001087772
+          },
+          "resume_protocol_seconds": {
+            "count": 5,
+            "p50": 0.000836483,
+            "p95": 0.000852134,
+            "min": 0.000747228,
+            "max": 0.000852134
+          },
+          "agent_rpc_wait_seconds": {
+            "count": 5,
+            "p50": 0.019300561,
+            "p95": 0.020083416,
+            "min": 0.017828743,
+            "max": 0.020083416
+          }
+        },
+        "qemu": {
+          "resume_api_seconds": {
+            "count": 5,
+            "p50": 0.024811351,
+            "p95": 0.025494905,
+            "min": 0.014636455,
+            "max": 0.025494905
+          },
+          "resume_protocol_seconds": {
+            "count": 5,
+            "p50": 0.024655338,
+            "p95": 0.025345376,
+            "min": 0.014487304,
+            "max": 0.025345376
+          },
+          "agent_rpc_wait_seconds": {
+            "count": 5,
+            "p50": 0.023773706,
+            "p95": 0.027378948,
+            "min": 0.021660977,
+            "max": 0.027378948
+          }
+        }
+      },
+      "paired_qemu_minus_fc": {
+        "checkpoint_seconds": {
+          "count": 5,
+          "p50": -0.06376646699999977,
+          "p95": 0.1786394110000007,
+          "min": -0.14358188100000024,
+          "max": 0.1786394110000007
+        },
+        "first_response_seconds": {
+          "count": 5,
+          "p50": 0.12027503900000003,
+          "p95": 0.15132864700000004,
+          "min": 0.11359984799999995,
+          "max": 0.15132864700000004
+        },
+        "resume_total_seconds": {
+          "count": 5,
+          "p50": 0.3884184399999997,
+          "p95": 0.5102580250000002,
+          "min": 0.3671755290000003,
+          "max": 0.5102580250000002
+        },
+        "full_check_seconds": {
+          "count": 5,
+          "p50": 0.25742731799999974,
+          "p95": 0.3572126019999997,
+          "min": 0.23889977299999998,
+          "max": 0.3572126019999997
+        },
+        "agent_connect_seconds": {
+          "count": 5,
+          "p50": 0.030048584,
+          "p95": 0.033097908,
+          "min": 0.017747893,
+          "max": 0.033097908
+        },
+        "disk_copy_seconds": {
+          "count": 5,
+          "p50": 0.0024081230000000398,
+          "p95": 0.018145520999999998,
+          "min": -0.002693274999999995,
+          "max": 0.018145520999999998
+        },
+        "snapshot_allocated_bytes": {
+          "count": 5,
+          "p50": -393805824,
+          "p95": -393629696,
+          "min": -393891840,
+          "max": -393629696
+        },
+        "memory_peak_bytes": {
+          "count": 5,
+          "p50": 1761521664,
+          "p95": 2053095424,
+          "min": 466276352,
+          "max": 2053095424
+        },
+        "host_idle_percent": {
+          "count": 5,
+          "p50": 0.4456492583194489,
+          "p95": 1.0470101187290481,
+          "min": -2.1173436740454434,
+          "max": 1.0470101187290481
+        },
+        "full_response_seconds": {
+          "count": 5,
+          "p50": 0.3822378249999998,
+          "p95": 0.5054997180000003,
+          "min": 0.36181288,
+          "max": 0.5054997180000003
+        }
+      }
+    },
+    "rcc05": {
+      "series": [
+        "rcc05"
+      ],
+      "cache": "cold-entry",
+      "disk_sha256": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06",
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "attempted": 10,
+      "accepted": 10,
+      "paired_rounds": 5,
+      "excluded": [],
+      "backends": {
+        "fc": {
+          "accepted": 5,
+          "checkpoint_seconds": {
+            "count": 5,
+            "p50": 5.285768438,
+            "p95": 5.397505423,
+            "min": 5.178779218,
+            "max": 5.397505423
+          },
+          "first_response_seconds": {
+            "count": 5,
+            "p50": 1.43470634,
+            "p95": 1.496835669,
+            "min": 1.361521592,
+            "max": 1.496835669
+          },
+          "resume_total_seconds": {
+            "count": 5,
+            "p50": 4.489550225,
+            "p95": 4.540126642,
+            "min": 4.417636989,
+            "max": 4.540126642
+          },
+          "full_check_seconds": {
+            "count": 5,
+            "p50": 3.043213333,
+            "p95": 3.127945541,
+            "min": 2.964079169,
+            "max": 3.127945541
+          },
+          "agent_connect_seconds": {
+            "count": 5,
+            "p50": 0.231520084,
+            "p95": 0.262615012,
+            "min": 0.212175849,
+            "max": 0.262615012
+          },
+          "disk_copy_seconds": {
+            "count": 5,
+            "p50": 0.884296171,
+            "p95": 0.91463103,
+            "min": 0.841478668,
+            "max": 0.91463103
+          },
+          "snapshot_allocated_bytes": {
+            "count": 5,
+            "p50": 2164441088,
+            "p95": 2164441088,
+            "min": 2164441088,
+            "max": 2164441088
+          },
+          "memory_peak_bytes": {
+            "count": 5,
+            "p50": 3439689728,
+            "p95": 5011886080,
+            "min": 3439661056,
+            "max": 5011886080
+          },
+          "host_idle_percent": {
+            "count": 5,
+            "p50": 83.92352870987843,
+            "p95": 85.38606252251532,
+            "min": 83.27077890213657,
+            "max": 85.38606252251532
+          },
+          "full_response_seconds": {
+            "count": 5,
+            "p50": 4.489528146,
+            "p95": 4.540104444,
+            "min": 4.417614117,
+            "max": 4.540104444
+          }
+        },
+        "qemu": {
+          "accepted": 5,
+          "checkpoint_seconds": {
+            "count": 5,
+            "p50": 5.074348213,
+            "p95": 5.280284994,
+            "min": 4.970861399,
+            "max": 5.280284994
+          },
+          "first_response_seconds": {
+            "count": 5,
+            "p50": 1.331585723,
+            "p95": 1.407190955,
+            "min": 1.248577741,
+            "max": 1.407190955
+          },
+          "resume_total_seconds": {
+            "count": 5,
+            "p50": 3.901119115,
+            "p95": 4.000301916,
+            "min": 3.783113789,
+            "max": 4.000301916
+          },
+          "full_check_seconds": {
+            "count": 5,
+            "p50": 2.482337495,
+            "p95": 2.490133739,
+            "min": 2.41200152,
+            "max": 2.490133739
+          },
+          "agent_connect_seconds": {
+            "count": 5,
+            "p50": 0.138841823,
+            "p95": 0.15797588,
+            "min": 0.132109544,
+            "max": 0.15797588
+          },
+          "disk_copy_seconds": {
+            "count": 5,
+            "p50": 0.871299467,
+            "p95": 0.942390354,
+            "min": 0.783660287,
+            "max": 0.942390354
+          },
+          "snapshot_allocated_bytes": {
+            "count": 5,
+            "p50": 1770778624,
+            "p95": 1770831872,
+            "min": 1770627072,
+            "max": 1770831872
+          },
+          "memory_peak_bytes": {
+            "count": 5,
+            "p50": 4118216704,
+            "p95": 5888192512,
+            "min": 4117700608,
+            "max": 5888192512
+          },
+          "host_idle_percent": {
+            "count": 5,
+            "p50": 84.17214432815189,
+            "p95": 84.56385384516918,
+            "min": 83.39889627847744,
+            "max": 84.56385384516918
+          },
+          "full_response_seconds": {
+            "count": 5,
+            "p50": 3.792658606,
+            "p95": 3.891652004,
+            "min": 3.725757709,
+            "max": 3.891652004
+          }
+        }
+      },
+      "qemu_first_response_migration_status": {
+        "postcopy-active": 5
+      },
+      "qemu_full_read_migration_status": {
+        "postcopy-active": 5
+      },
+      "qemu_first_rpc": {
+        "failed_attempts": 0,
+        "runs_with_retry": 0,
+        "timeout_runs": 0
+      },
+      "qemu_agent_connect_parts": {
+        "qmp_cont_seconds": {
+          "count": 5,
+          "p50": 0.023225675,
+          "p95": 0.026735252,
+          "min": 0.017795613,
+          "max": 0.026735252
+        },
+        "agent_rpc_seconds": {
+          "count": 5,
+          "p50": 0.11781609,
+          "p95": 0.129481794,
+          "min": 0.107101581,
+          "max": 0.129481794
+        }
+      },
+      "resume_parts": {
+        "fc": {
+          "resume_api_seconds": {
+            "count": 5,
+            "p50": 0.001000031,
+            "p95": 0.001729659,
+            "min": 0.000771032,
+            "max": 0.001729659
+          },
+          "resume_protocol_seconds": {
+            "count": 5,
+            "p50": 0.000833884,
+            "p95": 0.001358887,
+            "min": 0.000681293,
+            "max": 0.001358887
+          },
+          "agent_rpc_wait_seconds": {
+            "count": 5,
+            "p50": 0.230625972,
+            "p95": 0.261835919,
+            "min": 0.210962806,
+            "max": 0.261835919
+          }
+        },
+        "qemu": {
+          "resume_api_seconds": {
+            "count": 5,
+            "p50": 0.023225675,
+            "p95": 0.026735252,
+            "min": 0.017795613,
+            "max": 0.026735252
+          },
+          "resume_protocol_seconds": {
+            "count": 5,
+            "p50": 0.023042793,
+            "p95": 0.026564537,
+            "min": 0.017658082,
+            "max": 0.026564537
+          },
+          "agent_rpc_wait_seconds": {
+            "count": 5,
+            "p50": 0.118514333,
+            "p95": 0.130149492,
+            "min": 0.107649031,
+            "max": 0.130149492
+          }
+        }
+      },
+      "paired_qemu_minus_fc": {
+        "checkpoint_seconds": {
+          "count": 5,
+          "p50": -0.24668879399999977,
+          "p95": -0.005483444000000226,
+          "min": -0.28664270300000005,
+          "max": -0.005483444000000226
+        },
+        "first_response_seconds": {
+          "count": 5,
+          "p50": -0.11294385099999982,
+          "p95": 0.0038218779999998898,
+          "min": -0.17015073800000002,
+          "max": 0.0038218779999998898
+        },
+        "resume_total_seconds": {
+          "count": 5,
+          "p50": -0.6224700019999996,
+          "p95": -0.4173350730000003,
+          "min": -0.7064364360000002,
+          "max": -0.4173350730000003
+        },
+        "full_check_seconds": {
+          "count": 5,
+          "p50": -0.5587141940000002,
+          "p95": -0.4739454300000001,
+          "min": -0.6529325770000001,
+          "max": -0.4739454300000001
+        },
+        "agent_connect_seconds": {
+          "count": 5,
+          "p50": -0.08953259899999999,
+          "p95": -0.080066305,
+          "min": -0.110933155,
+          "max": -0.080066305
+        },
+        "disk_copy_seconds": {
+          "count": 5,
+          "p50": -0.009803155000000063,
+          "p95": 0.05809418300000002,
+          "min": -0.070760292,
+          "max": 0.05809418300000002
+        },
+        "snapshot_allocated_bytes": {
+          "count": 5,
+          "p50": -393662464,
+          "p95": -393609216,
+          "min": -393814016,
+          "max": -393609216
+        },
+        "memory_peak_bytes": {
+          "count": 5,
+          "p50": 678244352,
+          "p95": 2105004032,
+          "min": -893558784,
+          "max": 2105004032
+        },
+        "host_idle_percent": {
+          "count": 5,
+          "p50": 0.1281173763408674,
+          "p95": 0.7462758304603341,
+          "min": -1.014201783730556,
+          "max": 0.7462758304603341
+        },
+        "full_response_seconds": {
+          "count": 5,
+          "p50": -0.6796247899999996,
+          "p95": -0.5259621130000003,
+          "min": -0.7637704369999998,
+          "max": -0.5259621130000003
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "iteration": 1,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.82908563836212,
+      "checkpoint_seconds": 5.304935824,
+      "first_response_seconds": 0.779209908,
+      "full_response_seconds": 3.143894371,
+      "resume_total_seconds": 3.149219758,
+      "full_check_seconds": 2.362673188,
+      "snapshot_allocated_bytes": 1770983424,
+      "agent_connect_seconds": 0.216252786,
+      "disk_copy_seconds": 0.276979154,
+      "memory_peak_bytes": 5793628160,
+      "resume_api_seconds": 0.190203208,
+      "agent_rpc_wait_seconds": 0.024500227,
+      "resume_protocol_seconds": 0.19005328,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.190203208,
+      "agent_rpc_seconds": 0.023839204,
+      "series": "rtw10",
+      "run": "r01qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714426869153601,
+        "resume_return_ns": 1714427059356809,
+        "rpc_start_ns": 1714427060895559,
+        "rpc_return_ns": 1714427085395786
+      }
+    },
+    {
+      "iteration": 1,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 86.5616221626683,
+      "checkpoint_seconds": 5.367308025,
+      "first_response_seconds": 0.457717292,
+      "full_response_seconds": 2.37151864,
+      "resume_total_seconds": 2.371542836,
+      "full_check_seconds": 1.913748156,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.022154061,
+      "disk_copy_seconds": 0.258926683,
+      "memory_peak_bytes": 4833370112,
+      "resume_api_seconds": 0.001003328,
+      "agent_rpc_wait_seconds": 0.021140726,
+      "resume_protocol_seconds": 0.000855758,
+      "series": "rtw10",
+      "run": "r01fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714440913181168,
+        "resume_return_ns": 1714440914184496,
+        "rpc_start_ns": 1714440914185214,
+        "rpc_return_ns": 1714440935325940
+      }
+    },
+    {
+      "iteration": 2,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 85.59774784861959,
+      "checkpoint_seconds": 5.326740101,
+      "first_response_seconds": 0.493288913,
+      "full_response_seconds": 2.448897052,
+      "resume_total_seconds": 2.448919204,
+      "full_check_seconds": 1.955454022,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.021420674,
+      "disk_copy_seconds": 0.293547023,
+      "memory_peak_bytes": 4169207808,
+      "resume_api_seconds": 0.001417886,
+      "agent_rpc_wait_seconds": 0.019993261,
+      "resume_protocol_seconds": 0.001269751,
+      "series": "rtw10",
+      "run": "r02fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714454088184660,
+        "resume_return_ns": 1714454089602546,
+        "rpc_start_ns": 1714454089603191,
+        "rpc_return_ns": 1714454109596452
+      }
+    },
+    {
+      "iteration": 2,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 85.17321016166282,
+      "checkpoint_seconds": 5.224196409,
+      "first_response_seconds": 0.740288811,
+      "full_response_seconds": 2.969998021,
+      "resume_total_seconds": 2.974595451,
+      "full_check_seconds": 2.227567724,
+      "snapshot_allocated_bytes": 1770721280,
+      "agent_connect_seconds": 0.200029773,
+      "disk_copy_seconds": 0.266163984,
+      "memory_peak_bytes": 4228751360,
+      "resume_api_seconds": 0.177634109,
+      "agent_rpc_wait_seconds": 0.02114116,
+      "resume_protocol_seconds": 0.177460756,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.177634109,
+      "agent_rpc_seconds": 0.020570326,
+      "series": "rtw10",
+      "run": "r02qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714467441045789,
+        "resume_return_ns": 1714467618679898,
+        "rpc_start_ns": 1714467619924206,
+        "rpc_return_ns": 1714467641065366
+      }
+    },
+    {
+      "iteration": 3,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 85.36144019301555,
+      "checkpoint_seconds": 5.139591386,
+      "first_response_seconds": 0.764186424,
+      "full_response_seconds": 3.008938529,
+      "resume_total_seconds": 3.014640697,
+      "full_check_seconds": 2.242479397,
+      "snapshot_allocated_bytes": 1770844160,
+      "agent_connect_seconds": 0.212088871,
+      "disk_copy_seconds": 0.257727143,
+      "memory_peak_bytes": 4138110976,
+      "resume_api_seconds": 0.184211131,
+      "agent_rpc_wait_seconds": 0.026711229,
+      "resume_protocol_seconds": 0.18405348,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.184211131,
+      "agent_rpc_seconds": 0.026061782,
+      "series": "rtw10",
+      "run": "r03qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714481270207082,
+        "resume_return_ns": 1714481454418213,
+        "rpc_start_ns": 1714481455572882,
+        "rpc_return_ns": 1714481482284111
+      }
+    },
+    {
+      "iteration": 3,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 86.02761328527292,
+      "checkpoint_seconds": 5.465053835,
+      "first_response_seconds": 0.42741541,
+      "full_response_seconds": 2.337387544,
+      "resume_total_seconds": 2.337410371,
+      "full_check_seconds": 1.909912983,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.019483214,
+      "disk_copy_seconds": 0.243513813,
+      "memory_peak_bytes": 4794806272,
+      "resume_api_seconds": 0.000994055,
+      "agent_rpc_wait_seconds": 0.018479839,
+      "resume_protocol_seconds": 0.000833109,
+      "series": "rtw10",
+      "run": "r03fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714495101061459,
+        "resume_return_ns": 1714495102055514,
+        "rpc_start_ns": 1714495102056350,
+        "rpc_return_ns": 1714495120536189
+      }
+    },
+    {
+      "iteration": 4,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 85.79404767684615,
+      "checkpoint_seconds": 5.20606272,
+      "first_response_seconds": 0.45385395,
+      "full_response_seconds": 2.389125806,
+      "resume_total_seconds": 2.38915289,
+      "full_check_seconds": 1.935215451,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.020682303,
+      "disk_copy_seconds": 0.260181693,
+      "memory_peak_bytes": 3557195776,
+      "resume_api_seconds": 0.001048323,
+      "agent_rpc_wait_seconds": 0.019624354,
+      "resume_protocol_seconds": 0.000882511,
+      "series": "rtw10",
+      "run": "r04fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714508217923327,
+        "resume_return_ns": 1714508218971650,
+        "rpc_start_ns": 1714508218972501,
+        "rpc_return_ns": 1714508238596855
+      }
+    },
+    {
+      "iteration": 4,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 86.43453696880374,
+      "checkpoint_seconds": 5.220612548,
+      "first_response_seconds": 0.729677663,
+      "full_response_seconds": 2.96834768,
+      "resume_total_seconds": 2.974023444,
+      "full_check_seconds": 2.236577592,
+      "snapshot_allocated_bytes": 1771024384,
+      "agent_connect_seconds": 0.205275668,
+      "disk_copy_seconds": 0.257497196,
+      "memory_peak_bytes": 4152967168,
+      "resume_api_seconds": 0.179538843,
+      "agent_rpc_wait_seconds": 0.023902312,
+      "resume_protocol_seconds": 0.179353708,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.179538843,
+      "agent_rpc_seconds": 0.023287324,
+      "series": "rtw10",
+      "run": "r04qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714521463167119,
+        "resume_return_ns": 1714521642705962,
+        "rpc_start_ns": 1714521644529768,
+        "rpc_return_ns": 1714521668432080
+      }
+    },
+    {
+      "iteration": 5,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 85.29763181275084,
+      "checkpoint_seconds": 5.233006525,
+      "first_response_seconds": 0.74311615,
+      "full_response_seconds": 3.070914043,
+      "resume_total_seconds": 3.075887811,
+      "full_check_seconds": 2.325959065,
+      "snapshot_allocated_bytes": 1770942464,
+      "agent_connect_seconds": 0.204734683,
+      "disk_copy_seconds": 0.2643786,
+      "memory_peak_bytes": 4018425856,
+      "resume_api_seconds": 0.179466575,
+      "agent_rpc_wait_seconds": 0.02342727,
+      "resume_protocol_seconds": 0.179308067,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.179466575,
+      "agent_rpc_seconds": 0.02275876,
+      "series": "rtw10",
+      "run": "r05qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714535395143491,
+        "resume_return_ns": 1714535574610066,
+        "rpc_start_ns": 1714535576441198,
+        "rpc_return_ns": 1714535599868468
+      }
+    },
+    {
+      "iteration": 5,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 82.92406075139888,
+      "checkpoint_seconds": 5.345664155,
+      "first_response_seconds": 0.451497857,
+      "full_response_seconds": 2.400266093,
+      "resume_total_seconds": 2.400287984,
+      "full_check_seconds": 1.948710011,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.021095101,
+      "disk_copy_seconds": 0.264776247,
+      "memory_peak_bytes": 3708674048,
+      "resume_api_seconds": 0.001376115,
+      "agent_rpc_wait_seconds": 0.019709291,
+      "resume_protocol_seconds": 0.001170633,
+      "series": "rtw10",
+      "run": "r05fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714549371330440,
+        "resume_return_ns": 1714549372706555,
+        "rpc_start_ns": 1714549372707395,
+        "rpc_return_ns": 1714549392416686
+      }
+    },
+    {
+      "iteration": 6,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 85.47590505873892,
+      "checkpoint_seconds": 5.370155964,
+      "first_response_seconds": 0.446770247,
+      "full_response_seconds": 2.378522719,
+      "resume_total_seconds": 2.378544315,
+      "full_check_seconds": 1.931676703,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.020010602,
+      "disk_copy_seconds": 0.261184388,
+      "memory_peak_bytes": 3439644672,
+      "resume_api_seconds": 0.00111676,
+      "agent_rpc_wait_seconds": 0.018884947,
+      "resume_protocol_seconds": 0.000936959,
+      "series": "rtw10",
+      "run": "r06fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714562754162343,
+        "resume_return_ns": 1714562755279103,
+        "rpc_start_ns": 1714562755279775,
+        "rpc_return_ns": 1714562774164722
+      }
+    },
+    {
+      "iteration": 6,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.49530607494764,
+      "checkpoint_seconds": 5.222839339,
+      "first_response_seconds": 0.725492043,
+      "full_response_seconds": 2.972677159,
+      "resume_total_seconds": 2.977765192,
+      "full_check_seconds": 2.245388325,
+      "snapshot_allocated_bytes": 1771020288,
+      "agent_connect_seconds": 0.196042928,
+      "disk_copy_seconds": 0.260785916,
+      "memory_peak_bytes": 4028989440,
+      "resume_api_seconds": 0.173460531,
+      "agent_rpc_wait_seconds": 0.021699243,
+      "resume_protocol_seconds": 0.173294536,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.173460531,
+      "agent_rpc_seconds": 0.02108474,
+      "series": "rtw10",
+      "run": "r06qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714575913920718,
+        "resume_return_ns": 1714576087381249,
+        "rpc_start_ns": 1714576088253235,
+        "rpc_return_ns": 1714576109952478
+      }
+    },
+    {
+      "iteration": 7,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.49088054112815,
+      "checkpoint_seconds": 5.303583608,
+      "first_response_seconds": 0.759347038,
+      "full_response_seconds": 3.018571775,
+      "resume_total_seconds": 3.025120304,
+      "full_check_seconds": 2.257199332,
+      "snapshot_allocated_bytes": 1770811392,
+      "agent_connect_seconds": 0.213666232,
+      "disk_copy_seconds": 0.260452625,
+      "memory_peak_bytes": 4018597888,
+      "resume_api_seconds": 0.186496106,
+      "agent_rpc_wait_seconds": 0.025739533,
+      "resume_protocol_seconds": 0.186334526,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.186496106,
+      "agent_rpc_seconds": 0.025125099,
+      "series": "rtw10",
+      "run": "r07qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714589995309873,
+        "resume_return_ns": 1714590181805979,
+        "rpc_start_ns": 1714590183224618,
+        "rpc_return_ns": 1714590208964151
+      }
+    },
+    {
+      "iteration": 7,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 84.55418381344307,
+      "checkpoint_seconds": 5.234650818,
+      "first_response_seconds": 0.434064737,
+      "full_response_seconds": 2.373373936,
+      "resume_total_seconds": 2.373397271,
+      "full_check_seconds": 1.939234161,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.020022362,
+      "disk_copy_seconds": 0.245087055,
+      "memory_peak_bytes": 3807084544,
+      "resume_api_seconds": 0.000886412,
+      "agent_rpc_wait_seconds": 0.019126371,
+      "resume_protocol_seconds": 0.000738643,
+      "series": "rtw10",
+      "run": "r07fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714603884514797,
+        "resume_return_ns": 1714603885401209,
+        "rpc_start_ns": 1714603885401776,
+        "rpc_return_ns": 1714603904528147
+      }
+    },
+    {
+      "iteration": 8,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 84.41062176165804,
+      "checkpoint_seconds": 5.262382113,
+      "first_response_seconds": 0.449004927,
+      "full_response_seconds": 2.407510056,
+      "resume_total_seconds": 2.407532569,
+      "full_check_seconds": 1.958448869,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.020369421,
+      "disk_copy_seconds": 0.25906362,
+      "memory_peak_bytes": 3918864384,
+      "resume_api_seconds": 0.000889913,
+      "agent_rpc_wait_seconds": 0.019470719,
+      "resume_protocol_seconds": 0.000736324,
+      "series": "rtw10",
+      "run": "r08fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714617137504778,
+        "resume_return_ns": 1714617138394691,
+        "rpc_start_ns": 1714617138395234,
+        "rpc_return_ns": 1714617157865953
+      }
+    },
+    {
+      "iteration": 8,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.81057080516945,
+      "checkpoint_seconds": 5.285672101,
+      "first_response_seconds": 0.728284107,
+      "full_response_seconds": 2.971207935,
+      "resume_total_seconds": 2.976643413,
+      "full_check_seconds": 2.24084657,
+      "snapshot_allocated_bytes": 1771028480,
+      "agent_connect_seconds": 0.189209379,
+      "disk_copy_seconds": 0.265372094,
+      "memory_peak_bytes": 4018454528,
+      "resume_api_seconds": 0.160406975,
+      "agent_rpc_wait_seconds": 0.027057489,
+      "resume_protocol_seconds": 0.160285855,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.160406975,
+      "agent_rpc_seconds": 0.026516766,
+      "series": "rtw10",
+      "run": "r08qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714630506692483,
+        "resume_return_ns": 1714630667099458,
+        "rpc_start_ns": 1714630668832799,
+        "rpc_return_ns": 1714630695890288
+      }
+    },
+    {
+      "iteration": 9,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.40273668639053,
+      "checkpoint_seconds": 5.20110522,
+      "first_response_seconds": 0.740077803,
+      "full_response_seconds": 2.948614435,
+      "resume_total_seconds": 2.953814601,
+      "full_check_seconds": 2.206581722,
+      "snapshot_allocated_bytes": 1770795008,
+      "agent_connect_seconds": 0.206875079,
+      "disk_copy_seconds": 0.260122731,
+      "memory_peak_bytes": 4019924992,
+      "resume_api_seconds": 0.179761344,
+      "agent_rpc_wait_seconds": 0.025523124,
+      "resume_protocol_seconds": 0.17960228,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.179761344,
+      "agent_rpc_seconds": 0.024960398,
+      "series": "rtw10",
+      "run": "r09qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714644485104144,
+        "resume_return_ns": 1714644664865488,
+        "rpc_start_ns": 1714644666446578,
+        "rpc_return_ns": 1714644691969702
+      }
+    },
+    {
+      "iteration": 9,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 86.43768111196607,
+      "checkpoint_seconds": 5.125943161,
+      "first_response_seconds": 0.452518415,
+      "full_response_seconds": 2.398703631,
+      "resume_total_seconds": 2.398729951,
+      "full_check_seconds": 1.94612549,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.021234069,
+      "disk_copy_seconds": 0.262411523,
+      "memory_peak_bytes": 3708710912,
+      "resume_api_seconds": 0.001031047,
+      "agent_rpc_wait_seconds": 0.020193225,
+      "resume_protocol_seconds": 0.000879247,
+      "series": "rtw10",
+      "run": "r09fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714658109829998,
+        "resume_return_ns": 1714658110861045,
+        "rpc_start_ns": 1714658110861665,
+        "rpc_return_ns": 1714658131054890
+      }
+    },
+    {
+      "iteration": 10,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 85.58543918095393,
+      "checkpoint_seconds": 5.208703976,
+      "first_response_seconds": 0.466012899,
+      "full_response_seconds": 2.438683574,
+      "resume_total_seconds": 2.438706049,
+      "full_check_seconds": 1.972610155,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.020223952,
+      "disk_copy_seconds": 0.269137995,
+      "memory_peak_bytes": 3439628288,
+      "resume_api_seconds": 0.000871932,
+      "agent_rpc_wait_seconds": 0.019342611,
+      "resume_protocol_seconds": 0.000720291,
+      "series": "rtw10",
+      "run": "r10fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714671253334359,
+        "resume_return_ns": 1714671254206291,
+        "rpc_start_ns": 1714671254207142,
+        "rpc_return_ns": 1714671273549753
+      }
+    },
+    {
+      "iteration": 10,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.61621438367774,
+      "checkpoint_seconds": 5.173160416,
+      "first_response_seconds": 0.758821064,
+      "full_response_seconds": 2.941418193,
+      "resume_total_seconds": 2.946303641,
+      "full_check_seconds": 2.18075245,
+      "snapshot_allocated_bytes": 1770655744,
+      "agent_connect_seconds": 0.221093126,
+      "disk_copy_seconds": 0.263300624,
+      "memory_peak_bytes": 4019802112,
+      "resume_api_seconds": 0.19458645,
+      "agent_rpc_wait_seconds": 0.025290175,
+      "resume_protocol_seconds": 0.194429535,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.19458645,
+      "agent_rpc_seconds": 0.024690956,
+      "series": "rtw10",
+      "run": "r10qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": false
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "9c9ee9f621eada793fb57e4051203acc9aacc06665b6b1f6aa09992d92643a82",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1714684578884394,
+        "resume_return_ns": 1714684773470844,
+        "rpc_start_ns": 1714684774676242,
+        "rpc_return_ns": 1714684799966417
+      }
+    },
+    {
+      "iteration": 1,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.843528177273,
+      "checkpoint_seconds": 5.358323118,
+      "first_response_seconds": 0.569699561,
+      "full_response_seconds": 2.770255975,
+      "resume_total_seconds": 2.776135494,
+      "full_check_seconds": 2.196178425,
+      "snapshot_allocated_bytes": 1770549248,
+      "agent_connect_seconds": 0.043886586,
+      "disk_copy_seconds": 0.264831762,
+      "memory_peak_bytes": 6328283136,
+      "resume_api_seconds": 0.019117179,
+      "agent_rpc_wait_seconds": 0.023698864,
+      "resume_protocol_seconds": 0.018970428,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.019117179,
+      "agent_rpc_seconds": 0.023080243,
+      "series": "rcw05",
+      "run": "r01qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715624850303209,
+        "resume_return_ns": 1715624869420388,
+        "rpc_start_ns": 1715624870481262,
+        "rpc_return_ns": 1715624894180126
+      }
+    },
+    {
+      "iteration": 1,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 84.39787891895355,
+      "checkpoint_seconds": 5.422089585,
+      "first_response_seconds": 0.456099713,
+      "full_response_seconds": 2.38801815,
+      "resume_total_seconds": 2.388040896,
+      "full_check_seconds": 1.931859133,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.018924962,
+      "disk_copy_seconds": 0.267525037,
+      "memory_peak_bytes": 4566761472,
+      "resume_api_seconds": 0.001087772,
+      "agent_rpc_wait_seconds": 0.017828743,
+      "resume_protocol_seconds": 0.000837722,
+      "series": "rcw05",
+      "run": "r01fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715638398091447,
+        "resume_return_ns": 1715638399179219,
+        "rpc_start_ns": 1715638399180310,
+        "rpc_return_ns": 1715638417009053
+      }
+    },
+    {
+      "iteration": 2,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 85.46701189106253,
+      "checkpoint_seconds": 5.314313364,
+      "first_response_seconds": 0.451979986,
+      "full_response_seconds": 2.403664235,
+      "resume_total_seconds": 2.403693234,
+      "full_check_seconds": 1.951625594,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.020434635,
+      "disk_copy_seconds": 0.254645237,
+      "memory_peak_bytes": 4167241728,
+      "resume_api_seconds": 0.001021156,
+      "agent_rpc_wait_seconds": 0.019403666,
+      "resume_protocol_seconds": 0.000852134,
+      "series": "rcw05",
+      "run": "r02fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715651701595599,
+        "resume_return_ns": 1715651702616755,
+        "rpc_start_ns": 1715651702617605,
+        "rpc_return_ns": 1715651722021271
+      }
+    },
+    {
+      "iteration": 2,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.91212087894827,
+      "checkpoint_seconds": 5.216742852,
+      "first_response_seconds": 0.603308633,
+      "full_response_seconds": 2.807389647,
+      "resume_total_seconds": 2.812679655,
+      "full_check_seconds": 2.20108573,
+      "snapshot_allocated_bytes": 1770586112,
+      "agent_connect_seconds": 0.053532543,
+      "disk_copy_seconds": 0.272790758,
+      "memory_peak_bytes": 4633518080,
+      "resume_api_seconds": 0.024811351,
+      "agent_rpc_wait_seconds": 0.027378948,
+      "resume_protocol_seconds": 0.024655338,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.024811351,
+      "agent_rpc_seconds": 0.026786234,
+      "series": "rcw05",
+      "run": "r02qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715664947414014,
+        "resume_return_ns": 1715664972225365,
+        "rpc_start_ns": 1715664973557011,
+        "rpc_return_ns": 1715665000935959
+      }
+    },
+    {
+      "iteration": 3,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 83.85200661074558,
+      "checkpoint_seconds": 5.446197706,
+      "first_response_seconds": 0.566133737,
+      "full_response_seconds": 2.740629212,
+      "resume_total_seconds": 2.746015283,
+      "full_check_seconds": 2.171799181,
+      "snapshot_allocated_bytes": 1770655744,
+      "agent_connect_seconds": 0.037505941,
+      "disk_copy_seconds": 0.261647844,
+      "memory_peak_bytes": 5829828608,
+      "resume_api_seconds": 0.014636455,
+      "agent_rpc_wait_seconds": 0.021660977,
+      "resume_protocol_seconds": 0.014487304,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.014636455,
+      "agent_rpc_seconds": 0.021026021,
+      "series": "rcw05",
+      "run": "r03qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715678655598901,
+        "resume_return_ns": 1715678670235356,
+        "rpc_start_ns": 1715678671432691,
+        "rpc_return_ns": 1715678693093668
+      }
+    },
+    {
+      "iteration": 3,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 85.96935028479102,
+      "checkpoint_seconds": 5.267558295,
+      "first_response_seconds": 0.445858698,
+      "full_response_seconds": 2.378816332,
+      "resume_total_seconds": 2.378839754,
+      "full_check_seconds": 1.932899408,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.019758048,
+      "disk_copy_seconds": 0.259239721,
+      "memory_peak_bytes": 3776733184,
+      "resume_api_seconds": 0.001021727,
+      "agent_rpc_wait_seconds": 0.018727393,
+      "resume_protocol_seconds": 0.000836483,
+      "series": "rcw05",
+      "run": "r03fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715691999100114,
+        "resume_return_ns": 1715692000121841,
+        "rpc_start_ns": 1715692000122717,
+        "rpc_return_ns": 1715692018850110
+      }
+    },
+    {
+      "iteration": 4,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 85.28601470420423,
+      "checkpoint_seconds": 5.252426642,
+      "first_response_seconds": 0.451973026,
+      "full_response_seconds": 2.380145516,
+      "resume_total_seconds": 2.38016792,
+      "full_check_seconds": 1.92811309,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.020210006,
+      "disk_copy_seconds": 0.262462025,
+      "memory_peak_bytes": 3439427584,
+      "resume_api_seconds": 0.000900635,
+      "agent_rpc_wait_seconds": 0.019300561,
+      "resume_protocol_seconds": 0.000747228,
+      "series": "rcw05",
+      "run": "r04fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715705070299269,
+        "resume_return_ns": 1715705071199904,
+        "rpc_start_ns": 1715705071200572,
+        "rpc_return_ns": 1715705090501133
+      }
+    },
+    {
+      "iteration": 4,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 86.18865429124746,
+      "checkpoint_seconds": 5.190358806,
+      "first_response_seconds": 0.597733448,
+      "full_response_seconds": 2.885645234,
+      "resume_total_seconds": 2.890425945,
+      "full_check_seconds": 2.285325692,
+      "snapshot_allocated_bytes": 1770635264,
+      "agent_connect_seconds": 0.050582583,
+      "disk_copy_seconds": 0.279688461,
+      "memory_peak_bytes": 5218447360,
+      "resume_api_seconds": 0.025494905,
+      "agent_rpc_wait_seconds": 0.023773706,
+      "resume_protocol_seconds": 0.025345376,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.025494905,
+      "agent_rpc_seconds": 0.02317581,
+      "series": "rcw05",
+      "run": "r04qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715718126323558,
+        "resume_return_ns": 1715718151818463,
+        "rpc_start_ns": 1715718153121535,
+        "rpc_return_ns": 1715718176895241
+      }
+    },
+    {
+      "iteration": 5,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.55397431447415,
+      "checkpoint_seconds": 5.069101653,
+      "first_response_seconds": 0.580966341,
+      "full_response_seconds": 2.820954928,
+      "resume_total_seconds": 2.831464841,
+      "full_check_seconds": 2.237664641,
+      "snapshot_allocated_bytes": 1770811392,
+      "agent_connect_seconds": 0.051104009,
+      "disk_copy_seconds": 0.259579328,
+      "memory_peak_bytes": 4554215424,
+      "resume_api_seconds": 0.025051961,
+      "agent_rpc_wait_seconds": 0.024751271,
+      "resume_protocol_seconds": 0.024885121,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "completed",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.025051961,
+      "agent_rpc_seconds": 0.024149857,
+      "series": "rcw05",
+      "run": "r05qemu",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715731663937560,
+        "resume_return_ns": 1715731688989521,
+        "rpc_start_ns": 1715731690279372,
+        "rpc_return_ns": 1715731715030643
+      }
+    },
+    {
+      "iteration": 5,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 83.5069641957451,
+      "checkpoint_seconds": 5.212683534,
+      "first_response_seconds": 0.46274154,
+      "full_response_seconds": 2.443023013,
+      "resume_total_seconds": 2.443046401,
+      "full_check_seconds": 1.980237323,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.021055425,
+      "disk_copy_seconds": 0.259285083,
+      "memory_peak_bytes": 3439607808,
+      "resume_api_seconds": 0.000962518,
+      "agent_rpc_wait_seconds": 0.020083416,
+      "resume_protocol_seconds": 0.000796802,
+      "series": "rcw05",
+      "run": "r05fc",
+      "accepted": true,
+      "cache": "warm",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715745102743727,
+        "resume_return_ns": 1715745103706245,
+        "rpc_start_ns": 1715745103706996,
+        "rpc_return_ns": 1715745123790412
+      }
+    },
+    {
+      "iteration": 1,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.09037420569545,
+      "checkpoint_seconds": 5.280284994,
+      "first_response_seconds": 1.373801333,
+      "full_response_seconds": 3.860479654,
+      "resume_total_seconds": 3.91765664,
+      "full_check_seconds": 2.484499139,
+      "snapshot_allocated_bytes": 1770831872,
+      "agent_connect_seconds": 0.15797588,
+      "disk_copy_seconds": 0.892387647,
+      "memory_peak_bytes": 5888192512,
+      "resume_api_seconds": 0.026735252,
+      "agent_rpc_wait_seconds": 0.130149492,
+      "resume_protocol_seconds": 0.026564537,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "postcopy-active",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.026735252,
+      "agent_rpc_seconds": 0.129481794,
+      "series": "rcc05",
+      "run": "r01qemu",
+      "accepted": true,
+      "cache": "cold-entry",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715889733606359,
+        "resume_return_ns": 1715889760341611,
+        "rpc_start_ns": 1715889761420979,
+        "rpc_return_ns": 1715889891570471
+      }
+    },
+    {
+      "iteration": 1,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 83.92352870987843,
+      "checkpoint_seconds": 5.285768438,
+      "first_response_seconds": 1.496835669,
+      "full_response_seconds": 4.540104444,
+      "resume_total_seconds": 4.540126642,
+      "full_check_seconds": 3.043213333,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.262615012,
+      "disk_copy_seconds": 0.902190802,
+      "memory_peak_bytes": 3783188480,
+      "resume_api_seconds": 0.000771032,
+      "agent_rpc_wait_seconds": 0.261835919,
+      "resume_protocol_seconds": 0.000681293,
+      "series": "rcc05",
+      "run": "r01fc",
+      "accepted": true,
+      "cache": "cold-entry",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715904583794541,
+        "resume_return_ns": 1715904584565573,
+        "rpc_start_ns": 1715904584565822,
+        "rpc_return_ns": 1715904846401741
+      }
+    },
+    {
+      "iteration": 2,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 83.27077890213657,
+      "checkpoint_seconds": 5.397505423,
+      "first_response_seconds": 1.43470634,
+      "full_response_seconds": 4.497160583,
+      "resume_total_seconds": 4.497181655,
+      "full_check_seconds": 3.062378376,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.221931786,
+      "disk_copy_seconds": 0.874698057,
+      "memory_peak_bytes": 5011886080,
+      "resume_api_seconds": 0.001729659,
+      "agent_rpc_wait_seconds": 0.220191979,
+      "resume_protocol_seconds": 0.001358887,
+      "series": "rcc05",
+      "run": "r02fc",
+      "accepted": true,
+      "cache": "cold-entry",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715920030061868,
+        "resume_return_ns": 1715920031791527,
+        "rpc_start_ns": 1715920031792139,
+        "rpc_return_ns": 1715920251984118
+      }
+    },
+    {
+      "iteration": 2,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 83.39889627847744,
+      "checkpoint_seconds": 5.11086272,
+      "first_response_seconds": 1.331585723,
+      "full_response_seconds": 3.745940155,
+      "resume_total_seconds": 3.854516576,
+      "full_check_seconds": 2.41200152,
+      "snapshot_allocated_bytes": 1770778624,
+      "agent_connect_seconds": 0.136446687,
+      "disk_copy_seconds": 0.871299467,
+      "memory_peak_bytes": 4118327296,
+      "resume_api_seconds": 0.024454898,
+      "agent_rpc_wait_seconds": 0.110940863,
+      "resume_protocol_seconds": 0.024266466,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "postcopy-active",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.024454898,
+      "agent_rpc_seconds": 0.110308655,
+      "series": "rcc05",
+      "run": "r02qemu",
+      "accepted": true,
+      "cache": "cold-entry",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715935303992613,
+        "resume_return_ns": 1715935328447511,
+        "rpc_start_ns": 1715935329488638,
+        "rpc_return_ns": 1715935440429501
+      }
+    },
+    {
+      "iteration": 3,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.56385384516918,
+      "checkpoint_seconds": 5.0314335,
+      "first_response_seconds": 1.300381061,
+      "full_response_seconds": 3.792658606,
+      "resume_total_seconds": 3.901119115,
+      "full_check_seconds": 2.490133739,
+      "snapshot_allocated_bytes": 1770815488,
+      "agent_connect_seconds": 0.138841823,
+      "disk_copy_seconds": 0.843870738,
+      "memory_peak_bytes": 4117700608,
+      "resume_api_seconds": 0.017795613,
+      "agent_rpc_wait_seconds": 0.12025121,
+      "resume_protocol_seconds": 0.017658082,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "postcopy-active",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.017795613,
+      "agent_rpc_seconds": 0.119564432,
+      "series": "rcc05",
+      "run": "r03qemu",
+      "accepted": true,
+      "cache": "cold-entry",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715949902692520,
+        "resume_return_ns": 1715949920488133,
+        "rpc_start_ns": 1715949921271752,
+        "rpc_return_ns": 1715950041522962
+      }
+    },
+    {
+      "iteration": 3,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 83.81757801470884,
+      "checkpoint_seconds": 5.178779218,
+      "first_response_seconds": 1.470531799,
+      "full_response_seconds": 4.434675854,
+      "resume_total_seconds": 4.434699448,
+      "full_check_seconds": 2.964079169,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.249774978,
+      "disk_copy_seconds": 0.91463103,
+      "memory_peak_bytes": 3439689728,
+      "resume_api_seconds": 0.001000031,
+      "agent_rpc_wait_seconds": 0.248765112,
+      "resume_protocol_seconds": 0.000833884,
+      "series": "rcc05",
+      "run": "r03fc",
+      "accepted": true,
+      "cache": "cold-entry",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715964684102504,
+        "resume_return_ns": 1715964685102535,
+        "rpc_start_ns": 1715964685103022,
+        "rpc_return_ns": 1715964933868134
+      }
+    },
+    {
+      "iteration": 4,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 84.78699670668225,
+      "checkpoint_seconds": 5.321037007,
+      "first_response_seconds": 1.403369077,
+      "full_response_seconds": 4.417614117,
+      "resume_total_seconds": 4.417636989,
+      "full_check_seconds": 3.014196543,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.231520084,
+      "disk_copy_seconds": 0.884296171,
+      "memory_peak_bytes": 3439677440,
+      "resume_api_seconds": 0.000884439,
+      "agent_rpc_wait_seconds": 0.230625972,
+      "resume_protocol_seconds": 0.000740233,
+      "series": "rcc05",
+      "run": "r04fc",
+      "accepted": true,
+      "cache": "cold-entry",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715980128105893,
+        "resume_return_ns": 1715980128990332,
+        "rpc_start_ns": 1715980128991020,
+        "rpc_return_ns": 1715980359616992
+      }
+    },
+    {
+      "iteration": 4,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.17214432815189,
+      "checkpoint_seconds": 5.074348213,
+      "first_response_seconds": 1.407190955,
+      "full_response_seconds": 3.891652004,
+      "resume_total_seconds": 4.000301916,
+      "full_check_seconds": 2.482337495,
+      "snapshot_allocated_bytes": 1770627072,
+      "agent_connect_seconds": 0.141987485,
+      "disk_copy_seconds": 0.942390354,
+      "memory_peak_bytes": 4118216704,
+      "resume_api_seconds": 0.022388868,
+      "agent_rpc_wait_seconds": 0.118514333,
+      "resume_protocol_seconds": 0.022224313,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "postcopy-active",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.022388868,
+      "agent_rpc_seconds": 0.11781609,
+      "series": "rcc05",
+      "run": "r04qemu",
+      "accepted": true,
+      "cache": "cold-entry",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1715995389108111,
+        "resume_return_ns": 1715995411496979,
+        "rpc_start_ns": 1715995412570146,
+        "rpc_return_ns": 1715995531084479
+      }
+    },
+    {
+      "iteration": 5,
+      "backend": "qemu",
+      "status": 0,
+      "host_idle_percent": 84.37186073878476,
+      "checkpoint_seconds": 4.970861399,
+      "first_response_seconds": 1.248577741,
+      "full_response_seconds": 3.725757709,
+      "resume_total_seconds": 3.783113789,
+      "full_check_seconds": 2.475012964,
+      "snapshot_allocated_bytes": 1770749952,
+      "agent_connect_seconds": 0.132109544,
+      "disk_copy_seconds": 0.783660287,
+      "memory_peak_bytes": 4117905408,
+      "resume_api_seconds": 0.023225675,
+      "agent_rpc_wait_seconds": 0.107649031,
+      "resume_protocol_seconds": 0.023042793,
+      "migration_status": "postcopy-active",
+      "full_read_migration_status": "postcopy-active",
+      "first_rpc_failures": 0,
+      "first_rpc_timeout": false,
+      "qmp_cont_seconds": 0.023225675,
+      "agent_rpc_seconds": 0.107101581,
+      "series": "rcc05",
+      "run": "r05qemu",
+      "accepted": true,
+      "cache": "cold-entry",
+      "assets_sha256": {
+        "qemu": "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1716009884491597,
+        "resume_return_ns": 1716009907717272,
+        "rpc_start_ns": 1716009908941496,
+        "rpc_return_ns": 1716010016590527
+      }
+    },
+    {
+      "iteration": 5,
+      "backend": "fc",
+      "status": 0,
+      "host_idle_percent": 85.38606252251532,
+      "checkpoint_seconds": 5.24653241,
+      "first_response_seconds": 1.361521592,
+      "full_response_seconds": 4.489528146,
+      "resume_total_seconds": 4.489550225,
+      "full_check_seconds": 3.127945541,
+      "snapshot_allocated_bytes": 2164441088,
+      "agent_connect_seconds": 0.212175849,
+      "disk_copy_seconds": 0.841478668,
+      "memory_peak_bytes": 3439661056,
+      "resume_api_seconds": 0.001201519,
+      "agent_rpc_wait_seconds": 0.210962806,
+      "resume_protocol_seconds": 0.000994041,
+      "series": "rcc05",
+      "run": "r05fc",
+      "accepted": true,
+      "cache": "cold-entry",
+      "assets_sha256": {
+        "firecracker": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "40ddfdfc810d39fa33e098857217ae6679a221358b4cc8c2a48854750888a5ae",
+        "disk": "7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06"
+      },
+      "instrumentation": {
+        "resume-trace": false,
+        "resume-trace-stages": false,
+        "resume-profiler": false,
+        "private-disk-cache": true
+      },
+      "memory_mib": 1536,
+      "working_set_mib": 1024,
+      "source_hashes_sha256": "ff7c9959dba484fd661aa5ee94cdf2cfa6deee33e909487fdd89da77d0b3f669",
+      "resume_order": {
+        "clock": "monotonic_ns",
+        "resume_start_ns": 1716024653037791,
+        "resume_return_ns": 1716024654239310,
+        "rpc_start_ns": 1716024654240143,
+        "rpc_return_ns": 1716024865202949
+      }
+    }
+  ],
+  "diagnostic_profiles": {
+    "rst05-default-cache": {
+      "run": "r01qemu",
+      "resume_api_seconds": 0.258241276,
+      "block_activation_seconds": 0.1923811435699463,
+      "state_notification_seconds": 0.05207109451293945,
+      "vcpu_start_seconds": 0.0004868507385253906,
+      "stages": [
+        {
+          "name": "qmp_cont_stage:reset_io_status",
+          "offset_seconds": 0.0
+        },
+        {
+          "name": "qmp_cont_stage:block_activate_enter",
+          "offset_seconds": 9.584426879882812e-05
+        },
+        {
+          "name": "qmp_cont_stage:block_activate_exit",
+          "offset_seconds": 0.19247698783874512
+        },
+        {
+          "name": "vm_resume_stage:prepare_enter",
+          "offset_seconds": 0.19255280494689941
+        },
+        {
+          "name": "vm_resume_stage:accel_pre_resume_enter",
+          "offset_seconds": 0.19260692596435547
+        },
+        {
+          "name": "vm_resume_stage:accel_pre_resume_exit",
+          "offset_seconds": 0.1926419734954834
+        },
+        {
+          "name": "vm_resume_stage:enable_ticks_enter",
+          "offset_seconds": 0.19286799430847168
+        },
+        {
+          "name": "vm_resume_stage:enable_ticks_exit",
+          "offset_seconds": 0.19289684295654297
+        },
+        {
+          "name": "vm_resume_stage:notify_exit",
+          "offset_seconds": 0.2450559139251709
+        },
+        {
+          "name": "vm_resume_stage:vcpus_enter",
+          "offset_seconds": 0.24509596824645996
+        },
+        {
+          "name": "vm_resume_stage:vcpus_exit",
+          "offset_seconds": 0.24558281898498535
+        },
+        {
+          "name": "qmp_cont_stage:vm_start_exit",
+          "offset_seconds": 0.24563384056091309
+        }
+      ],
+      "trace_clock": "host UTC timestamps; compare durations within this trace",
+      "cache_drop_calls": [
+        {
+          "seconds": 0.029472,
+          "file": "image",
+          "dontneed": true
+        },
+        {
+          "seconds": 0.1612,
+          "file": "containers.ext4",
+          "dontneed": true
+        }
+      ],
+      "cache_drop_seconds": 0.190672,
+      "profiler_scope": "main-thread calls entered during block activation",
+      "slow_main_thread_calls": [
+        {
+          "syscall": "fadvise64",
+          "seconds": 0.1612
+        },
+        {
+          "syscall": "fadvise64",
+          "seconds": 0.029472
+        },
+        {
+          "syscall": "lseek",
+          "seconds": 4.3e-05
+        },
+        {
+          "syscall": "fcntl",
+          "seconds": 3.6e-05
+        },
+        {
+          "syscall": "fcntl",
+          "seconds": 2.6e-05
+        }
+      ]
+    },
+    "rsc01-private-cache": {
+      "run": "r01qemu",
+      "resume_api_seconds": 0.072220891,
+      "block_activation_seconds": 0.001341104507446289,
+      "state_notification_seconds": 0.05508899688720703,
+      "vcpu_start_seconds": 0.0006079673767089844,
+      "stages": [
+        {
+          "name": "qmp_cont_stage:reset_io_status",
+          "offset_seconds": 0.0
+        },
+        {
+          "name": "qmp_cont_stage:block_activate_enter",
+          "offset_seconds": 0.0002918243408203125
+        },
+        {
+          "name": "qmp_cont_stage:block_activate_exit",
+          "offset_seconds": 0.0016329288482666016
+        },
+        {
+          "name": "vm_resume_stage:prepare_enter",
+          "offset_seconds": 0.001734018325805664
+        },
+        {
+          "name": "vm_resume_stage:accel_pre_resume_enter",
+          "offset_seconds": 0.0017788410186767578
+        },
+        {
+          "name": "vm_resume_stage:accel_pre_resume_exit",
+          "offset_seconds": 0.0018239021301269531
+        },
+        {
+          "name": "vm_resume_stage:enable_ticks_enter",
+          "offset_seconds": 0.002015829086303711
+        },
+        {
+          "name": "vm_resume_stage:enable_ticks_exit",
+          "offset_seconds": 0.002077817916870117
+        },
+        {
+          "name": "vm_resume_stage:notify_exit",
+          "offset_seconds": 0.05726194381713867
+        },
+        {
+          "name": "vm_resume_stage:vcpus_enter",
+          "offset_seconds": 0.057298898696899414
+        },
+        {
+          "name": "vm_resume_stage:vcpus_exit",
+          "offset_seconds": 0.0579068660736084
+        },
+        {
+          "name": "qmp_cont_stage:vm_start_exit",
+          "offset_seconds": 0.05797290802001953
+        }
+      ],
+      "trace_clock": "host UTC timestamps; compare durations within this trace",
+      "cache_drop_calls": [],
+      "cache_drop_seconds": 0,
+      "profiler_scope": "main-thread calls entered during block activation",
+      "slow_main_thread_calls": [
+        {
+          "syscall": "lseek",
+          "seconds": 0.00017
+        },
+        {
+          "syscall": "fcntl",
+          "seconds": 4.5e-05
+        },
+        {
+          "syscall": "fcntl",
+          "seconds": 1.8e-05
+        },
+        {
+          "syscall": "fcntl",
+          "seconds": 1.8e-05
+        },
+        {
+          "syscall": "fcntl",
+          "seconds": 1.8e-05
+        }
+      ]
+    }
+  },
+  "diagnostic_binary_sha256": "7ad5c71f008293dde6fc66afb15095e9392f762c7d8152deeadf72c8a7e40a17",
+  "lifecycle": {
+    "status": "passed",
+    "checks": [
+      "full 1 GiB state",
+      "64 MiB mutation and second checkpoint",
+      "two independent clones",
+      "private disk writes",
+      "unchanged source disks"
+    ],
+    "first_agent_rpc": {
+      "resumed": [
+        {
+          "seconds": 0.022459754,
+          "success": true
+        }
+      ],
+      "clone-a": [
+        {
+          "seconds": 0.023983954,
+          "success": true
+        }
+      ],
+      "clone-b": [
+        {
+          "seconds": 0.029546018,
+          "success": true
+        }
+      ]
+    },
+    "limit": "Unsealed lifecycle check, separate from sealed performance runs"
+  }
+}
