@@ -19,8 +19,9 @@ report measures an OpenShell or Agent Sandbox request.
 | Verified local cache | Measure reuse of sealed, already staged files | All 480 restores passed functionally; 449 met the idle gate. Warm verified-cache p95 was below one second for all three VMMs. | 512 MiB guest and 64 MiB data; cache misses and restart recovery are separate. |
 | QEMU Fast Snapshot Load | Test QEMU demand paging without virtiofsd | OCI block-disk lifecycle, second checkpoint and clones passed. QEMU was still loading RAM when warm first responses arrived. | Cold first agent RPC stalled in 22 of 35 same-disk runs. |
 | Same-disk three-VMM run | Compare 1 GiB OCI workload with one disk image | 34 accepted warm QEMU/Firecracker pairs, 35 cold pairs, and 35 CH runs per arm passed. See the table below. | CH ran in a later series, and transport paths differ. |
-| QEMU vsock-prime cold control | Test whether an empty connection changes the first-RPC tail | All 35 QEMU/Firecracker pairs passed. QEMU had no two-second RPC timeout and reached the first checked response in 1.576 s p95. | Three first calls failed quickly and retried. Guest-side reception is not traced. |
+| QEMU vsock-prime cold control | Test whether an empty connection changes the first-RPC tail | All 35 QEMU/Firecracker pairs passed. QEMU had no two-second RPC timeout and reached the first checked response in 1.576 s p95. | Three first calls failed quickly and retried. Priming does not prove reset completion. |
 | QEMU guest-agent trace | Check whether trace-level Kata logs show the first request | Nine traced QEMU lifecycles passed; three first RPCs timed out and retried. | The agent logs dispatch, not socket receive. A later tracefs run failed with the host filesystem full. |
+| QEMU guest-kernel trace | Locate the first-RPC failure | Ten lifecycles passed after retries. Six timeouts and one quick failure followed a reset after the new connection; three first calls succeeded with reset first. One trace identifies the same socket at creation and reset. | Debug kernel, diagnostic sample. No transport repair or production failure-rate claim. |
 | Direct 1 GiB read during QEMU postcopy | Remove the runner's wait before the full read | All 35 cold QEMU/Firecracker pairs passed. Full-response p95 was 4.094 s for QEMU and 4.710 s for Firecracker. | One synthetic OCI workload; QEMU's snapshot file remained needed until background loading finished. |
 | Firecracker Diff | Check repeated small-change checkpoints | Packed Diff publication was below one second at p95. A layered userfaultfd restore passed state and clone checks. | The first Full base was slow; the private Python pager made a full 1 GiB read very slow. Diff is developer preview. |
 
@@ -84,9 +85,9 @@ for Firecracker. Cold-entry p95 was 3.563 s versus 1.586 s. CH Copy reached
 QEMU reported active postcopy at every warm first response and 32 of 35
 cold first responses. In 22 cold runs its first agent RPC hit a two-second
 timeout, then a retry worked. The guest logged one `GetGuestDetails` call
-per run, which places the failure before agent dispatch. A guest-side vsock
-and page-fault trace is still needed to locate the wait. The cold result is a
-repeatable tail in this configuration.
+per run, which places the failure before agent dispatch. The later guest
+trace below identifies a reset-order race. The cold result is a repeatable
+tail in this configuration.
 
 The 22 timeout runs reached the first response in 3.468 s at median; the
 other 13 took 1.474 s. Against the Firecracker run in the same round, the
@@ -112,10 +113,20 @@ arms locate the delay after the host writes the first request. They do not
 separate lost guest reception from delayed guest processing. In a separate
 three-run trace, QEMU notified its post-load vsock transport-reset event
 1.8 to 2.0 ms before the first RPC began. Two first calls still timed out.
-The guest's handling of that event and the request remains untraced. The
-individual diagnostic timings are in `data/qemu-rpc-diagnosis.json` and
+That trace did not establish guest processing order. The individual
+diagnostic timings are in `data/qemu-rpc-diagnosis.json` and
 `data/qemu-reset-order.json`. A short retry or connection prime is a
 workaround candidate, not a qualified fix.
+
+Ten later lifecycles used the bundled debug guest kernel. In six cases the
+guest received the RPC bytes, then reset the connection; the host waited
+for its two-second deadline and the agent logged `ENOTCONN`. One first call
+failed quickly when its bytes arrived just after reset. Three first calls
+succeeded when the guest processed reset before the connection request.
+One trace records the same socket address at connection insertion and reset.
+All full lifecycle checks passed after retries. These are diagnostic runs,
+excluded from the performance comparison. See [RPC trace](RPC-TRACE.md#guest-reset-ordering)
+and `data/qemu-guest-vsock-trace.json`. A transport repair is still pending.
 
 ## QEMU vsock-prime cold control
 

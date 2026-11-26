@@ -2,6 +2,14 @@
 
 ## Finding
 
+Guest-kernel traces found a reset-order race. A new RPC connection can reach
+the guest before it processes QEMU's restore-time vsock reset. The reset then
+closes that new connection. In six diagnostic restores, the request bytes
+arrived before the reset and the host waited for its two-second deadline.
+Three first calls succeeded when the guest processed the reset first. One
+more failed quickly when its request bytes arrived just after the reset.
+The details and scope are in [Guest reset ordering](#guest-reset-ordering).
+
 In the 35 accepted cold-entry rounds with the same 1 GiB OCI workload,
 QEMU's first `GetGuestDetails` call hit a two-second deadline 22 times.
 Those rounds reached the first 64 KiB response in 3.468 s at median,
@@ -73,18 +81,14 @@ We instrumented that event path in a separate QEMU build and ran three cold
 restores. QEMU notified the reset event 1.8 to 2.0 ms before the host began
 its first RPC in all three runs. The first RPC timed out in two runs and
 answered in the third. The reset does **not** leave QEMU after the RPC starts.
-The trace does not show when the guest handles the event or receives the
+That QEMU trace did not show when the guest handled the event or received the
 request. The instrumentation patch and raw logs are kept with the local
 experiment, not in this repository. The three event times are in
 [qemu-reset-order.json](data/qemu-reset-order.json).
 
-The next trace needs guest-side vsock reset, connection and receive events,
-plus Kata-agent accept and dispatch. It should keep the two-second deadline
-and compare a failing run with a fast run. A guest clock marker is needed
-before ordering guest events against host events. Priming removed the
-two-second wait in 35 cold runs, but three first RPCs still failed quickly.
-It is a workaround candidate, not a cause or a product fix. After any
-transport change, rerun the cold comparison and vsock isolation checks.
+The follow-up below records guest reset, connection, receive and accept
+events with the same two-second deadline. It orders kernel events on the
+guest's monotonic clock. Host and guest timestamps are not compared directly.
 
 The first attempt to enable `agent.log=trace` stopped before the snapshot.
 The guest boots its root filesystem read-only. Kata tried to create
@@ -114,14 +118,77 @@ runs are backed up on the laptop in
 The archive contains logs and timings, not VM RAM or disk images. The host
 had 12 GiB free after its generated trace scratch disks were removed.
 
-Before another series, check free space and verify the pinned guest kernel's
-tracefs support. If it lacks the needed event, use a trace-enabled guest
-kernel or add a small Kata-agent accept log to a private debug build. Compare
-the guest receive path in a timeout and a fast run before changing the
-transport.
+## Guest reset ordering
+
+The kernel in `assets/kernel` matches the bundled Kata
+`vmlinux-6.18.56-208` by SHA-256. Its config has `CONFIG_FTRACE` disabled.
+The same local Kata bundle contains `vmlinux-6.18.56-208-debug` with FTRACE,
+vsock events and kprobes. No new download or kernel build was needed.
+
+Ten cold diagnostic lifecycles used that debug kernel and a separate guest
+image. Its init script mounted tracefs under `/tmp` before starting the
+same Rust kata-agent. It recorded port-1024 packets, socket insertion,
+accept calls and the guest's reset handler. All ten full lifecycle checks
+passed after any retry. These runs are excluded from the performance tables.
+
+| Guest ordering | Runs | First RPC result |
+|---|---:|---|
+| New connection and request bytes, then reset | 6 | No reply before the two-second deadline; agent logged `ENOTCONN`. |
+| New connection, reset, then request bytes | 1 | Failed in 1.5 ms; retry succeeded. |
+| Reset, then new connection | 3 | First RPC succeeded in 26 to 39 ms. |
+
+The socket-identity trace in `vsk03/r01qemu` provides a concrete example.
+Times below come from the guest trace clock:
+
+| Guest time | Event |
+|---:|---|
+| 3.021745 s | Guest receives the new connection request. |
+| 3.023135 s | Kernel inserts the new connected socket. |
+| 3.029782 s | Guest receives the 52-byte RPC request. |
+| 3.032375 s | Kata's thread successfully accepts a vsock connection. |
+| 3.046786 s | Restore reset closes the same socket address recorded at insertion. |
+
+Kata then logged `Transport endpoint is not connected`. It did not dispatch
+the first `GetGuestDetails`. The host RPC waited 1.988 s; the retry completed
+in 3.6 ms. The trace contains no response packet for the first request before
+the host deadline. In the two successful socket-identity controls, reset
+processing preceded the new connection and did not reset a connected socket.
+
+The earlier normal-kernel agent logs show the same `ENOTCONN` message in all
+three timeout cases and none of their six first-call successes. That links
+the debug trace to the original symptom. The debug kernel and tracing alter
+timing, so these ten runs do not estimate the failure rate of the measured
+kernel. They establish a mechanism for the failure in this fixture.
+
+The local Linux source handles `VIRTIO_VSOCK_EVENT_TRANSPORT_RESET` by
+resetting all connected sockets. Sending the event from QEMU does not mean
+the guest has finished handling it. This explains why the earlier QEMU-side
+timestamp alone did not resolve the race, and why an empty first connection
+can help. It does not make priming a guaranteed repair.
+
+The [parsed trace](data/qemu-guest-vsock-trace.json) includes every diagnostic
+run, asset hashes and event ordering. It replaces kernel addresses with
+labels and excludes RPC bodies. Addresses can be reused after a close.
+The raw logs, kernel configs and scripts are backed up on the laptop in
+`/Users/jfreiman/tmp/openshell-density-vmm-study/guest-vsock-kernel-trace-20261126.tar.gz`.
+
+## Patch direction
+
+Test an explicit boundary between guest reset completion and the first new
+RPC connection. A host-side timestamp or a fixed sleep cannot prove that
+boundary. Evaluate QEMU/guest transport ordering and whether reset should
+notify the peer promptly, so a lost connection cannot consume the whole
+RPC deadline. Do not suppress the reset: connections from the source VM
+must become invalid after restore.
+
+Start with a private diagnostic patch and verify the guest event order.
+Then rerun the normal-kernel cold comparison and local-vsock isolation
+checks. Include repeated restores, active old sockets, cancellation and
+clones. No QEMU or guest-kernel behavior fix has been implemented yet.
 
 For a presentation, the result is simple: a 3.563 s QEMU cold first-response
 p95 concealed a two-second wait on the first vsock RPC. Per-call tracing
-found the wait; the second connection answered in milliseconds. The reset
-event left QEMU before the first call, so the guest receive path is the next
-place to inspect.
+found the wait. Guest tracing then showed a restore reset closing a newly
+created connection. A retry answered in milliseconds. Separate restore
+cost from reconnect failures before attributing a tail to the hypervisor's
+RAM-loading speed.

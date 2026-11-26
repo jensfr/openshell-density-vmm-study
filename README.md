@@ -20,7 +20,8 @@ p95 for the first response in the latest matched cold run. Firecracker remains
 a useful latency control in the prototype.
 The unprimed cold QEMU path had a repeatable two-second first-agent-RPC stall. The
 host writes the request, receives no reply, then succeeds on a new connection.
-The guest-side cause needs a trace before any latency promise. CH v53 was tested with `Copy`
+Guest traces now show a restore-time vsock reset closing a newly created
+connection. A repair still needs qualification. CH v53 was tested with `Copy`
 restore. Its `OnDemand` mode was not qualified in this study.
 
 ## Headline result
@@ -60,14 +61,16 @@ two seconds in 22 of 35 runs. Those runs reached the first response in
 3.468 s at median, 2.033 s later than their paired Firecracker runs. In
 the other 13 rounds, QEMU took 1.474 s at median, 0.075 s later than
 Firecracker. A new vsock connection answered the same RPC in milliseconds.
-The guest-side cause is still unknown; the shorter retry and connection-prime
-checks are leads, not a qualified fix.
+Ten later debug-kernel traces link failed first calls to guest reset
+processing after the new connection. A socket-identity trace confirms that
+the reset closes the new socket. The shorter retry and connection-prime
+checks remain workarounds, not a qualified fix. See [the trace](RPC-TRACE.md).
 
 A second 35-pair cold run opened and closed an empty vsock connection before
 QEMU's first agent RPC. QEMU then reached the first checked response in
 1.576 s p95, versus Firecracker's 1.526 s. No QEMU call hit the two-second
 timeout, though three first calls failed quickly and retried. This does not
-explain the first-call failures or establish a production tail.
+establish a production tail.
 
 The next 35-pair cold run let QEMU read the full 1 GiB while its background
 load continued. QEMU's first response took 1.587 s p95 and its full checked

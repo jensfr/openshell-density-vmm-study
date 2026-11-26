@@ -40,7 +40,7 @@ for release, security response and support if CH became the product default.
 | Full first checkpoint, tested p95 | 5.270 s | 5.467 s | 5.454 s in earlier Copy series |
 | Demand-paged restore tested here | Yes, Fast Snapshot Load from QEMU master | Yes, File and a private Uffd pager | No qualified OnDemand test |
 | Red Hat ownership today | Existing QEMU product and team | New support commitment needed | New support commitment needed |
-| Main engineering issue | Cold first-RPC vsock tail; new feature qualification | Block storage contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
+| Main engineering issue | Fix and qualify the observed vsock reset race; new feature qualification | Block storage contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
 
 QEMU and Firecracker ran in 35 paired cold rounds for the latest read test.
 CH's Copy values came from an earlier separate series. The table does not
@@ -56,7 +56,8 @@ different operation.
    accepted warm and cold cases per VMM with one workload and record failures,
    p50, p95, p99 when sample size supports it, CPU, I/O and peak memory.
    Include a memory-heavy action after the first response.
-2. Trace QEMU's cold first-RPC failure and qualify a repair or bounded retry.
+2. Fix QEMU's observed guest reset/reconnect race and qualify the repair.
+   Retain the guest trace as a regression check; priming remains a workaround.
    Qualify QEMU Fast Snapshot Load from a supportable release build. Test
    Firecracker's disk path and any Diff pager under a worker restart.
    Qualify CH OnDemand before comparing it as a lazy option.

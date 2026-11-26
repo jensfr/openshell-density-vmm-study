@@ -113,6 +113,42 @@ The first `1` enables QEMU's empty vsock connection; the second starts its
 full 1 GiB read before waiting for background RAM loading. The 35-pair
 result is in `data/qemu-early-full-cold.json`. A single demo run will vary.
 
+## Inspect the reset race
+
+The completed debug trace is small enough to inspect without running a new
+test. This example shows the guest receiving a request, accepting a
+connection and then resetting that same socket. The host waits until its
+deadline and retries. These logs use the debug guest kernel and are not
+performance samples.
+
+```sh
+sudo head -25 "$root/vsk03/r01qemu/resumed/console.log"
+sudo cat "$root/vsk03/r01qemu/resumed/probe-stages.log"
+```
+
+Compare `sk=` on `connected:` and `reset_socket:`. They match in the failed
+call. Sort events by the timestamp printed inside each kernel trace line;
+the console also contains buffered agent logs with a different clock.
+`vsk03/r02qemu` is a first-call success with reset before the new connection.
+The [trace report](RPC-TRACE.md#guest-reset-ordering) explains the finding.
+
+To repeat the diagnostic, use a fresh name such as `vskdemo`. The prepared
+image mounts tracefs before starting the same agent. The final argument
+selects the debug kernel already present in the Kata bundle.
+
+```sh
+sudo unshare --mount --propagation private bash \
+  "$root/qemu-prototype-vsock-20261126/run-matched-fast-rpc-trace.sh" \
+  "$root" vskdemo 1 cold-entry "$disk" 2s 0 0 \
+  fast-snapshot-20261125/build-offline/qemu-system-x86_64 \
+  trace trace-guest-20261126/image-vsock2 \
+  kata/opt/kata/share/kata-containers/vmlinux-6.18.56-208-debug
+sudo cat "$root/vskdemo/r01qemu/resumed/probe-stages.log"
+```
+
+The race does not appear on every run. A longer RPC deadline or a fixed
+sleep does not establish that the guest has finished processing reset.
+
 ## Start, checkpoint and restore QEMU by hand
 
 ```mermaid
