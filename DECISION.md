@@ -39,6 +39,7 @@ for release, security response and support if CH became the product default.
 | Full 1 GiB response, latest direct-read p95 | 4.094 s | 4.710 s | 5.422 s in earlier Copy series |
 | Full first checkpoint, tested p95 | 5.270 s | 5.467 s | 5.454 s in earlier Copy series |
 | Demand-paged restore tested here | Yes, Fast Snapshot Load from QEMU master | Yes, File and a private Uffd pager | No qualified OnDemand test |
+| Tested RAM load policy | Faults plus background load of remaining RAM | File mapping faults pages as used | Copy loads RAM before the first response |
 | Red Hat ownership today | Existing QEMU product and team | New support commitment needed | New support commitment needed |
 | Main engineering issue | Fix and qualify the observed vsock reset race; new feature qualification | Block storage contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
 
@@ -56,8 +57,10 @@ different operation.
    accepted warm and cold cases per VMM with one workload and record failures,
    p50, p95, p99 when sample size supports it, CPU, I/O and peak memory.
    Include a memory-heavy action after the first response.
-2. Fix QEMU's observed guest reset/reconnect race and qualify the repair.
-   Retain the guest trace as a regression check; priming remains a workaround.
+2. Qualify QEMU's private reset gate or replace its Linux-specific buffer-return
+   assumption with an agreed reset-completion contract. Guest traces, the old
+   connection control and a normal-kernel clone test pass. Keep those as
+   regression checks; priming remains a workaround for the original binary.
    Qualify QEMU Fast Snapshot Load from a supportable release build. Test
    Firecracker's disk path and any Diff pager under a worker restart.
    Qualify CH OnDemand before comparing it as a lazy option.
@@ -68,6 +71,10 @@ different operation.
 4. Measure node density and cost with many idle and waking sandboxes. Count
    VMM, guest, snapshot cache, page cache, pager and worker overhead. Set the
    customer wake-delay and cost targets before choosing a winner.
+   Include a small request followed by idle time. QEMU's background load and
+   Firecracker's File mapping can have different memory costs even when the
+   first response takes the same time. The full-scan test does not measure
+   that difference.
 5. Require a named Red Hat team to own releases, security updates, escalation
    and the supported host and guest matrix.
 

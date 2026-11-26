@@ -172,19 +172,44 @@ labels and excludes RPC bodies. Addresses can be reused after a close.
 The raw logs, kernel configs and scripts are backed up on the laptop in
 `/Users/jfreiman/tmp/openshell-density-vmm-study/guest-vsock-kernel-trace-20261126.tar.gz`.
 
-## Patch direction
+## Private QEMU gate experiment
 
-Test an explicit boundary between guest reset completion and the first new
-RPC connection. A host-side timestamp or a fixed sleep cannot prove that
-boundary. Evaluate QEMU/guest transport ordering and whether reset should
-notify the peer promptly, so a lost connection cannot consume the whole
-RPC deadline. Do not suppress the reset: connections from the source VM
-must become invalid after restore.
+A private QEMU patch now keeps kernel-vhost's data queues stopped until
+Linux returns the reset-event buffer. The inspected guest driver returns
+that buffer after processing the reset. QEMU then starts the data queues.
+The guest kernel, Kata agent and two-second RPC deadline stay unchanged.
+There is no priming connection or fixed delay.
+The [experimental patch](qemu-vsock-reset-gate.patch) applies to the tested
+QEMU source at `a7ae6d28cc50`. The original binary remains available for
+before/after controls.
 
-Start with a private diagnostic patch and verify the guest event order.
-Then rerun the normal-kernel cold comparison and local-vsock isolation
-checks. Include repeated restores, active old sockets, cancellation and
-clones. No QEMU or guest-kernel behavior fix has been implemented yet.
+Ten debug-kernel restores passed with reset before the first connection.
+Every first RPC succeeded without a retry. A separate control kept an old
+source connection open while saving the snapshot. Its guest trace records:
+
+| Guest time | Event |
+|---:|---|
+| 2.991875 s | Source connection inserted. |
+| 3.088737 s | Restore reset closes that same socket. |
+| 3.099863 s | New connection request arrives. |
+
+That first RPC also succeeded. The patch therefore retains reset of source
+connections in this control. The normal guest then passed restore, a second
+checkpoint after changing 64 MiB, and two independent clones. All three
+restores answered the first RPC on the first attempt.
+
+The [parsed gate traces](data/qemu-vsock-reset-gate.json) contain all eleven
+diagnostics, including the held source connection. Raw traces and the
+normal-kernel lifecycle are backed up on the laptop. The archive SHA-256 is
+`1c2c28e8b39dc8a6f1898ae41fcd5a91c04c53c47c4783887511bb905a37a2bd`.
+The QEMU binary SHA-256 is
+`4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b`.
+
+This is a private experiment, not a qualified QEMU fix. Returning an event
+buffer is not a defined virtio reset acknowledgment. Other guests, packed
+queues, device reset and snapshots while reset is pending need separate
+work. A missing buffer return can keep the data path stopped. Local-vsock
+isolation and cancellation tests also remain open for this patch.
 
 For a presentation, the result is simple: a 3.563 s QEMU cold first-response
 p95 concealed a two-second wait on the first vsock RPC. Per-call tracing

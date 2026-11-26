@@ -68,6 +68,14 @@ guest, probe binary, one-vCPU setting and cold-entry rule matched the prior
 primed control. This change tests the timing boundary of a guest read; it
 does not qualify other agent actions.
 
+QEMU Fast Snapshot Load has both a fault thread and a background thread that
+loads the remaining RAM. Firecracker's `File` backend faults pages from its
+mapping as they are used. Equal first-response latency therefore does not
+establish equal resident memory after a small request. This test then scans
+all 1 GiB, which hides that distinction. A density test must also measure
+small requests followed by idle periods, including guest RAM, VMM memory,
+snapshot page cache and backing-file lifetime.
+
 ## Earlier tests
 
 The 512 MiB matched OCI series used 64 MiB retained workload data. It used

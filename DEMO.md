@@ -149,6 +149,36 @@ sudo cat "$root/vskdemo/r01qemu/resumed/probe-stages.log"
 The race does not appear on every run. A longer RPC deadline or a fixed
 sleep does not establish that the guest has finished processing reset.
 
+The private QEMU gate experiment supplies a before/after control. In
+`vgate03`, an old source socket is reset before a new connection arrives:
+
+```sh
+sudo cat "$root/vgate03/r01qemu/held-vsock.json"
+sudo grep -E 'reset_work:|reset_socket:|op=REQUEST' \
+  "$root/vgate03/r01qemu/resumed/console.log"
+sudo cat "$root/vgate03/r01qemu/resumed/probe-stages.log"
+```
+
+The first `GetGuestDetails` attempt succeeds. To run the normal guest with
+this experimental binary and compare it with Firecracker, use a new name:
+
+```sh
+sudo unshare --mount --propagation private bash \
+  "$root/vsock-reset-gate-20261126/runner/run-matched-fast-kata.sh" \
+  "$root" demog1 1 cold-entry "$disk" 0 1 \
+  vsock-reset-gate-20261126/build/qemu-system-x86_64
+for backend in qemu fc; do
+  sudo jq '{backend, lifecycle, checkpoint_seconds, first_response_seconds, full_response_seconds}' \
+    "$root/demog1/r01$backend/result.json"
+done
+```
+
+`0 1` disables priming and starts QEMU's full read during background RAM
+loading. The [patch report](RPC-TRACE.md#private-qemu-gate-experiment)
+describes its Linux-specific assumption and remaining checks.
+The manual helpers below still select the original QEMU binary. The gate
+uses the same QEMU command line and QMP sequence.
+
 ## Start, checkpoint and restore QEMU by hand
 
 ```mermaid

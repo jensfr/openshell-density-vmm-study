@@ -1,0 +1,80 @@
+--- a/include/hw/virtio/vhost-vsock-common.h
++++ b/include/hw/virtio/vhost-vsock-common.h
+@@ -36,6 +36,8 @@
+     VirtQueue *trans_vq;
+ 
+     QEMUTimer *post_load_timer;
++    bool post_load_reset_pending;
++    int post_load_reset_avail;
+ 
+     /* features */
+     OnOffAuto seqpacket;
+--- a/hw/virtio/vhost-vsock-common.c
++++ b/hw/virtio/vhost-vsock-common.c
+@@ -121,7 +121,21 @@
+ 
+ static void vhost_vsock_common_handle_output(VirtIODevice *vdev, VirtQueue *vq)
+ {
+-    /* Do nothing */
++    VHostVSockCommon *vvc = VHOST_VSOCK_COMMON(vdev);
++
++    if (vq != vvc->event_vq || !vvc->post_load_reset_pending ||
++        vvc->post_load_reset_avail < 0) {
++        return;
++    }
++    if (!virtio_queue_enable_notification_and_check(
++            vq, vvc->post_load_reset_avail)) {
++        return;
++    }
++
++    /* Experimental: Linux returns the event buffer after handling reset. */
++    vvc->post_load_reset_pending = false;
++    vvc->post_load_reset_avail = -1;
++    virtio_set_status(vdev, vdev->status);
+ }
+ 
+ static void vhost_vsock_common_guest_notifier_mask(VirtIODevice *vdev, int idx,
+@@ -166,6 +180,14 @@
+         .id = cpu_to_le32(VIRTIO_VSOCK_EVENT_TRANSPORT_RESET),
+     };
+ 
++    vvc->post_load_reset_avail = virtqueue_get_avail_bytes(
++        vq, NULL, NULL, UINT_MAX, UINT_MAX);
++    if (vvc->post_load_reset_avail < 0) {
++        virtio_error(VIRTIO_DEVICE(vvc), "cannot inspect vsock reset queue");
++        return;
++    }
++    virtio_queue_enable_notification_and_check(vq, vvc->post_load_reset_avail);
++
+     elem = virtqueue_pop(vq, sizeof(VirtQueueElement));
+     if (!elem) {
+         error_report("vhost-vsock missed transport reset event");
+@@ -186,6 +208,7 @@
+ 
+     virtqueue_push(vq, elem, sizeof(event));
+     virtio_notify(VIRTIO_DEVICE(vvc), vq);
++    vhost_vsock_common_handle_output(VIRTIO_DEVICE(vvc), vq);
+ 
+     g_free(elem);
+     return;
+@@ -232,6 +255,8 @@
+     VirtIODevice *vdev = VIRTIO_DEVICE(vvc);
+ 
+     if (virtio_queue_get_addr(vdev, 2)) {
++        vvc->post_load_reset_pending = true;
++        vvc->post_load_reset_avail = -1;
+         /*
+          * Defer transport reset event to a vm clock timer so that virtqueue
+          * changes happen after migration has completed.
+--- a/hw/virtio/vhost-vsock.c
++++ b/hw/virtio/vhost-vsock.c
+@@ -84,7 +84,8 @@
+ static int vhost_vsock_set_status(VirtIODevice *vdev, uint8_t status)
+ {
+     VHostVSockCommon *vvc = VHOST_VSOCK_COMMON(vdev);
+-    bool should_start = virtio_device_should_start(vdev, status);
++    bool should_start = virtio_device_should_start(vdev, status) &&
++                        !vvc->post_load_reset_pending;
+     int ret;
+ 
+     /*
