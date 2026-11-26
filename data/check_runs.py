@@ -35,7 +35,7 @@ def p95(values):
 
 def main():
     runs = [json.loads(line) for line in (ROOT / "runs.jsonl").read_text().splitlines()]
-    assert len(runs) == 1433
+    assert len(runs) == 1553
     assert len({(run["series"], run["backend"], run["run"]) for run in runs}) == len(runs)
     assert all(run["status"] == 0 for run in runs)
     groups = {
@@ -45,6 +45,8 @@ def main():
         "matched-fast-ch-cold.json": ("chc35",),
         "qemu-prime-cold.json": ("prm35b",),
         "qemu-early-full-cold.json": ("efr35",),
+        "qemu-reset-gate-warm.json": ("gtw30",),
+        "qemu-reset-gate-cold.json": ("gtc30",),
     }
     for name, series in groups.items():
         aggregate = read(name)
@@ -56,7 +58,7 @@ def main():
             matching = [run for run in accepted if run["backend"] == backend]
             assert len(matching) == stats["accepted"]
             fields = ("checkpoint_seconds", "first_response_seconds", "full_response_seconds") \
-                if name == "qemu-early-full-cold.json" else \
+                if name in ("qemu-early-full-cold.json", "qemu-reset-gate-warm.json", "qemu-reset-gate-cold.json") else \
                 ("checkpoint_seconds", "first_response_seconds")
             for field in fields:
                 assert abs(p95([run[field] for run in matching]) - stats[field]["p95"]) < 1e-8
@@ -172,6 +174,29 @@ def main():
                    and event.get("op") == "REQUEST")
     assert reset["guest_seconds"] < request["guest_seconds"]
 
+    matched_gate = [run for run in runs if run["series"] in ("gtw30", "gtc30")]
+    assert len(matched_gate) == 120 and all(run["accepted"] for run in matched_gate)
+    for key in ("kernel", "image", "disk", "probe"):
+        assert len({run["assets_sha256"][key] for run in matched_gate}) == 1
+    for run in matched_gate:
+        assert (run["memory_mib"], run["working_set_mib"], run["vcpus"]) == (1536, 1024, 1)
+        assert run["cache"] == ("warm" if run["series"] == "gtw30" else "cold-entry")
+        if run["backend"] == "qemu":
+            assert run["assets_sha256"]["qemu"] == "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b"
+            assert not run["vsock_prime_enabled"]
+            assert len(run["first_agent_rpc"]) == 1 and run["first_agent_rpc"][0]["success"]
+            resume = next(op for op in run["operations"] if op["name"] == "resume")
+            phases = [phase["name"] for phase in resume["phases"]]
+            assert phases.index("full_ram_check") < phases.index("background_ram_load")
+    for cache, series in (("warm", "gtw30"), ("cold", "gtc30")):
+        aggregate = read(f"qemu-reset-gate-{cache}.json")
+        matching = [run for run in matched_gate if run["series"] == series and run["backend"] == "qemu"]
+        assert len(matching) == 30
+        assert abs(p95([run["qmp_cont_seconds"] for run in matching])
+                   - aggregate["qemu_agent_connect_parts"]["qmp_cont_seconds"]["p95"]) < 1e-8
+        assert abs(p95([sum(call["seconds"] for call in run["first_agent_rpc"]) for run in matching])
+                   - aggregate["qemu_agent_connect_parts"]["agent_rpc_seconds"]["p95"]) < 1e-8
+
     excluded = Counter(run["excluded"] for run in runs if not run["accepted"])
     print(f"Checked {len(runs)} runs; {sum(run['accepted'] for run in runs)} accepted; "
           f"exclusions: {dict(excluded)}")
@@ -180,6 +205,7 @@ def main():
     print("Primed cold QEMU first RPC: 0 two-second timeouts in 35 runs")
     print("Direct full read: 35 cold QEMU/Firecracker pairs checked")
     print("Private reset gate: 11 first-call successes; old source socket reset before new connection")
+    print("Matched reset gate: 30 warm and 30 cold pairs; 60 QEMU restores without an RPC retry")
 
 
 if __name__ == "__main__":

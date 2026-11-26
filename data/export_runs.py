@@ -27,7 +27,7 @@ STATUS_SERIES = (
     "kata-series-match30a", "kata-series-oci30a",
     "qemu-migration-qm30b",
     "diff-w30b", "diff-c30b", "diff-lw30", "diff-lc30",
-    "diff-fp30c", "diff-fp3c", "prm35b", "efr35",
+    "diff-fp30c", "diff-fp3c", "prm35b", "efr35", "gtw30", "gtc30",
 )
 CACHE_SERIES = ("cache-d2", "cache-c1")
 NAME = re.compile(r"[A-Za-z0-9_.-]+\Z")
@@ -105,7 +105,7 @@ def status_run(series, entry):
              for item in run["operations"]):
         run["excluded"] = "operation incomplete"
     run["accepted"] = "excluded" not in run
-    if series in ("fmw30", "fmw05", "fmc35", "prm35b", "efr35") and run["backend"] == "qemu":
+    if series in ("fmw30", "fmw05", "fmc35", "prm35b", "efr35", "gtw30", "gtc30") and run["backend"] == "qemu":
         attempts_file = directory / "resumed" / "probe-timings.jsonl"
         if attempts_file.is_file():
             attempts = [json.loads(line) for line in attempts_file.read_text().splitlines()]
@@ -119,6 +119,19 @@ def status_run(series, entry):
                     {"seconds": attempt["seconds"], "success": attempt["success"]}
                     for attempt in attempts if attempt.get("mode") == "connect-only"
                 ]
+        order_file = directory / "resumed" / "vsock-order.json"
+        if order_file.is_file():
+            order = json.loads(order_file.read_text())
+            run["qmp_cont_seconds"] = (order["cont_return_ns"] - order["cont_start_ns"]) / 1e9
+    if series in ("gtw30", "gtc30"):
+        experiment = json.loads((directory / "experiment.json").read_text())
+        run["assets_sha256"] = experiment["contract"]["assets"]
+        run["memory_mib"] = experiment["memory_mib"]
+        run["vcpus"] = experiment["contract"]["vcpus"]
+        run["working_set_mib"] = experiment["working_set_mib"]
+        run["cache"] = experiment["cache"]
+        if run["backend"] == "qemu":
+            run["vsock_prime_enabled"] = (ROOT / series / "vsock-prime.txt").read_text().strip() == "1"
     return run
 
 

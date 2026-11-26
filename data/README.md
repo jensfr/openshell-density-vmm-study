@@ -3,7 +3,7 @@
 The aggregate JSON files are unmodified outputs from the private runners.
 They contain host-side timings, sizes, resource counters, sample counts and
 exclusions. `runs.jsonl` contains the individual host-side timings and status
-for the reported repeated series. It has 1,433 records: 1,400 accepted and
+for the reported repeated series. It has 1,553 records: 1,520 accepted and
 33 excluded by the 70% host-idle gate. The export includes operation and phase
 durations, but no guest response bodies, RAM, disk contents, credentials or
 guest logs. All timing fields use seconds unless a key states another unit.
@@ -25,6 +25,7 @@ The reports round values to three decimal places.
 | `qemu-vsock-reset-gate.json` | `vgate01` to `vgate03` | Eleven debug-kernel restores with the private QEMU gate, including one saved source connection. Diagnosis only. |
 | `qemu-prime-cold.json` | `prm35b` | 35 paired cold-entry QEMU/Firecracker runs with an empty vsock connection before QEMU's first agent RPC. |
 | `qemu-early-full-cold.json` | `efr35` | 35 paired cold-entry runs with QEMU's full 1 GiB read before its background RAM wait. |
+| `qemu-reset-gate-warm.json`, `qemu-reset-gate-cold.json` | `gtw30`, `gtc30` | 30 pairs per cache condition using the private QEMU reset gate, no priming and direct full read. All 120 runs accepted. |
 
 `matched-fast-warm.json` contains one excluded Firecracker run. The cold
 file has none. CH's results are in separate `matched-fast-ch-*` files because
@@ -49,8 +50,16 @@ host. One-off checks without a repeated series appear in
 archive. It exports event order on the guest monotonic clock and asset
 hashes. It omits RPC bodies and replaces kernel addresses with labels.
 An address label can recur for a new socket after the previous socket closes.
-These ten records do not change the 1,433 performance-series records above.
+These ten records are separate from the 1,553 performance-series records above.
 The eleven gate diagnostics are also separate. Pass `--series-prefix vgate`
 to export them from `raw-correctness.tar.gz`. The exporter omits RPC bodies
 and maps source and restored socket addresses to shared labels for the held
 connection control.
+
+The `gtw30` and `gtc30` run records include asset hashes, VM size, cache mode,
+QEMU RPC attempts and the QMP `cont` duration. The checker verifies shared
+guest assets across all 120 records and zero first-RPC retries in the 60
+QEMU restores. The normal-kernel lifecycle and both benchmark series are
+backed up under
+`/Users/jfreiman/tmp/openshell-density-vmm-study/vsock-reset-gate-20261126/`.
+The raw archives contain logs and timing records, not guest RAM or disks.
