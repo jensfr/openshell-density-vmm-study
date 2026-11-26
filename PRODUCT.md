@@ -18,6 +18,12 @@ standard profile does not gain that feature merely because the density
 worker exists. A later standard-profile memory restore needs work in Kata,
 the shim, CRI and the Pod lifecycle.
 
+A separate OpenShell/Kata study measured about 27.1 GiB for 100 idle
+sandboxes. That is context for why an idle-memory-saving path matters, not a
+result of this three-VMM study. The density worker must be judged by whole
+node capacity and cost, including snapshot cache and storage, as well as
+time to a useful agent action.
+
 ```mermaid
 flowchart LR
   User[OpenShell client] --> API[OpenShell API and policy]

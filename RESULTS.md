@@ -11,7 +11,10 @@ report measures an OpenShell or Agent Sandbox request.
 | QEMU lifecycle proof | Check that an OCI container survives source destruction, fresh-process restore, another checkpoint and clones | Passed on amd64 KVM. Native amd64 and arm64 QEMU binaries built. | arm64 KVM was not tested. The first kernel-vsock profile reached a host canary. |
 | QEMU transport and storage checks | Check isolation and filesystem state | Local-mode vsock passed 21 checks on the first host. Open-file rename passed for QEMU and CH. | A second host lacked the required vsock namespace API. Open-unlinked files lost their virtiofsd handle after restore. |
 | QEMU format and rate checks | Find the cost of saving RAM and validating files | Raising the migration limit removed much of the early large-guest save delay. Stream was the best measured QEMU format for the small OCI workload. | The first stream checkpoint remained above one second at p95. |
+| Matched bare guest | Separate VMM behavior from Kata and container storage | All 105 lifecycles passed. Firecracker had the shortest full local restore p95, 1.057 s. | No Kata, container freezer or OpenShell. |
+| Q35 PMEM/DAX screening | Test a read-only Kata system image mapped into the guest | QEMU Q35 block and PMEM both passed lifecycle and clone checks. PMEM reduced small-case median restore from 1.365 to 1.298 s. | Five restores per configuration; no density or large-image result. |
 | Matched small OCI run | Compare complete local paths across three VMMs | All 90 direct-agent lifecycles passed. Resume p95 values differed by 9 ms. | 512 MiB guest, 64 MiB data, warm cache, different storage devices. |
+| Firecracker File versus Uffd | Check whether a userspace pager speeds a local restore | Both preserved the bare-guest state. `File` was faster than the prototype single-page Python Uffd pager. | Later Full save after Uffd faulted all 512 MiB; no Kata or agent workload. |
 | First-use 1 GiB run | Check a larger retained working set and cold snapshot files | All 180 runs passed. Firecracker answered the 64 KiB probe first; every full checkpoint exceeded three seconds at p95. | Different container storage paths; no OpenShell or real agent action. |
 | Verified local cache | Measure reuse of sealed, already staged files | All 480 restores passed functionally; 449 met the idle gate. Warm verified-cache p95 was below one second for all three VMMs. | 512 MiB guest and 64 MiB data; cache misses and restart recovery are separate. |
 | QEMU Fast Snapshot Load | Test QEMU demand paging without virtiofsd | OCI block-disk lifecycle, second checkpoint and clones passed. QEMU was still loading RAM when warm first responses arrived. | Cold first agent RPC stalled in 22 of 35 same-disk runs. |
@@ -36,6 +39,12 @@ the sub-second target; its first did not. The second QMP save took less time
 despite moving about the same number of bytes. The cause has not been traced.
 Firecracker's memory file was demand-paged, but full hash validation read it
 before restore, removing much of that advantage in this configuration.
+
+In the earlier QEMU rate screen, raising QMP's limit from 128 MiB/s to
+2 GiB/s cut the median first checkpoint from 2.272 to 1.345 s with a
+512 MiB guest, and from 11.202 to 4.747 s with a 2 GiB guest. Those are
+five-run screening medians with eager restore and full-file hashes. They
+do not replace the later p95 comparisons.
 
 ## First use with 1 GiB retained data
 
@@ -96,6 +105,22 @@ parallel startup reached 0.843 s checkpoint and 1.095 s restore p95 across
 1 GiB check; that is prototype overhead, not a usable product path. The
 base and delta must both remain available, and Firecracker marks Diff as
 developer preview.
+
+The bare-guest File/Uffd check restored the same 512 MiB snapshot 35 times
+per cache arm. Warm full local restore p95 was 1.014 s for `File` and
+1.228 s for `Uffd`; both included complete hash validation. After staging,
+their p50 values were 0.067 and 0.232 s. The private Uffd pager copied
+about 7 MiB by the hot response. A later Full checkpoint faulted in the
+remaining RAM and took 6.104 s in one run. This shows that userfaultfd is
+a mechanism, not an automatic speed gain.
+
+The Q35 PMEM/DAX check used a read-only Kata system image. Its small
+screening result saved about 67 ms relative to Q35 block, with about
+15 MiB less post-response process PSS. The Q35 test executable was about
+312 KiB larger than the reduced `microvm` build and enabled more device
+configuration symbols. The result does not justify changing the proposed
+QEMU `microvm` machine. PMEM/DAX reduces copies of the system image; it
+does not make workload RAM lazy on restore.
 
 ## Correctness and missing evidence
 

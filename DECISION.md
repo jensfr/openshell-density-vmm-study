@@ -10,8 +10,10 @@ owners. Do not declare any backend supported until the gates below pass.
 QEMU is the first Red Hat candidate because Red Hat already ships and
 maintains it. Its reduced CPU-only profile needs KVM, migration, QMP,
 virtio block, net, vsock, RNG, console and balloon/page reporting. It does
-not need GPU, VFIO or TCG. The test build was about 9 MiB as an executable;
-shared libraries and whole-sandbox memory are separate costs. The broad
+not need GPU, VFIO or TCG. The reduced QEMU 11.1.3 `microvm` build was
+about 9 MiB as an executable; the newer Fast Snapshot Load build needs its
+own size and footprint check. Shared libraries and whole-sandbox memory are
+separate costs. The broad
 QEMU product name is not a measurement of this profile's runtime cost.
 
 Firecracker stays in the prototype because its `File` restore answered the
