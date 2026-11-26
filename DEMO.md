@@ -1,11 +1,46 @@
-# Reproduce one local lifecycle
+# Run the save and restore demo
 
-These commands run real QEMU, Firecracker and Cloud Hypervisor VMs on
-`virtlab2400`. They use the pinned OCI disk, Kata kernel and Rust kata-agent
-from this study. They do not call OpenShell or a Kata shim. One run shows the
-lifecycle; use the published 35-run series for p95 claims.
-For a direct QEMU command and QMP walkthrough, jump to
-[Start, checkpoint and restore QEMU by hand](#start-checkpoint-and-restore-qemu-by-hand).
+This page shows how to save a running application's state, end its VM process,
+then start a new process and continue the application. Saving state is a
+**checkpoint** or snapshot; starting from it is **restore**. The guest is the
+operating system inside the VM. QEMU, Firecracker and Cloud Hypervisor (CH)
+are host programs that run VMs, called hypervisors.
+
+These commands require the already prepared private `virtlab2400` host. They
+are not a setup guide for an empty Linux machine. The host must have KVM
+hardware virtualization, Podman, the recorded hypervisor executables, Kata
+kernel/system image, Rust kata-agent, test disk and prepared runner
+directories. The scripts need the shown sudo access. This repository does not
+distribute those large guest files or provide an OpenShell deployment.
+
+The Rust kata-agent runs inside each VM and starts and controls the test
+containers. The runners call it directly, without a Kata shim, Agent Sandbox
+or OpenShell. The application retains 1 GiB of known data in a 1.5 GiB VM. Its
+first reply checks 64 KiB; a later check reads all 1 GiB.
+
+One demonstration proves that one save/restore worked. It cannot establish
+p95, the time by which at least 95% of selected repeated runs finish. Use
+[Results](RESULTS.md) for the measured 30-pair comparisons.
+
+## Architecture of this demo
+
+```mermaid
+flowchart LR
+    Helper["Host test scripts<br/>start VMs and send control commands"] -->|start and save| Original["Original QEMU process<br/>runs the VM"]
+    Original --> Guest["Guest OS<br/>kata-agent and application containers"]
+    Original -->|save memory and devices| State["Saved VM state file"]
+    Helper -->|copy after original process exits| Disk["Saved private writable disk"]
+    State -->|load state| New["New QEMU process"]
+    Disk -->|private disk copy| New
+    New --> Continued["Application continues<br/>from its saved state"]
+```
+
+QEMU control commands use **QMP**, a host-side JSON management protocol.
+Requests to kata-agent use **vsock**, a separate host-to-guest channel that
+does not need an IP network card. The QMP socket controls QEMU; vsock reaches
+the service inside the guest. They serve different purposes.
+
+## Before running
 
 Log in to the test host:
 
@@ -13,8 +48,9 @@ Log in to the test host:
 ssh core@virtlab2400.virt.eng.rdu2.dc.redhat.com
 ```
 
-Set paths and check that no other Podman workload is running. The runners
-stop if the inventory is nonempty.
+Set the host paths. Check that no other Podman test workload is running; the
+runners refuse to start if that list is nonempty. Do not start concurrent
+experiments while taking timings.
 
 ```sh
 root=/var/home/core/qemu-lifecycle-20261121
@@ -25,9 +61,176 @@ df -h "$root"
 ```
 
 The disk hash should be
-`7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06`.
-Check free space before a run. A trace run failed during fs-verity sealing
-when `/var` reached 100% usage.
+`7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06`. Check free
+space before a run. A previous trace run filled `/var` and failed. Saving
+RAM and making private disk copies needs several files.
+The matched runner uses fs-verity, Linux file-content integrity checking,
+before it publishes a checkpoint. The SHA-256 hash above identifies the exact
+disk. The kernel, agent and executable hashes are recorded separately by the
+runner.
+
+## Run the latest QEMU and Firecracker comparison
+
+Choose a new short name such as `democ1`; do not reuse an existing output
+directory. This runs one QEMU test and one Firecracker test, one after the
+other. Each saves a checkpoint and restores it. QEMU uses the experimental
+connection-reset patch and the private-disk cache setting from the latest
+report. Firecracker keeps its recorded device and disk-cache setup.
+
+```sh
+sudo env QEMU_PRIVATE_DISK_CACHE=1 unshare --mount --propagation private bash \
+  "$root/resume-trace-20261126/runner-cached/run-matched-fast-kata.sh" \
+  "$root" democ1 1 cold-entry "$disk" 0 1 \
+  vsock-reset-gate-20261126/build/qemu-system-x86_64
+for backend in qemu fc; do
+  sudo jq '{backend, lifecycle, checkpoint_seconds, first_response_seconds, full_response_seconds}' \
+    "$root/democ1/r01$backend/result.json"
+done
+```
+
+Here, `1` after the name requests one pair. `cold-entry` removes the saved
+snapshot files from the host's RAM cache and checks that before restoring. Use
+`warm` instead to keep the snapshot pages cached. This does not empty the
+whole host cache. `0 1` disables the old empty-connection workaround and
+starts QEMU's full memory check while background loading can still run.
+`unshare` gives the test a private view of host filesystem mounts.
+
+`QEMU_PRIVATE_DISK_CACHE=1` keeps QEMU's virtual-disk cache on restore. Use it
+only with this prepared unchanged base and private writable disks. Do not copy
+the setting to shared disks that another host can change.
+
+| Output field | What it measures |
+|---|---|
+| `lifecycle` | The runner's application-state validation result; it is not a duration. |
+| `checkpoint_seconds` | Pause containers, save VM state, end the original process, capture the disk, write and integrity-check files, then publish the checkpoint. |
+| `first_response_seconds` | Make the restore disk copy, start/load a new VM, reconnect to the agent, repair clock/random state, continue the application, and check its first 64 KiB. |
+| `full_response_seconds` | Time from that same restore start through the later full 1 GiB read and hash check. |
+
+Read `measurements.json` for the time spent in each operation:
+
+```sh
+sudo jq '.operations[] | select(.name == "resume") | {seconds, phases: [.phases[] | {name, seconds}]}' \
+  "$root/democ1/r01qemu/measurements.json"
+```
+
+The current p95 values are 0.614 s warm / 1.577 s cold for QEMU's first
+response and 0.498 / 1.616 s for Firecracker. A single run can differ. The
+full durable save still takes about five seconds. Devices and guest requests
+to finish disk writes are not yet matched between the backends. See
+[Method](METHOD.md) before treating this as a product comparison.
+
+## Watch the actual VM processes
+
+In a second terminal, run this while a test is active:
+
+```sh
+ssh core@virtlab2400.virt.eng.rdu2.dc.redhat.com
+sudo podman ps --format '{{.Names}} {{.Status}}'
+sudo ps -eo pid,args | grep -E '[q]emu-system|[f]irecracker|[c]loud-hypervisor'
+```
+
+The processes start and exit quickly. An empty list can mean the test has
+finished or is between ending the old VM and starting the restored one. It
+does not imply that a VM was simulated. The saved command lines and per-run
+logs show which executable actually ran.
+
+## Start, checkpoint and restore QEMU by hand
+
+These helpers use the original, unpatched QEMU build and its original disk
+cache policy. They show the individual commands; they do not reproduce the
+latest optimized timings. The matched command above uses the latest setup.
+
+The scripts call kata-agent through Linux AF_VSOCK. The original QEMU process
+exits before the new process loads state. Each restored VM gets a private
+writable disk. QEMU reads saved RAM from `vm.state` while the guest runs.
+
+The [demo helpers](demo/) keep the guest setup and QMP commands short enough
+to inspect. Run these commands on `virtlab2400` after the first setup block
+above. Pick a new series name each time. The helper prints the full Podman and
+QEMU command before it starts the VM.
+
+```sh
+series=mdemo1
+test ! -e "$root/$series"
+mkdir -p "$root/$series"/{source,snapshot,resumed}
+cp --reflink=never "$disk" "$root/$series/source/containers.ext4"
+bash "$root/manual-demo-tools/start-qemu.sh" "$root" "$series" source
+sudo podman ps --format '{{.Names}} {{.Status}}'
+sudo ps -eo pid,args | grep '[q]emu-system'
+sudo python3 "$root/manual-demo-tools/qmp.py" \
+  "$root/$series/source/qmp.sock" query-status
+```
+
+`start-qemu.sh` runs `qemu-system-x86_64` with KVM, a `microvm` machine type,
+1 virtual CPU, 1.5 GiB RAM, the Kata kernel and root disk, a private writable
+container disk, vsock and QMP. The status query should return `running`. The
+guest starts kata-agent as its first process, PID 1. Create the 1 GiB OCI test
+workload, then save it:
+
+```sh
+bash "$root/manual-demo-tools/init-qemu.sh" "$root" "$series"
+bash "$root/manual-demo-tools/checkpoint-qemu.sh" "$root" "$series"
+ls -lh "$root/$series/snapshot/vm.state" \
+  "$root/$series/snapshot/containers.ext4"
+sudo podman ps --format '{{.Names}} {{.Status}}'
+```
+
+The checkpoint helper calls Kata-agent `PauseContainer` to pause the
+application containers and checks that the pause completed. This is called
+freezing; the agent itself can still run. It then sends QMP `stop` to stop the
+virtual CPUs and `migrate` to save RAM and device state to a local file. The
+command is named migration, but this demo does not move a live VM across a
+network. It waits for `query-migrate` to report `completed`. Only then does it
+end the original QEMU process, copy the writable disk and sync both files. The
+final `podman ps` should be empty. `qmp_save_seconds` measures QMP stop and
+save. `checkpoint_demo_seconds` starts at the request to pause the application
+and ends after the file sync.
+
+```sh
+bash "$root/manual-demo-tools/resume-qemu.sh" "$root" "$series"
+sudo python3 "$root/manual-demo-tools/qmp.py" \
+  "$root/$series/resumed/qmp.sock" query-status
+jq '{file, nonce, ram_sha256}' "$root/$series/before.json" \
+  "$root/$series/after.json"
+sudo podman stop -t 1 "manual-qemu-$series-resumed"
+```
+
+The restore helper starts a **new** QEMU process with `-incoming defer -S`.
+`-incoming defer` waits for a later load command; `-S` keeps the virtual CPUs
+stopped. The helper sends QMP `migrate-incoming` with the saved state file,
+waits for virtual devices to load, then sends `cont` to continue the VM. It
+reconnects to kata-agent, repairs the guest clock and random-number state,
+lets the container continue, and checks the file and first 64 KiB of RAM. It
+then waits for all RAM to load and checks the full 1 GiB.
+`first_response_seconds` starts before the private disk copy and ends at the
+first checked response. The script fails if the restored file content or
+checked RAM hash differs from the value recorded before saving. The 1 GiB test
+checks all application data; it does not complete a model or tool request.
+
+In the checked `mdq02` run, QMP save took 1.270 s, the demo checkpoint took
+2.549 s, and restore through the first checked response took 2.727 s. These
+single-run demo timers include separate shell and Podman calls. They omit
+fs-verity publication and do not enforce cold snapshot file pages. Use the
+matched series above for backend comparisons.
+
+## Inspect the resume cache finding
+
+The [resume-command report](RESUME-PROFILE.md) shows the kernel calls that
+explained QEMU's disk-cache delay. The latest command near the top uses
+`runner-cached` and `QEMU_PRIVATE_DISK_CACHE=1`. The manual helpers keep their
+original binary and cache policy. Those are different demo configurations.
+
+The setting keeps disk-file data already cached in host RAM. It does not
+reserve RAM or stop Linux from reclaiming it. It is valid here because the
+base image is unchanged and each restore gets a new private writable disk.
+
+## Older comparison commands and recorded examples
+
+These commands retain the original binaries and settings from the earlier
+same-disk comparison. They are useful to reproduce the original delay and run
+the CH Copy reference. They do not select the latest QEMU patch or
+private-disk cache setting. The same prepared host paths above are required.
+
 Choose new short series names for each run. These two commands make one cold
 checkpoint and restore per backend:
 
@@ -40,9 +243,9 @@ sudo unshare --mount --propagation private bash \
   "$root" democh 1 cold-entry "$disk"
 ```
 
-In a second terminal, run this while the first command is active. The VMM
-processes appear inside the Podman test container and disappear after source
-teardown and restore.
+In a second terminal, run this while the first command is active. The hypervisor
+processes appear inside the Podman test container and disappear after ending
+the original VM and during restore.
 
 ```sh
 ssh core@virtlab2400.virt.eng.rdu2.dc.redhat.com
@@ -51,7 +254,7 @@ sudo ps -eo pid,args | grep -E '[q]emu-system|[f]irecracker|[c]loud-hypervisor'
 ```
 
 The VM phases are short. Repeat the `ps` command if it catches a gap between
-source teardown and restore.
+ending the original VM process and restore.
 
 Read the results after both commands finish:
 
@@ -64,21 +267,24 @@ for run in demoqa/r01qemu demoqa/r01fc democh/r01ch; do
 done
 ```
 
-`checkpoint_seconds` includes source teardown, writable-disk capture, sync,
-sealing and publication. `first_response_seconds` starts before the private
-disk copy and ends after agent reconnect, time and entropy repair, thaw and
-the first 64-KiB response. The full 1-GiB check continues afterward.
+`checkpoint_seconds` includes ending the original VM process, writable-disk
+capture, sync, sealing and publication. `first_response_seconds` starts before
+the private disk copy and ends after agent reconnect, clock and random-state
+repair, application continuation and the first 64-KiB response. The full 1-GiB
+check continues afterward.
 
-A checked single cold-entry run on 26 November returned 5.243 s checkpoint
-and 1.528 s first response for QEMU, 5.595 s and 1.542 s for Firecracker,
-and 5.670 s and 4.360 s for CH. Another QEMU run answered in 3.538 s after
-the first agent RPC waited two seconds. This variation is why the comparison
-uses repeated runs. The live demo proves the lifecycle, not its p95.
+One recorded run with cold snapshot files on 26 November returned 5.243 s
+checkpoint and 1.528 s first response for QEMU, 5.595 s and 1.542 s for
+Firecracker, and 5.670 s and 4.360 s for CH. Another QEMU run answered in
+3.538 s after the first agent RPC waited two seconds. This variation is why
+the comparison uses repeated runs. The live demo proves one successful
+save/restore, not its p95.
 
 To see the QEMU RPC stall, run the separate instrumented profile. It records
 only timing and byte counts for the first `GetGuestDetails` attempt. The
-`probe_io write` line confirms that the 52-byte ttrpc request was written;
-`probe_io read` shows how long the client waited for a response.
+`probe_io write` line confirms that the 52-byte management request using the
+ttrpc protocol was written; `probe_io read` shows how long the client waited
+for a response.
 
 ```sh
 sudo unshare --mount --propagation private bash \
@@ -95,9 +301,9 @@ If the first call succeeds, repeat with a fresh series name. Do not infer a
 p95 from one demonstration run. The 35-run cold series and its individual
 timings are in `data/matched-fast-cold.json` and `data/runs.jsonl`.
 
-To show the later matched path, run one cold QEMU/Firecracker pair with
-QEMU's vsock prime and direct 1 GiB read. Use a new series name if `demof1`
-already exists:
+To show the later matched path, run one cold QEMU/Firecracker pair with QEMU's
+empty vsock connection and direct 1 GiB read. Use a new series name if
+`demof1` already exists:
 
 ```sh
 sudo unshare --mount --propagation private bash \
@@ -110,16 +316,23 @@ done
 ```
 
 The first `1` enables QEMU's empty vsock connection; the second starts its
-full 1 GiB read before waiting for background RAM loading. The 35-pair
-result is in `data/qemu-early-full-cold.json`. A single demo run will vary.
+full 1 GiB read before waiting for background RAM loading. The 35-pair result
+is in `data/qemu-early-full-cold.json`. A single demo run will vary.
 
 ## Inspect the reset race
 
+This section is an optional investigation of the old connection failure. An
+RPC is a management request to kata-agent. The first request here is
+`GetGuestDetails`, which asks the agent about the guest. A race is an ordering
+problem: a restore reset can close a connection that has just been opened. A
+QEMU-side notification does not prove the guest has finished processing that
+reset.
+
 The completed debug trace is small enough to inspect without running a new
-test. This example shows the guest receiving a request, accepting a
-connection and then resetting that same socket. The host waits until its
-deadline and retries. These logs use the debug guest kernel and are not
-performance samples.
+test. This example shows the guest receiving request bytes, handing a new
+connection to the agent, and then resetting that same socket. The host waits
+until its deadline and retries. These logs use the debug guest kernel and are
+not performance samples.
 
 ```sh
 sudo head -25 "$root/vsk03/r01qemu/resumed/console.log"
@@ -127,14 +340,15 @@ sudo cat "$root/vsk03/r01qemu/resumed/probe-stages.log"
 ```
 
 Compare `sk=` on `connected:` and `reset_socket:`. They match in the failed
-call. Sort events by the timestamp printed inside each kernel trace line;
-the console also contains buffered agent logs with a different clock.
+call. Sort events by the timestamp printed inside each kernel trace line; the
+console also contains buffered agent logs with a different clock.
 `vsk03/r02qemu` is a first-call success with reset before the new connection.
 The [trace report](RPC-TRACE.md#guest-reset-ordering) explains the finding.
 
 To repeat the diagnostic, use a fresh name such as `vskdemo`. The prepared
-image mounts tracefs before starting the same agent. The final argument
-selects the debug kernel already present in the Kata bundle.
+image mounts tracefs, the filesystem used to control Linux kernel event
+tracing, before starting the same agent. The final argument selects the debug
+kernel already present in the Kata bundle.
 
 ```sh
 sudo unshare --mount --propagation private bash \
@@ -146,11 +360,12 @@ sudo unshare --mount --propagation private bash \
 sudo cat "$root/vskdemo/r01qemu/resumed/probe-stages.log"
 ```
 
-The race does not appear on every run. A longer RPC deadline or a fixed
-sleep does not establish that the guest has finished processing reset.
+The race does not appear on every run. A longer RPC deadline or a fixed sleep
+does not establish that the guest has finished processing reset.
 
 The private QEMU gate experiment supplies a before/after control. In
-`vgate03`, an old source socket is reset before a new connection arrives:
+`vgate03`, an old connection saved from the original VM is reset before a new
+connection arrives:
 
 ```sh
 sudo cat "$root/vgate03/r01qemu/held-vsock.json"
@@ -159,8 +374,9 @@ sudo grep -E 'reset_work:|reset_socket:|op=REQUEST' \
 sudo cat "$root/vgate03/r01qemu/resumed/probe-stages.log"
 ```
 
-The first `GetGuestDetails` attempt succeeds. To run the normal guest with
-this experimental binary and compare it with Firecracker, use a new name:
+The first `GetGuestDetails` attempt succeeds. To run the guest without extra
+tracing with this experimental binary and compare it with Firecracker, use a
+new name:
 
 ```sh
 sudo unshare --mount --propagation private bash \
@@ -175,106 +391,6 @@ done
 
 `0 1` disables priming and starts QEMU's full read during background RAM
 loading. The [patch report](RPC-TRACE.md#private-qemu-gate-experiment)
-describes its Linux-specific assumption and remaining checks.
-The manual helpers below still select the original QEMU binary. The gate
-uses the same QEMU command line and QMP sequence.
-
-## Start, checkpoint and restore QEMU by hand
-
-```mermaid
-flowchart LR
-    Helper["Demo scripts<br/>Podman, QMP, agent probe"] -->|start and save| Source["Source QEMU<br/>KVM microvm"]
-    Source -->|runs| Guest["Guest<br/>Rust kata-agent + OCI workload"]
-    Source -->|QMP migrate| State["vm.state<br/>RAM + device state"]
-    Helper -->|copy after source exits| Disk["containers.ext4<br/>private writable disk"]
-    State -->|QMP migrate-incoming| Fresh["Fresh QEMU<br/>KVM microvm"]
-    Disk -->|virtio-blk| Fresh
-    Fresh -->|resumes| Restored["Guest<br/>same Kata-agent + OCI workload"]
-```
-
-The scripts call kata-agent over host AF_VSOCK. The source QEMU process exits
-before the fresh process loads the state. The writable disk is copied for
-restore; QEMU reads its saved RAM from `vm.state` as the guest runs.
-
-The [demo helpers](demo/) keep the guest setup and QMP commands short enough
-to inspect. Run these commands on `virtlab2400` after the first setup block
-above. Pick a new series name each time. The helper prints the full Podman
-and QEMU command before it starts the VM.
-
-```sh
-series=mdemo1
-test ! -e "$root/$series"
-mkdir -p "$root/$series"/{source,snapshot,resumed}
-cp --reflink=never "$disk" "$root/$series/source/containers.ext4"
-bash "$root/manual-demo-tools/start-qemu.sh" "$root" "$series" source
-sudo podman ps --format '{{.Names}} {{.Status}}'
-sudo ps -eo pid,args | grep '[q]emu-system'
-sudo python3 "$root/manual-demo-tools/qmp.py" \
-  "$root/$series/source/qmp.sock" query-status
-```
-
-`start-qemu.sh` runs `qemu-system-x86_64` with KVM, a `microvm` machine,
-1 vCPU, 1.5 GiB RAM, the Kata kernel and root disk, a private writable OCI
-disk, vsock and QMP. The status query should return `running`. The guest
-starts kata-agent as PID 1. Create the 1 GiB OCI test workload, then save it:
-
-```sh
-bash "$root/manual-demo-tools/init-qemu.sh" "$root" "$series"
-bash "$root/manual-demo-tools/checkpoint-qemu.sh" "$root" "$series"
-ls -lh "$root/$series/snapshot/vm.state" \
-  "$root/$series/snapshot/containers.ext4"
-sudo podman ps --format '{{.Names}} {{.Status}}'
-```
-
-The checkpoint helper calls Kata-agent `PauseContainer`, checks that the
-container is frozen, then sends QMP `stop` and `migrate` to a file. It waits
-for `query-migrate` to report `completed`. Only then does it stop source QEMU,
-copy the writable disk and sync both files. The final `podman ps` should be
-empty. `qmp_save_seconds` measures QMP stop and save. `checkpoint_demo_seconds`
-starts at the freeze request and ends after the file sync.
-
-```sh
-bash "$root/manual-demo-tools/resume-qemu.sh" "$root" "$series"
-sudo python3 "$root/manual-demo-tools/qmp.py" \
-  "$root/$series/resumed/qmp.sock" query-status
-jq '{file, nonce, ram_sha256}' "$root/$series/before.json" \
-  "$root/$series/after.json"
-sudo podman stop -t 1 "manual-qemu-$series-resumed"
-```
-
-The restore helper starts a **new** QEMU process with `-incoming defer -S`.
-It sends QMP `migrate-incoming` with the saved state file, waits for the
-devices to load, then sends `cont`. It reconnects to kata-agent, repairs the
-guest clock and entropy, thaws the container, and checks the file and first
-64 KiB of RAM. It then waits for all RAM to load and checks the full 1 GiB.
-`first_response_seconds` starts before the private disk copy and ends at the
-first checked response. The script fails if the saved file content or RAM
-hash changes.
-
-In the checked `mdq02` run, QMP save took 1.270 s, the demo checkpoint took
-2.549 s, and restore through the first checked response took 2.727 s. These
-single-run demo timers include separate shell and Podman calls. They omit
-fs-verity publication and do not enforce cold snapshot file pages. Use the
-matched series above for backend comparisons.
-
-## Inspect the resume cache finding
-
-The [resume profile](RESUME-PROFILE.md) shows how QEMU trace points and host
-strace located disk-cache invalidation inside `cont`. The follow-up uses
-`QEMU_PRIVATE_DISK_CACHE=1` in the isolated `runner-cached` directory.
-The earlier demo commands keep their recorded binary and cache policy.
-Do not apply `drop-cache=false` to a mutable disk shared with another writer.
-
-To reproduce one pair with the latest cache setting, use a new name after
-the setup above:
-
-```sh
-sudo env QEMU_PRIVATE_DISK_CACHE=1 unshare --mount --propagation private bash \
-  "$root/resume-trace-20261126/runner-cached/run-matched-fast-kata.sh" \
-  "$root" democ1 1 cold-entry "$disk" 0 1 \
-  vsock-reset-gate-20261126/build/qemu-system-x86_64
-```
-
-Read `democ1/r01qemu/result.json` and `democ1/r01fc/result.json` for checkpoint
-and first/full-response times. Both drivers still use their recorded device
-and guest flush policies. See [Lessons learned](LESSONS-LEARNED.md).
+describes its Linux-specific assumption and remaining checks. The manual
+helpers earlier on this page still select the original QEMU binary. The
+patched executable uses the same QEMU command line and QMP sequence.

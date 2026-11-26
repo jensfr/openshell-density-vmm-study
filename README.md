@@ -1,119 +1,144 @@
 # OpenShell density: VM suspend and resume study
 
-Private research report, 26 November 2026. This repository is a record of
-local experiments on QEMU, Firecracker and Cloud Hypervisor (CH). It is not a
-release of an OpenShell backend.
+Private research report, 26 November 2026.
+
+We tested whether an application can stop using host RAM while idle, then
+continue from its saved state when needed. The proposed use is an OpenShell
+worker that runs many agent sandboxes on one OpenShift node over time.
+**Density** means how many sandboxes a node can hold within its CPU, memory
+and storage limits. We have measured save and restore times, not that
+capacity.
+
+QEMU, Firecracker and Cloud Hypervisor (CH) are the three **hypervisors** in
+this study. A hypervisor is the host program that runs a virtual machine (VM).
+The operating system inside the VM is called the **guest**.
 
 ## Decision in one page
 
-Use **QEMU as the first Red Hat engineering candidate** for an OpenShell
-density worker. Keep **Firecracker in the same prototype as the latency
-challenger**. Keep CH as the control and as Agent Substrate's existing backend.
-Do not pick a supported product backend from these timings alone. None of the
-three passed a sub-second p95 for both a durable first checkpoint and a cold
-first response with the 1 GiB workload. The next decision requires a real
-OpenShell resume request and an agent action, plus isolation and recovery tests.
+Start the Red Hat OpenShell density prototype with **QEMU**. Keep
+**Firecracker** in the same prototype for comparison. Keep CH as a reference,
+including its existing use in Agent Substrate.
 
-QEMU has a Red Hat product and team. That lowers the cost of owning updates,
-security fixes and support. The private reset-gate build now reaches roughly
-the same cold first-response p95 as Firecracker without a priming connection
-or RPC retry. Firecracker remains faster with warm snapshot files. The gate
-still needs qualification beyond this Linux guest and host. CH v53 was tested
-with `Copy`; its `OnDemand` mode remains unqualified.
+Red Hat already has a QEMU product and team. That gives QEMU an ownership
+advantage for updates, security fixes and support. Our latest QEMU setup also
+gets close to Firecracker's cold restore time. Firecracker remains faster when
+snapshot files are already cached in host RAM.
+
+This is a recommendation for the next prototype, not a product selection. QEMU
+uses an experimental patch. We still need security and failure tests, matched
+devices and disk-write behavior, a memory-capacity test, and an actual
+OpenShell agent task. CH's demand-paged restore remains untested here.
 
 ## Headline result
 
-One host, one vCPU, 1.5 GiB VM RAM, 1 GiB of nonzero OCI workload RAM,
-one 512 MiB OCI disk and the same Kata kernel and Rust agent. Each entry
-is p95 in seconds. QEMU used Fast Snapshot Load with the private reset gate
-and `drop-cache=false` on its private disk files. Firecracker used `File`
-and its default drive cache type. These are configured paths with a matched
-workload; their device and guest flush policies still differ.
+Each VM had one virtual CPU and 1.5 GiB of RAM. A test application in an OCI
+container, the standard container image format, kept 1 GiB of nonzero data in
+memory. The hypervisors used the same guest kernel, Rust kata-agent and 512
+MiB writable container disk. The kata-agent is the service inside the VM that
+starts and controls containers.
 
-There are 30 complete accepted pairs per cache condition. All 122 lifecycles
-passed. One cold Firecracker run failed the 70% host-idle gate, so an extra
-pair was added. Its accepted QEMU partner remains in the data but is not
-used in this paired table.
+A **checkpoint**, also called a snapshot, is the saved memory, device state
+and disk files needed to continue an application. **Restore** starts a new
+hypervisor process and loads that state. It does not restart the application
+from the beginning.
 
-| Snapshot files | Backend | Durable checkpoint | First 64 KiB response | Full 1 GiB checked response |
+Each table entry is **p95 in seconds**: at least 95% of the selected runs
+finished within that time. We used 30 complete QEMU/Firecracker pairs for each
+cache condition. A pair is one run of each hypervisor with the same setup.
+
+| Snapshot files | Hypervisor | Save complete checkpoint | First small response | Full memory check complete |
 |---|---|---:|---:|---:|
-| Warm | QEMU, private gate and disk cache | 5.370 | 0.614 | 2.925 |
+| Warm | QEMU, experimental patch and private disk cache | 5.370 | 0.614 | 2.925 |
 | Warm | Firecracker | 5.296 | 0.498 | 2.468 |
-| Cold entry | QEMU, private gate and disk cache | 5.333 | 1.577 | 4.007 |
-| Cold entry | Firecracker | 5.384 | 1.616 | 4.696 |
+| Cold | QEMU, experimental patch and private disk cache | 5.333 | 1.577 | 4.007 |
+| Cold | Firecracker | 5.384 | 1.616 | 4.696 |
 
-QEMU had no failed first RPC in all 61 of its validation restores, without
-priming or a shorter deadline. The private gate remains experimental.
-[Guest traces](RPC-TRACE.md) identified the reset-order race first.
-A later [resume profile](RESUME-PROFILE.md) found about 190 ms of disk-cache
-invalidation inside `cont`. Keeping the cache for private disk copies reduced
-unprofiled `cont` from 180 ms median in the control to 20 ms in the repeat.
-This uses an existing QEMU file option and requires an unchanged base image
-and private writable disk files with no external writer.
+**Warm** means the saved files were already in the host's RAM cache. **Cold**
+means we removed those files from that cache and checked this before restore.
+The kernel, hypervisor executable and guest system image stayed cached as
+before. This is not a test of a newly booted host.
 
-The latest first-response medians were 0.585 s for QEMU and 0.455 s for
-Firecracker warm, and 1.382 s versus 1.452 s cold. Firecracker remains faster
-warm. Cold p95 values are close. Neither meets the sub-second target for a
-full durable checkpoint or a cold first response here.
+The save timer includes pausing the application, saving VM state, ending the
+original VM process, copying the writable disk, writing the saved files to
+storage, checking their integrity and publishing the complete checkpoint.
+Power-loss recovery has not been tested.
 
-The checkpoint timer includes workload freeze, VM save, source teardown,
-private disk capture, sync, fs-verity sealing and publication. First response
-includes a fresh VMM, private disk copy, agent reconnect, guest clock and
-entropy repair, thaw and the 64 KiB check. These are synthetic guest responses.
-A real OpenShell agent action remains untested. OpenShift services kept
-running on the host; accepted runs passed the 70% host-idle gate.
+Both restore timers start before making a private writable disk copy and
+starting a new VM process. The first ends after reconnecting to kata-agent,
+correcting the guest clock and random-number state, continuing the application
+and checking 64 KiB of its data. The second ends after checking all 1 GiB.
+Neither measures a completed model request, tool call or OpenShell API
+request.
 
-QEMU uses kernel AF_VSOCK and includes a NIC, balloon and virtio console.
-Firecracker uses a hybrid socket and has no NIC or balloon in this test.
-Its API also defaults to `cache_type=Unsafe`, while an explicit `Writeback`
-mode supports guest flushes. Both checkpoint paths explicitly sync their
-files. Device and guest-flush controls are required before attributing the
-remaining gap to the VMM. See [Method](METHOD.md).
+All 122 save/restore tests passed their application-state checks. One cold
+Firecracker run failed the host-load rule, so we ran an extra pair. Its
+successful QEMU partner stays in the data but is excluded from the table. The
+table uses 120 runs in complete accepted pairs.
 
-CH's earlier separate Copy series reached first response in 1.712 s warm
-and 4.177 s cold at p95. It was not rerun here; these values cannot judge CH
-OnDemand. Earlier QEMU results and timeout controls remain in [Results](RESULTS.md).
+## How QEMU got closer to Firecracker
 
-Fast response does not establish equal memory density. QEMU loads remaining
-RAM in the background. Firecracker File faults pages as used. The next
-memory check needs a small request followed by idle time before a full scan.
+[The step-by-step graph](PROGRESS.md) shows the starting point, the two
+problems we found and the resulting times.
+
+![QEMU restore-time progression](progress.png)
+
+We first enabled QEMU Fast Snapshot Load, which lets the guest run while RAM
+is still loading from the saved file. We then found two separate delays:
+
+- A restore-time reset of the host-to-guest connection could close a newly
+  opened connection. The first request then waited two seconds and retried.
+  Our experimental QEMU patch removed that observed failure. All 61 QEMU
+  restores in the latest validation answered the first request without retry.
+- QEMU spent about 190 ms discarding cached disk pages in a diagnostic run.
+  Keeping that cache for our unchanged base image and private writable disks
+  reduced the median `cont` resume command from 180 to 20 ms. The existing
+  `drop-cache=false` option requires those storage conditions.
+
+The latest median first response was 0.585 s for QEMU and 0.455 s for
+Firecracker warm, and 1.382 s versus 1.452 s cold. A **median** is the middle
+result. Read [the measurement
+history](RESULTS.md#how-qemu-closed-the-first-response-gap) for each step and
+the limits of comparing separate experiments.
+
+QEMU still had more devices: a network card, a memory balloon and a virtual
+console. Firecracker had no network card or balloon in these tests. A balloon
+lets the guest return memory to the host; it is optional for save/restore.
+Firecracker's drive setting also did not offer the same guest disk-flush
+behavior. Both tests wrote checkpoint files to storage before reporting save
+success. We need matching devices and guest flush behavior before assigning
+the remaining warm delay to the hypervisor itself.
+
+CH's earlier `Copy` setup, which loads RAM before the guest continues, reached
+1.712 s warm and 4.177 s cold at p95. CH ran separately and was not rerun
+here. These values do not describe its `OnDemand` demand-paged restore option.
 
 ## What is in this repository
 
-- [Lessons learned](LESSONS-LEARNED.md): findings, evidence and short notes for future slides and writing.
-- [Method](METHOD.md): hardware, workload, timer boundaries, cache controls
-  and comparison limits.
-- [Results](RESULTS.md): the useful test sequence, measurements, functional
-  checks and failures.
-- [How QEMU closed the gap](RESULTS.md#how-qemu-closed-the-first-response-gap):
-  the first baseline, demand paging, reset-order diagnosis and disk-cache policy.
-- [Decision](DECISION.md): Red Hat product tradeoffs and the next selection
-  gates.
-- [OpenShell path](PRODUCT.md): one product with standard and density
-  execution profiles, plus the work needed to ship memory-preserving resume.
-- [Data](data/README.md): machine-readable aggregates and individual timing records.
-- [First-RPC trace](RPC-TRACE.md): evidence for QEMU's cold vsock stall and the next test.
-- [Resume profile](RESUME-PROFILE.md): syscall attribution and the private-disk cache experiment.
-- [One-run demo](DEMO.md): commands to start QEMU, save and load state with
-  QMP, inspect the VM and rerun the matched comparison on virtlab2400.
-
-The `data` directory contains host-side timing and resource aggregates, plus
-individual timing records. It
-does not contain VM RAM, guest disks, credentials or raw guest logs. Earlier
-one-off screening runs appear in the reports with their sample counts. They
-must not be mixed with the matched 30- and 35-run series.
+- [Progress graph](PROGRESS.md): where we started, what we changed and where we are now.
+- [Method](METHOD.md): terms, test setup, timers and comparison limits.
+- [Results](RESULTS.md): the measurement history, state checks and failures.
+- [Lessons learned](LESSONS-LEARNED.md): what we found and how we found it.
+- [Decision](DECISION.md): Red Hat tradeoffs and the evidence needed to choose.
+- [OpenShell path](PRODUCT.md): the proposed product design and delivery steps.
+- [One-run demo](DEMO.md): setup, commands, expected output and timing fields.
+- [Connection-race investigation](RPC-TRACE.md): why the first request stalled.
+- [Resume-command investigation](RESUME-PROFILE.md): the disk-cache delay.
+- [Data](data/README.md): measurements and commands to check the numbers.
 
 ## What has been proved
 
-The harness booted real VMs, ran OCI containers through the Rust kata-agent,
-froze them, destroyed the source VMM, restored in a fresh process, checked
-state, checkpointed again and restored independent clones. On the tested
-amd64 host, the earlier QEMU 11.1.3 local-mode vsock path passed its isolation
-matrix. The reset-gate build still needs that matrix repeated. An earlier
-global-mode route reached a host canary, so host support must be checked
-before a worker starts a VM.
+The tests started real VMs and OCI containers through the Rust kata-agent.
+They paused the application, saved state, ended the original VM process,
+started a new process, and checked the application's memory and files. They
+also saved and restored again after changing data, and started two VMs from
+one snapshot with separate writable memory and disks.
 
-This does not prove an OpenShell product path. No test drove `ResumeSandbox`,
-Kubernetes placement, Agent Sandbox, the Kata shim, a real agent action or
-traffic admission. Cross-node restore, power-loss recovery, durable volume
-consistency and multi-tenant confinement remain open.
+These tests called kata-agent directly. They used no Kata shim, the runtime
+component that normally connects Kubernetes container operations to a VM. They
+did not exercise Agent Sandbox or an OpenShell request.
+
+A previous QEMU build passed the first host's local-vsock isolation checks.
+The latest patched build needs those checks repeated. Restore on another
+compatible node, host-crash recovery, persistent-volume consistency and
+multi-tenant security remain open. The published data contains timings and
+resource records, not guest memory, disks, credentials or raw guest logs.

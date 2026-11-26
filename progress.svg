@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1280" height="1050" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1280 1050" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1280" height="1050"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-1050)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1280" height="1050" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="45" y="1005" style="font-family: Helvetica-Bold; font-size: 30px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,2010) scale(1,-1)">How QEMU got closer to Firecracker</text>
+			<text x="45" y="975" style="font-family: Helvetica; font-size: 16px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,1950) scale(1,-1)">Save the application, end its VM process, then restore and check a small response.</text>
+			<rect x="45" y="850" width="555" height="98" rx="10" ry="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,95%,96%); fill-rule: evenodd;"/>
+			<text x="62" y="925" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,1850) scale(1,-1)">FIRST PROOF: SMALL 512 MiB VM</text>
+			<text x="62" y="895" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,1790) scale(1,-1)">QEMU: about 0.99 s warm</text>
+			<text x="62" y="870" style="font-family: Helvetica; font-size: 12px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,1740) scale(1,-1)">Three functional runs. Smaller workload; no Firecracker comparison.</text>
+			<rect x="620" y="850" width="615" height="98" rx="10" ry="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,95%,96%); fill-rule: evenodd;"/>
+			<text x="638" y="925" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,1850) scale(1,-1)">THEN: 1 GiB OF APPLICATION DATA, OLD STORAGE PATHS</text>
+			<text x="638" y="897" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(7%,38%,62%); stroke:none;" transform="translate(0,1794) scale(1,-1)">QEMU p95: 1.865 s warm / 3.535 s cold</text>
+			<text x="638" y="872" style="font-family: Helvetica; font-size: 12px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,1744) scale(1,-1)">Firecracker: 0.266 / 0.778 s. Different disks; not a fair final comparison.</text>
+			<text x="45" y="823" style="font-family: Helvetica; font-size: 13px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,1646) scale(1,-1)">The setup changed here. Earlier numbers are context, not points on the lines below.</text>
+			<path d="M 45,808 L 1235,808 Z" style="stroke: rgb(78%,81%,85%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 4;"/>
+			<text x="45" y="773" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,1546) scale(1,-1)">SAME VM SOFTWARE AND CONTAINER DISK: THREE STAGES</text>
+			<text x="45" y="748" style="font-family: Helvetica; font-size: 13px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,1496) scale(1,-1)">Seconds to first 64 KiB response, p95. Lower is faster. Panels use different vertical scales.</text>
+			<path d="M 905,776 L 935,776 Z" style="stroke: rgb(7%,38%,62%); stroke-linecap: butt; stroke-width: 3;"/>
+			<text x="944" y="770" style="font-family: Helvetica-Bold; font-size: 14px;fill: rgb(7%,38%,62%); stroke:none;" transform="translate(0,1540) scale(1,-1)">QEMU</text>
+			<path d="M 1055,776 L 1085,776 Z" style="stroke: rgb(71%,30%,6%); stroke-linecap: butt; stroke-width: 3;"/>
+			<text x="1094" y="770" style="font-family: Helvetica-Bold; font-size: 14px;fill: rgb(71%,30%,6%); stroke:none;" transform="translate(0,1540) scale(1,-1)">Firecracker</text>
+			<text x="80" y="710" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,1420) scale(1,-1)">Snapshot files already in host RAM (warm)</text>
+			<text x="720" y="710" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,1420) scale(1,-1)">Snapshot files absent from host cache (cold)</text>
+			<g transform="">
+				<g transform="">
+					<g transform="">
+						<path d="M 80,417 L 555,417 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 110.978261,417 L 110.978261,412 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 317.5,417 L 317.5,412 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 524.021739,417 L 524.021739,412 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,110.978261,412)">
+							<text x="-3.25" y="-13.0" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-26) scale(1,-1)">1</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,317.5,412)">
+							<text x="-3.25" y="-13.0" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-26) scale(1,-1)">2</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,524.021739,412)">
+							<text x="-3.25" y="-13.0" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-26) scale(1,-1)">3</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 80,417 L 80,672 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 80,417 L 75,417 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,480.75 L 75,480.75 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,544.5 L 75,544.5 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,608.25 L 75,608.25 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,672 L 75,672 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,75,417)">
+							<text x="-19.25" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">0.00</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,480.75)">
+							<text x="-19.25" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">0.25</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,544.5)">
+							<text x="-19.25" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">0.50</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,608.25)">
+							<text x="-19.25" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">0.75</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,672)">
+							<text x="-19.25" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">1.00</text>
+						</g>
+					</g>
+				</g>
+				<path d="M 80,480.75 L 555,480.75 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 80,544.5 L 555,544.5 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 80,608.25 L 555,608.25 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 80,672 L 555,672 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<g transform="">
+					<polyline points="110.9783 628.5481, 317.5 617.974, 524.0217 573.5233" style="stroke: rgb(7%,38%,62%); stroke-linecap: round; stroke-width: 3; fill: None; fill-rule: evenodd;"/>
+					<polyline points="110.9783 537.6755, 317.5 539.6352, 524.0217 544.0881" style="stroke: rgb(71%,30%,6%); stroke-linecap: round; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+				</g>
+			</g>
+			<circle cx="110.97826086956522" cy="628.54806834" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,38%,62%); fill-rule: evenodd;"/>
+			<text x="91.97826086956522" y="641.54806834" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(7%,38%,62%); stroke:none;" transform="translate(0,1283) scale(1,-1)">0.830</text>
+			<circle cx="110.97826086956522" cy="537.67547631" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(71%,30%,6%); fill-rule: evenodd;"/>
+			<text x="91.97826086956522" y="515.67547631" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(71%,30%,6%); stroke:none;" transform="translate(0,1031) scale(1,-1)">0.473</text>
+			<circle cx="317.5" cy="617.97401037" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,38%,62%); fill-rule: evenodd;"/>
+			<text x="298.5" y="630.97401037" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(7%,38%,62%); stroke:none;" transform="translate(0,1261) scale(1,-1)">0.788</text>
+			<circle cx="317.5" cy="539.635171965" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(71%,30%,6%); fill-rule: evenodd;"/>
+			<text x="298.5" y="517.635171965" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(71%,30%,6%); stroke:none;" transform="translate(0,1035) scale(1,-1)">0.481</text>
+			<circle cx="524.0217391304348" cy="573.523344435" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,38%,62%); fill-rule: evenodd;"/>
+			<text x="505.02173913043475" y="586.523344435" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(7%,38%,62%); stroke:none;" transform="translate(0,1173) scale(1,-1)">0.614</text>
+			<circle cx="524.0217391304348" cy="544.088054895" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(71%,30%,6%); fill-rule: evenodd;"/>
+			<text x="505.02173913043475" y="522.088054895" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(71%,30%,6%); stroke:none;" transform="translate(0,1044) scale(1,-1)">0.498</text>
+			<g transform="">
+				<g transform="">
+					<g transform="">
+						<path d="M 720,417 L 1195,417 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 750.978261,417 L 750.978261,412 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 957.5,417 L 957.5,412 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 1164.021739,417 L 1164.021739,412 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,750.978261,412)">
+							<text x="-3.25" y="-13.0" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-26) scale(1,-1)">1</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,957.5,412)">
+							<text x="-3.25" y="-13.0" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-26) scale(1,-1)">2</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,1164.021739,412)">
+							<text x="-3.25" y="-13.0" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-26) scale(1,-1)">3</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 720,417 L 720,672 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 720,417 L 715,417 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 720,480.75 L 715,480.75 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 720,544.5 L 715,544.5 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 720,608.25 L 715,608.25 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 720,672 L 715,672 Z" style="stroke: rgb(31%,38%,43%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,715,417)">
+							<text x="-13.75" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">0.0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,715,480.75)">
+							<text x="-13.75" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">1.0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,715,544.5)">
+							<text x="-13.75" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">2.0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,715,608.25)">
+							<text x="-13.75" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">3.0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,715,672)">
+							<text x="-13.75" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">4.0</text>
+						</g>
+					</g>
+				</g>
+				<path d="M 720,480.75 L 1195,480.75 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 720,544.5 L 1195,544.5 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 720,608.25 L 1195,608.25 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 720,672 L 1195,672 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<g transform="">
+					<polyline points="750.9783 644.1548, 957.5 517.3436, 1164.022 517.5107" style="stroke: rgb(7%,38%,62%); stroke-linecap: round; stroke-width: 3; fill: None; fill-rule: evenodd;"/>
+					<polyline points="750.9783 518.124, 957.5 518.6024, 1164.022 520.0231" style="stroke: rgb(71%,30%,6%); stroke-linecap: round; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+				</g>
+			</g>
+			<circle cx="750.9782608695652" cy="644.15478482625" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,38%,62%); fill-rule: evenodd;"/>
+			<text x="731.9782608695652" y="657.15478482625" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(7%,38%,62%); stroke:none;" transform="translate(0,1314) scale(1,-1)">3.563</text>
+			<circle cx="750.9782608695652" cy="518.1240218325" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(71%,30%,6%); fill-rule: evenodd;"/>
+			<text x="731.9782608695652" y="496.12402183250003" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(71%,30%,6%); stroke:none;" transform="translate(0,992) scale(1,-1)">1.586</text>
+			<circle cx="957.5" cy="517.34357323125" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,38%,62%); fill-rule: evenodd;"/>
+			<text x="938.5" y="530.34357323125" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(7%,38%,62%); stroke:none;" transform="translate(0,1060) scale(1,-1)">1.574</text>
+			<circle cx="957.5" cy="518.60239807125" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(71%,30%,6%); fill-rule: evenodd;"/>
+			<text x="938.5" y="496.60239807125004" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(71%,30%,6%); stroke:none;" transform="translate(0,993) scale(1,-1)">1.594</text>
+			<circle cx="1164.0217391304348" cy="517.5106672725" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,38%,62%); fill-rule: evenodd;"/>
+			<text x="1145.0217391304348" y="530.5106672725" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(7%,38%,62%); stroke:none;" transform="translate(0,1061) scale(1,-1)">1.577</text>
+			<circle cx="1164.0217391304348" cy="520.02313885875" r="4.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(71%,30%,6%); fill-rule: evenodd;"/>
+			<text x="1145.0217391304348" y="498.02313885875003" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(71%,30%,6%); stroke:none;" transform="translate(0,996) scale(1,-1)">1.616</text>
+			<text x="80" y="377" style="font-family: Helvetica; font-size: 12px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,754) scale(1,-1)">Stage number</text>
+			<text x="720" y="377" style="font-family: Helvetica; font-size: 12px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,754) scale(1,-1)">Stage number</text>
+			<rect x="45" y="205" width="380" height="138" rx="10" ry="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,98%); fill-rule: evenodd;"/>
+			<text x="60" y="315" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(7%,38%,62%); stroke:none;" transform="translate(0,630) scale(1,-1)">1. Run before all RAM loads</text>
+			<text x="60" y="286" style="font-family: Helvetica; font-size: 12px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,572) scale(1,-1)">QEMU Fast Snapshot Load + common disk.</text>
+			<text x="60" y="262" style="font-family: Helvetica; font-size: 12px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,524) scale(1,-1)">Warm response improves, but the first</text>
+			<text x="60" y="238" style="font-family: Helvetica; font-size: 12px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,476) scale(1,-1)">cold request often waits two seconds.</text>
+			<rect x="450" y="205" width="380" height="138" rx="10" ry="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,98%); fill-rule: evenodd;"/>
+			<text x="465" y="315" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(7%,38%,62%); stroke:none;" transform="translate(0,630) scale(1,-1)">2. Repair connection reset order</text>
+			<text x="465" y="286" style="font-family: Helvetica; font-size: 12px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,572) scale(1,-1)">VM logs: reset closes the new connection.</text>
+			<text x="465" y="262" style="font-family: Helvetica; font-size: 12px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,524) scale(1,-1)">Experimental patch removes observed retries.</text>
+			<text x="465" y="238" style="font-family: Helvetica; font-size: 12px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,476) scale(1,-1)">Cold p95 falls from 3.563 to 1.574 s.</text>
+			<rect x="855" y="205" width="380" height="138" rx="10" ry="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,98%); fill-rule: evenodd;"/>
+			<text x="870" y="315" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(7%,38%,62%); stroke:none;" transform="translate(0,630) scale(1,-1)">3. Keep the private disk cache</text>
+			<text x="870" y="286" style="font-family: Helvetica; font-size: 12px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,572) scale(1,-1)">Tracing finds about 190 ms of cache discard.</text>
+			<text x="870" y="262" style="font-family: Helvetica; font-size: 12px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,524) scale(1,-1)">Existing option cuts median resume command</text>
+			<text x="870" y="238" style="font-family: Helvetica; font-size: 12px;fill: rgb(8%,16%,23%); stroke:none;" transform="translate(0,476) scale(1,-1)">from 180 to 20 ms. Warm p95 reaches 0.614 s.</text>
+			<text x="45" y="170" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(7%,38%,28%); stroke:none;" transform="translate(0,340) scale(1,-1)">NOW: cold times are close; Firecracker is still faster warm. Complete checkpoint saves still take about five seconds.</text>
+			<text x="45" y="135" style="font-family: Helvetica; font-size: 12px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,270) scale(1,-1)">p95: at least 95% of selected measured runs finished by this time. These are separate series, not additive speedups.</text>
+			<text x="45" y="113" style="font-family: Helvetica; font-size: 12px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,226) scale(1,-1)">Stage 1: warm 35 QEMU / 34 Firecracker runs; cold 35 each. Stages 2 and 3: 30 complete accepted pairs per condition.</text>
+			<text x="45" y="91" style="font-family: Helvetica; font-size: 12px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,182) scale(1,-1)">Devices and disk-write completion rules still differ. No real OpenShell request or memory-capacity test yet.</text>
+			<text x="45" y="55" style="font-family: Helvetica; font-size: 11px;fill: rgb(31%,38%,43%); stroke:none;" transform="translate(0,110) scale(1,-1)">Private study | 26 November 2026 | Source measurements and regeneration script: data/ | Details: RESULTS.md</text>
+		</g>
+	</g>
+</svg>

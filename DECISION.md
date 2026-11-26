@@ -2,88 +2,116 @@
 
 ## Recommendation
 
-Start the OpenShell density prototype with **QEMU** and run **Firecracker**
-through the same OpenShell worker contract. Use CH as a control. Fund one
-bounded evaluation with named runtime, security, storage, release and support
-owners. Do not declare any backend supported until the gates below pass.
+Start the OpenShell density prototype with **QEMU**. Test **Firecracker**
+through the same worker interface. Keep **Cloud Hypervisor (CH)** as a
+reference. Here, a backend is the hypervisor program that runs each VM. The
+density design aims to free host RAM while agents are idle, so one OpenShift
+node can hold more sandboxes over time.
 
-QEMU is the first Red Hat candidate because Red Hat already ships and
-maintains it. Its reduced CPU-only profile needs KVM, migration, QMP,
-virtio block, net, vsock, RNG, console and balloon/page reporting. It does
-not need GPU, VFIO or TCG. The reduced QEMU 11.1.3 `microvm` build was
-about 9 MiB as an executable; the newer Fast Snapshot Load build needs its
-own size and footprint check. Shared libraries and whole-sandbox memory are
-separate costs. The broad
-QEMU product name is not a measurement of this profile's runtime cost.
+Choose a supported product backend after measuring a real OpenShell agent
+request, memory capacity, storage behavior and failure recovery. Assign Red
+Hat runtime, security, storage, release and support owners for that work. Our
+current tests called the Rust kata-agent inside each VM directly. They did not
+call OpenShell, Agent Sandbox or the Kata shim.
 
-Firecracker stays in the prototype because its `File` restore answered the
-small hot probe quickly with cold snapshot files. QEMU's private reset gate
-now reaches roughly the same cold first-response p95 without priming.
-Firecracker remains faster with warm files. QEMU completed the full cold
-1 GiB read sooner in the latest series, so both remain useful controls.
+## Why start with QEMU
 
-Firecracker's block storage model fits the proposed density path. The product
-cost is new Red Hat ownership and the limits of its API: no tested virtio-fs
-device, a saved disk path that must exist at snapshot load, and Diff snapshots
-still in developer preview. A stable private mount namespace handled the disk
-path in the prototype; that needs an OpenShift security review.
+Red Hat already ships QEMU and has a team that maintains it. That reduces the
+work needed to own security fixes, updates and support. A small QEMU build can
+omit GPUs, device passthrough and software CPU emulation.
 
-CH already powers Agent Substrate's microVM path. Its smaller scope and Rust
-implementation are useful properties. The tested v53 `Copy` mode loaded RAM
-before the first response. An `OnDemand` control was not qualified, so these
-numbers cannot judge its best lazy restore. Red Hat would need a named owner
-for release, security response and support if CH became the product default.
+The prototype needs Linux KVM hardware virtualization, VM save/restore, QMP
+control commands, virtual disks, networking, a host-to-guest connection,
+random data and a console. A memory balloon lets the guest return RAM to the host. Free-page reporting
+lets the guest identify unused memory pages that the host can discard. Both
+may reduce running-VM RAM use; neither is required for save/restore. The reduced
+QEMU 11.1.3 executable was about 9 MiB. That excludes shared libraries and VM
+RAM. The newer Fast Snapshot Load build needs its own size and memory check.
+The size of a general QEMU installation does not measure this reduced setup.
 
-| Question | QEMU | Firecracker | CH |
-|---|---|---|---|
-| First cold response, latest p95 | 1.574 s with private gate | 1.594 s | 4.177 s in earlier Copy series |
-| First warm response, latest p95 | 0.788 s with private gate | 0.481 s | 1.712 s in earlier Copy series |
-| Full cold 1 GiB response, latest p95 | 4.108 s | 4.519 s | 5.422 s in earlier Copy series |
-| Full first checkpoint in cold series, p95 | 5.197 s | 5.442 s | 5.454 s in earlier Copy series |
-| Demand-paged restore tested here | Yes, Fast Snapshot Load from QEMU master | Yes, File and a private Uffd pager | No qualified OnDemand test |
-| Tested RAM load policy | Faults plus background load of remaining RAM | File mapping faults pages as used | Copy loads RAM before the first response |
-| Red Hat ownership today | Existing QEMU product and team | New support commitment needed | New support commitment needed |
-| Main engineering issue | Qualify the private reset gate, Fast Snapshot Load and private disk-cache policy | Block storage and guest flush contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
+QEMU now gets close to Firecracker's cold first-response time in our test. It
+still needs qualification of Fast Snapshot Load, the experimental
+connection-reset patch and the rule for retaining private disk caches. Fast
+Snapshot Load came from QEMU master, not the earlier 11.1.3 release.
 
-QEMU and Firecracker ran in 30 warm and 30 cold pairs for the latest test.
-All 60 QEMU restores answered the first RPC without a retry or priming.
-CH's Copy values came from an earlier separate series. The table does not
-rank all possible builds or settle support. No VMM has met the stated
-sub-second p95 goal for both durable first checkpoint and cold first response
-with the 1 GiB workload. A warm cache hit or second Diff checkpoint is a
-different operation.
+## Why keep the other two candidates
+
+**Firecracker** remains faster with warm snapshot files. Its narrow device set
+and block-disk model fit the proposed worker. Red Hat would need a new support
+commitment. The tested API has no virtio-fs shared-directory device. It also
+stores a disk path in the snapshot; that path must exist when loading it. Our
+test gave each VM a private view of filesystem mounts with a stable path. A
+product version needs an OpenShift security review. Firecracker's Diff
+snapshots, which save changed memory pages after a full base snapshot, remain
+developer preview. Our custom userspace loader for them is a prototype.
+
+**CH** already runs Agent Substrate's VMs. Its narrower scope and Rust
+implementation are useful properties. Our CH v53 tests used `Copy`, which
+loads RAM before the guest continues. We have not qualified `OnDemand`, its
+option for loading memory as it is used. Red Hat would need a team to own
+releases, security response and support if CH became the product default.
+
+## What the measurements say
+
+Times below are p95 in seconds: at least 95% of the selected measured runs
+finished within that time. Warm files were in the host's RAM cache; cold
+snapshot files were removed from it before restore. The application retained 1
+GiB of data in a 1.5 GiB VM.
+
+| Measurement | QEMU, latest experimental setup | Firecracker, same comparison | CH, earlier separate Copy test |
+|---|---:|---:|---:|
+| First small response, warm | 0.614 | 0.498 | 1.712 |
+| First small response, cold | 1.577 | 1.616 | 4.177 |
+| Full 1 GiB check, cold | 4.007 | 4.696 | 5.422 |
+| Save complete first checkpoint, cold | 5.333 | 5.384 | 5.454 |
+
+A checkpoint is the memory, device state and disk files saved so the
+application can continue. The save timer includes ending the original VM
+process and writing and checking the saved files. The first response checks
+only 64 KiB of application data, after a new VM process has loaded enough
+state to continue. It is not a completed agent task.
+
+The latest QEMU/Firecracker table uses 30 complete accepted pairs per cache
+condition. All 122 application-state tests passed. One Firecracker run failed
+the host-load rule; an extra pair supplied the replacement. QEMU had no first
+management-request retry in its 61 restores. Its network card, memory balloon
+and console still differ from Firecracker's device setup. Guest disk-flush
+behavior also differs. These numbers cannot choose a product backend alone.
+See [Method](METHOD.md) and [Results](RESULTS.md).
 
 ## Selection gates
 
-1. Measure one OpenShell resume request through endpoint readiness, first
-   useful agent response and first completed tool action. Run at least 30
-   accepted warm and cold cases per VMM with one workload and record failures,
-   p50, p95, p99 when sample size supports it, CPU, I/O and peak memory.
-   Include a memory-heavy action after the first response.
-2. Qualify QEMU's private reset gate or replace its Linux-specific buffer-return
-   assumption with an agreed reset-completion contract. Guest traces, the old
-   connection control and a normal-kernel clone test pass. Keep those as
-   regression checks; priming remains a workaround for the original binary.
-   Qualify QEMU Fast Snapshot Load from a supportable release build. Test
-   Firecracker's disk path and any Diff pager under a worker restart.
-   Qualify CH OnDemand before comparing it as a lazy option.
-3. Prove one writer and one live generation per sandbox. Test source fencing,
-   crash points, corrupt state, host restart, cross-node restore on compatible
-   hosts, page-file lifetime, clock and entropy, credential renewal and
-   traffic admission. Reject unsupported storage and host kernels.
-4. Measure node density and cost with many idle and waking sandboxes. Count
-   VMM, guest, snapshot cache, page cache, pager and worker overhead. Set the
-   customer wake-delay and cost targets before choosing a winner.
-   Include a small request followed by idle time. QEMU's background load and
-   Firecracker's File mapping can have different memory costs even when the
-   first response takes the same time. The full-scan test does not measure
-   that difference.
-5. Require a named Red Hat team to own releases, security updates, escalation
-   and the supported host and guest matrix.
+Before selecting a supported backend:
 
-If QEMU passes these gates and meets the product latency and density targets,
-select it for the supported density profile. If its cold tail remains outside
-the target and Firecracker passes the same gates, select Firecracker. Keep
-CH only if its measured OnDemand path or Substrate compatibility pays for a
-separate support commitment. Do not change Agent Substrate's CH default as
-part of this OpenShell study.
+1. **Make the comparison fairer.** Use a network card on both QEMU and
+   Firecracker. Test a baseline without a balloon on either, then measure
+   memory-return features separately. Test Firecracker `Writeback`, which
+   supports guest disk flushes, against the existing default-cache result.
+   Keep each change visible in the records and create new snapshots.
+2. **Measure an OpenShell task.** Time a resume request through a working
+   endpoint and a completed agent/tool action. Run at least 30 accepted
+   warm and cold cases per backend. Keep failed and excluded runs. Record
+   median, p95, CPU time, storage reads/writes and peak memory. Include an
+   action that reads much of the saved memory.
+3. **Test correctness and isolation.** Repeat host/VM communication isolation
+   with the patched QEMU. Test cancellation, missing or damaged snapshot files,
+   a failed memory loader, worker and host restarts, and restore on another
+   compatible host. Make sure only one running copy of a sandbox can write
+   storage or serve requests. Preserve files while a running VM needs them.
+   Check clocks, fresh random-number state, credentials and network policy.
+4. **Measure capacity.** Run many idle and waking sandboxes within a declared
+   node memory and storage budget. Count guest RAM, hypervisor memory, saved-file
+   cache, loader memory and the worker itself. Observe memory after one small
+   request followed by idle time, before reading all saved RAM. QEMU loads
+   remaining RAM in the background; Firecracker File loads pages as used.
+5. **Own the released version.** Use a supportable QEMU release with the
+   required feature, or accept the cost of maintaining patches. Qualify CH
+   OnDemand before judging its demand-paged path. Test Firecracker's saved
+   disk paths and any Diff loader across worker restart. Assign a team for
+   releases, security updates, escalation and supported host/guest versions.
+
+If QEMU passes these checks and meets the product latency and capacity
+targets, select it for the density profile. If Firecracker passes the same
+checks and meets targets QEMU misses, select Firecracker. Keep CH as a product
+candidate if its OnDemand results or Substrate compatibility justify another
+support commitment. This study does not change Substrate's CH default.
