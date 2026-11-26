@@ -9,14 +9,19 @@ durations, but no guest response bodies, RAM, disk contents, credentials or
 guest logs. All timing fields use seconds unless a key states another unit.
 The reports round values to three decimal places.
 
-`resume-profile.json` is a separate experiment. It contains 40 accepted
-unprofiled runs: ten warm default-cache pairs (`rtw10`), five warm private-cache
-pairs (`rcw05`) and five cold private-cache pairs (`rcc05`). It also contains
-two diagnostic profiles and the result of a recheckpoint/clone check. It
-does not add records to `runs.jsonl`. Each new record includes asset hashes,
-API/RPC durations and ordered monotonic timestamps. Run
-`python3 data/check_resume_profile.py` to check counts, timings and aggregates.
-See [the report](../RESUME-PROFILE.md) for the limits of the five-pair pilots.
+`resume-profile.json` is a separate experiment with 162 unprofiled runs:
+40 control/pilot runs, 60 warm validation runs and 62 cold validation runs.
+All lifecycles passed. One cold Firecracker run failed the host-idle gate,
+leaving 161 accepted runs. The latest comparison uses 30 complete accepted
+pairs per condition; the accepted partner of the excluded run remains in the
+records but is absent from `paired_comparisons`.
+
+The file also contains two diagnostic profiles, a recheckpoint/clone check
+and the Firecracker configuration-only cache-policy check. It does not add
+records to `runs.jsonl`. Records include asset hashes, operation phases,
+devices, cache residency and ordered API/RPC timestamps. Run
+`python3 data/check_resume_profile.py` to check counts, selected pairs,
+cache conditions, timestamps and aggregates. See [the report](../RESUME-PROFILE.md).
 
 | File prefix | Source series | Meaning |
 |---|---|---|
