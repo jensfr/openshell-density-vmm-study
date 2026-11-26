@@ -85,6 +85,8 @@ memory check needs a small request followed by idle time before a full scan.
   and comparison limits.
 - [Results](RESULTS.md): the useful test sequence, measurements, functional
   checks and failures.
+- [How QEMU closed the gap](RESULTS.md#how-qemu-closed-the-first-response-gap):
+  the first baseline, demand paging, reset-order diagnosis and disk-cache policy.
 - [Decision](DECISION.md): Red Hat product tradeoffs and the next selection
   gates.
 - [OpenShell path](PRODUCT.md): one product with standard and density

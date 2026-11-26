@@ -5,6 +5,12 @@ future slides and writing. The tests used real amd64 VMs and the Rust
 kata-agent with a synthetic OCI workload. They did not use the Kata shim or
 drive an OpenShell request. Follow the linked reports for test limits.
 
+For the measurement history, read
+[how QEMU closed the first-response gap](RESULTS.md#how-qemu-closed-the-first-response-gap).
+It starts with the small eager-restore prototype and separates demand paging,
+the experimental reset repair, the runner sequencing correction and the
+private-disk cache setting.
+
 ## 1. A two-second stall was a connection race
 
 The first QEMU agent RPC often waited two seconds. A new connection then

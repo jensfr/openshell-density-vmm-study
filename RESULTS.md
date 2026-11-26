@@ -4,6 +4,107 @@ All results below came from private local experiments. The VMMs and guests
 ran. The harness called the Rust kata-agent directly. No result in this
 report measures an OpenShell or Agent Sandbox request.
 
+## How QEMU closed the first-response gap
+
+### Start with a working lifecycle
+
+The first prototype used QEMU 11.1.3, a 512 MiB guest, virtiofsd and eager
+restore: QEMU loaded RAM before the workload resumed. Three early warm
+restores took 0.989 to 0.994 s through the first workload sample. First
+checkpoint took 1.469 to 1.484 s. A later 20-run baseline measured 1.001 s
+median resume and 1.433 s median first checkpoint. The probe was small;
+these numbers are not comparable with the later 1 GiB workload.
+
+This established that freeze, source destruction, fresh-process restore,
+another checkpoint and independent clones worked. It also found a host-vsock
+isolation failure. The later local-mode transport passed its first-host
+isolation matrix; the latest patched binary still needs that matrix repeated.
+
+### Separate setup costs from the larger RAM problem
+
+We tried stream and mapped-RAM formats, multifd, migration-rate settings,
+and Q35 PMEM/DAX. Raising the migration rate reduced checkpoint time in the
+screening runs. PMEM gave a small improvement in a five-run small-guest
+screen. These tests did not establish a solution for a large cold restore.
+Full-file integrity hashing also read snapshot pages before restore, which
+hid the benefit of demand paging. Later runs used sealed-file verification
+and measured snapshot residency before restore.
+
+With 1 GiB of retained OCI workload RAM in a 1.5 GiB VM, the earlier eager
+QEMU path took 1.865 s warm and 3.535 s cold to its first response at p95.
+Firecracker File took 0.266 s and 0.778 s. Firecracker could answer after
+faulting in part of RAM; QEMU loaded RAM first. These profiles used different
+container storage paths. They exposed the problem but are not a before/after
+measurement of one optimization. See [first use](#first-use-with-1-gib-retained-data).
+
+### Add QEMU Fast Snapshot Load and use the same OCI disk
+
+We built QEMU master with Fast Snapshot Load and put the OCI rootfs on a block
+disk, removing virtiofsd from this path. QEMU could then answer while a fault
+handler and background loader fetched RAM from the snapshot. A matched test
+used the same guest and 512 MiB OCI disk for QEMU and Firecracker. QEMU's
+warm first-response p95 reached 0.830 s versus 0.473 s for Firecracker. Its
+cold p95 remained 3.563 s versus 1.586 s.
+
+The cold delay was not all RAM loading. In 22 of 35 QEMU restores, the first
+agent RPC waited for its two-second deadline and the retry succeeded.
+
+### Trace and repair the reset order
+
+An empty connection before the first RPC removed the long timeout in a
+35-pair cold control. Three RPCs still failed quickly and retried. This was
+a diagnostic workaround. Guest-kernel traces then showed that a restore-time
+vsock reset could destroy the newly opened connection before the agent
+handled the request.
+
+An experimental QEMU patch held new data until Linux returned the reset-event
+buffer. Thirty warm and thirty cold QEMU restores answered the first RPC
+without retry or priming. Cold first-response p95 fell to 1.574 s, versus
+Firecracker's 1.594 s in that series. The patch depends on the tested Linux
+event-buffer ordering and still needs isolation and failure qualification.
+
+### Profile the remaining warm delay
+
+QEMU still took about 180 ms median inside its resume request, `cont`.
+QEMU trace points and host `strace` placed about 191 ms in two disk-cache
+discard calls in one diagnostic run. Firecracker's inspected traces had no
+such call. The existing QEMU file option `drop-cache=false` removed that
+work. It is valid here because the base stays unchanged and each restored
+VM gets a private writable disk with no external writer.
+
+The unprofiled repeat reduced QEMU `cont` to 20 ms median. Warm first-response
+median reached 0.585 s versus Firecracker's 0.455 s. Cold medians were
+1.382 s and 1.452 s. The latest validation used 30 complete accepted pairs
+per cache condition. All 122 lifecycles passed; one cold Firecracker run
+failed the host-idle filter, so an extra pair was run.
+
+The same-disk milestones below show first-response p95 in seconds. Warm
+means snapshot files in the host cache; cold entry means those files were
+evicted and their residency checked before restore.
+
+| QEMU configuration | QEMU warm | Firecracker warm | QEMU cold | Firecracker cold |
+|---|---:|---:|---:|---:|
+| Fast Snapshot Load, before reset repair | 0.830 | 0.473 | 3.563 | 1.586 |
+| Experimental reset gate | 0.788 | 0.481 | 1.574 | 1.594 |
+| Reset gate plus private disk cache | 0.614 | 0.498 | 1.577 | 1.616 |
+
+These are separate series. The first warm row uses 35 accepted QEMU and
+34 Firecracker runs; its cold row uses 35 each. The later rows use 30 complete
+accepted pairs per condition. Do not add their differences into a claimed
+speedup. The reset change addressed the cold timeout; the cache change
+reduced the warm delay. Cold p95 did not improve further in the last row.
+
+Moving the full 1 GiB check ahead of QEMU's background-load wait also removed
+an artificial delay in the runner. That changed the full-check boundary,
+not first-response latency. QEMU still has more devices than Firecracker,
+and guest flush policies differ. The first response checks 64 KiB of synthetic
+workload state; memory density and a real OpenShell agent action remain
+unmeasured. Full durable checkpoints still take about five seconds.
+
+Evidence: [same-disk comparison](#same-disk-1-gib-retained-data),
+[reset-gate repeat](#private-reset-gate-matched-warm-and-cold),
+[resume profile](RESUME-PROFILE.md) and [data catalogue](data/README.md).
+
 ## Test sequence
 
 | Step | Why we ran it | Result | Limit |
