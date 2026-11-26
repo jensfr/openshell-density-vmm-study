@@ -1,0 +1,78 @@
+# Method and limits
+
+## Test system
+
+Most timing runs used `virtlab2400`, an Intel Xeon Gold 5512U host with
+RHEL kernel `5.14.0-687.55.1.el9_8.x86_64`, KVM and OpenShift services.
+The runners used Podman and started one test container at a time. Each
+accepted timing needed at least 70% host CPU idle time. Runs below that
+threshold remain counted as exclusions. Host services were left running.
+
+The main same-disk series used QEMU `11.1.91` at `a7ae6d28cc50`,
+Firecracker `v1.18.0` and CH `v53.0`. QEMU Fast Snapshot Load came from
+QEMU master in this local build; it is absent from the earlier QEMU 11.1.3
+baseline. QEMU used x86 `microvm`, mapped RAM, postcopy file load, virtio-blk
+and kernel vsock. Firecracker used `File` memory and a block disk. CH used
+`Copy` memory load and the same block disk. All used one vCPU, 1.5 GiB RAM,
+the same Kata kernel and Rust kata-agent, and the same 512 MiB ext4 disk
+built from a Debian OCI image plus the probe. Disk SHA-256:
+`7e8c0530f7718d791359fb00ceb9398219b26354565a13f547b757fbaa353b06`.
+
+The probe retained 1 GiB of nonzero RAM. Its first response checked 64 KiB.
+A later response checked the full 1 GiB. This is an OCI container and a
+useful state check, but it is not an agent task.
+
+## Timer boundaries
+
+| Timer | Starts | Ends |
+|---|---|---|
+| Durable checkpoint | Container freeze request | Source VMM exited, VM and writable-disk files synced and sealed, manifest published |
+| First response | Local restore request, before private disk copy | Agent reconnected, time and entropy repaired, workload thawed, 64 KiB response checked |
+| Resume through full check | Same restore request | Later full 1 GiB check completed |
+
+The snapshot files already existed on the local host at restore start.
+Neither a remote download nor an OpenShell API request enters these timers.
+The warm arm kept all snapshot file pages resident. The cold-entry arm evicted
+those files and verified zero resident pages before restore. It did not evict
+the guest image, kernel, VMM binary or host services. It is a cold-snapshot
+test, not a cold-host test.
+
+The latest QEMU and Firecracker runs alternated order. One Firecracker warm
+run missed the idle gate, leaving 35 accepted QEMU runs and 34 accepted
+Firecracker runs, or 34 accepted pairs. All 35 cold pairs passed. CH followed
+in separate warm and cold series of 35 accepted runs each. p95 uses nearest
+rank. A 35-run p95 is the 34th ordered sample; it says little about p99.
+
+## Earlier tests
+
+The 512 MiB matched OCI series used 64 MiB retained workload data. It used
+QEMU 11.1.3 stream migration, CH v53 `Copy` and Firecracker `File`. QEMU and
+CH used virtio-fs for container storage; Firecracker used a block disk. The
+first checkpoint and full local resume were measured with warm files and
+full SHA-256 validation. All 90 runs passed the 70% host-idle gate.
+
+The first-use series used 1.5 GiB VMs and 1 GiB retained data. It compared
+QEMU stream, CH `Copy` and Firecracker `File`, with the same guest and
+probe but different container storage paths. It ran 30 warm and 30 cold-entry
+rounds per backend. The later same-disk series removed the major container
+disk difference, though its vsock transports still differ.
+
+The verified-cache series used a smaller 512 MiB VM and 64 MiB of retained
+data. Its verified cache reused sealed local files. Those restore numbers
+describe an already staged cache hit and cannot be compared directly with
+the 1 GiB same-disk series. The Firecracker Diff series used a Full base,
+a packed memory delta and a private Python userfaultfd pager. Its repeated
+Diff timings do not include making the first Full base.
+
+## Interpretation
+
+The measured response is from a synthetic probe. It does not include
+OpenShell placement, policy, credentials, network endpoint setup, traffic
+admission or a completed model or tool action. The measurements do not
+establish agents' tolerance for a given wake delay. They also do not measure
+steady-state sandbox density or cost per active sandbox.
+
+No arm64 KVM timing, compatible cross-node restore, host reboot, power-loss
+recovery, CSI volume or production security qualification was completed.
+The build of an arm64 QEMU binary is separate from booting and restoring a
+guest on arm64 KVM.

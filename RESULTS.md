@@ -1,0 +1,120 @@
+# Results and what they establish
+
+All results below came from private local experiments. The VMMs and guests
+ran. The harness called the Rust kata-agent directly. No result in this
+report measures an OpenShell or Agent Sandbox request.
+
+## Test sequence
+
+| Step | Why we ran it | Result | Limit |
+|---|---|---|---|
+| QEMU lifecycle proof | Check that an OCI container survives source destruction, fresh-process restore, another checkpoint and clones | Passed on amd64 KVM. Native amd64 and arm64 QEMU binaries built. | arm64 KVM was not tested. The first kernel-vsock profile reached a host canary. |
+| QEMU transport and storage checks | Check isolation and filesystem state | Local-mode vsock passed 21 checks on the first host. Open-file rename passed for QEMU and CH. | A second host lacked the required vsock namespace API. Open-unlinked files lost their virtiofsd handle after restore. |
+| QEMU format and rate checks | Find the cost of saving RAM and validating files | Raising the migration limit removed much of the early large-guest save delay. Stream was the best measured QEMU format for the small OCI workload. | The first stream checkpoint remained above one second at p95. |
+| Matched small OCI run | Compare complete local paths across three VMMs | All 90 direct-agent lifecycles passed. Resume p95 values differed by 9 ms. | 512 MiB guest, 64 MiB data, warm cache, different storage devices. |
+| First-use 1 GiB run | Check a larger retained working set and cold snapshot files | All 180 runs passed. Firecracker answered the 64 KiB probe first; every full checkpoint exceeded three seconds at p95. | Different container storage paths; no OpenShell or real agent action. |
+| Verified local cache | Measure reuse of sealed, already staged files | All 480 restores passed functionally; 449 met the idle gate. Warm verified-cache p95 was below one second for all three VMMs. | 512 MiB guest and 64 MiB data; cache misses and restart recovery are separate. |
+| QEMU Fast Snapshot Load | Test QEMU demand paging without virtiofsd | OCI block-disk lifecycle, second checkpoint and clones passed. QEMU was still loading RAM when warm first responses arrived. | Cold first agent RPC stalled in 22 of 35 same-disk runs. |
+| Same-disk three-VMM run | Compare 1 GiB OCI workload with one disk image | 34 accepted warm QEMU/Firecracker pairs, 35 cold pairs, and 35 CH runs per arm passed. See the table below. | CH ran in a later series, and transport paths differ. |
+| Firecracker Diff | Check repeated small-change checkpoints | Packed Diff publication was below one second at p95. A layered userfaultfd restore passed state and clone checks. | The first Full base was slow; the private Python pager made a full 1 GiB read very slow. Diff is developer preview. |
+
+## Matched small OCI workload
+
+One vCPU, 512 MiB VM RAM, 64 MiB retained data, warm snapshot files.
+Seconds, p50 / p95 across 30 accepted runs per backend. Checkpoint includes
+source teardown and publication. Resume includes full SHA-256 validation and
+a verified response.
+
+| Backend | First checkpoint | Local resume | Second checkpoint |
+|---|---:|---:|---:|
+| QEMU 11.1.3 stream | 1.011 / 1.078 | 1.279 / 1.334 | 0.751 / 0.804 |
+| CH v53 Copy | 1.094 / 1.158 | 1.256 / 1.328 | 1.118 / 1.145 |
+| Firecracker v1.18 File | 1.398 / 1.437 | 1.311 / 1.337 | 1.433 / 1.494 |
+
+QEMU's compact stream reduced full-file hashing. Its second checkpoint met
+the sub-second target; its first did not. The second QMP save took less time
+despite moving about the same number of bytes. The cause has not been traced.
+Firecracker's memory file was demand-paged, but full hash validation read it
+before restore, removing much of that advantage in this configuration.
+
+## First use with 1 GiB retained data
+
+One vCPU, 1.5 GiB VM RAM, 1 GiB retained data, 30 accepted runs per backend
+and cache condition. The first response checked 64 KiB; the later full check
+read and hashed 1 GiB. Seconds, p95:
+
+| Cache | Backend | First full checkpoint | First response | Resume through full check |
+|---|---|---:|---:|---:|
+| Warm | QEMU stream | 3.907 | 1.865 | 3.948 |
+| Warm | CH Copy | 4.194 | 1.116 | 3.180 |
+| Warm | Firecracker File | 4.407 | 0.266 | 2.246 |
+| Cold entry | QEMU stream | 3.914 | 3.535 | 5.531 |
+| Cold entry | CH Copy | 4.316 | 3.098 | 5.106 |
+| Cold entry | Firecracker File | 4.333 | 0.778 | 3.765 |
+
+Firecracker read part of the memory file before its first response and more
+during the full check. This showed why the first response can be fast. It
+did not prove that a real agent action finishes quickly. QEMU and CH loaded
+RAM before answering in these profiles. Their container storage devices
+differed from Firecracker's, so the later same-disk test is the stronger
+comparison for the proposed block-disk density path.
+
+## Same disk, 1 GiB retained data
+
+One 512 MiB OCI disk and the same guest and Kata agent on all three VMMs.
+QEMU used Fast Snapshot Load. See [the headline table](README.md#headline-result)
+for p95 and `data/matched-fast-*.json` for p50, p95, exclusions, sizes and
+phase statistics. Warm QEMU first-response p95 was 0.830 s versus 0.473 s
+for Firecracker. Cold-entry p95 was 3.563 s versus 1.586 s. CH Copy reached
+1.712 s warm and 4.177 s cold. All full checkpoints were about 5.4 to
+5.6 seconds at p95. Every later full 1 GiB check passed.
+
+QEMU reported active postcopy at every warm first response and 32 of 35
+cold first responses. In 22 cold runs its first agent RPC hit a two-second
+timeout, then a retry worked. The guest logged one `GetGuestDetails` call
+per run, which places the failure before agent dispatch. A vsock and page
+fault trace is needed to locate the wait. The cold result is a repeatable
+tail in this configuration, not a random one-off.
+
+## Verified cache and repeated Diff
+
+A verified local cache avoided repeating full SHA-256 for each restore. With
+512 MiB VM RAM and 64 MiB data, warm cache-hit p95 was 0.590 s for QEMU,
+0.830 s for CH and 0.401 s for Firecracker. With cold snapshot file pages,
+the values were 0.934, 1.671 and 1.026 s. These times start after staging.
+The cache's first cold-source miss through response was about three seconds
+in one measurement per VMM. The cache did not make checkpoint publication
+or transfer free.
+
+Firecracker's packed Diff used an existing sealed Full base and captured
+64 MiB of changed memory. Its 30-run warm p95 was 0.775 s to publish the
+Diff and 0.559 s to restore with a layered userfaultfd pager. Cold-entry
+p95 was 0.826 s and 1.166 s. A later cold series with faster polling and
+parallel startup reached 0.843 s checkpoint and 1.095 s restore p95 across
+32 accepted runs. The first Full checkpoint before a base existed was
+4.573 s p95. The Python pager took about 20 seconds for the later full
+1 GiB check; that is prototype overhead, not a usable product path. The
+base and delta must both remain available, and Firecracker marks Diff as
+developer preview.
+
+## Correctness and missing evidence
+
+The tested lifecycles checked source destruction, restored memory and disk
+state, second checkpoints, independent clone writes, guest clock repair and
+agent reconnection. Initial clone entropy output repeated after a simple
+guest entropy write. An explicit kernel CRNG reseed fixed the bare-guest
+check; the final QEMU probe passed one full clone lifecycle. This is not a
+new p95 series. Process-exit injection left partial checkpoints unpublished.
+It did not test power loss or worker restart reconciliation.
+
+QEMU local-mode kernel-vsock passed on `virtlab2400`; a global-mode control
+reached a host listener. `virtlab725` lacked the namespace API, and its CPU
+and kernel did not match the source snapshot. No cross-node VM restore ran.
+QEMU and CH virtiofsd lost an open-unlinked file handle after restore, even
+when a checkpoint operation reported success. That configuration needs a
+fail-closed rule or a stated workload limit.
+
+The remaining product tests are: OpenShell request to first completed agent
+action, cold and concurrent restores, same-CPU cross-node restore, host
+restart, storage consistency, per-sandbox network policy, credentials,
+traffic fencing, corrupt snapshot handling and resource limits under load.

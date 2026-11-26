@@ -1,0 +1,71 @@
+# Red Hat backend decision
+
+## Recommendation
+
+Start the OpenShell density prototype with **QEMU** and run **Firecracker**
+through the same OpenShell worker contract. Use CH as a control. Fund one
+bounded evaluation with named runtime, security, storage, release and support
+owners. Do not declare any backend supported until the gates below pass.
+
+QEMU is the first Red Hat candidate because Red Hat already ships and
+maintains it. Its reduced CPU-only profile needs KVM, migration, QMP,
+virtio block, net, vsock, RNG, console and balloon/page reporting. It does
+not need GPU, VFIO or TCG. The test build was about 9 MiB as an executable;
+shared libraries and whole-sandbox memory are separate costs. The broad
+QEMU product name is not a measurement of this profile's runtime cost.
+
+Firecracker stays in the prototype because its `File` restore answered the
+small hot probe fastest, including when the snapshot file pages were cold.
+Its block storage model fits the proposed density path. The product cost is
+new Red Hat ownership and the limits of its API: no tested virtio-fs device,
+a saved disk path that must exist at snapshot load, and Diff snapshots still
+in developer preview. A stable private mount namespace handled the disk
+path in the prototype; that needs an OpenShift security review.
+
+CH already powers Agent Substrate's microVM path. Its smaller scope and Rust
+implementation are useful properties. The tested v53 `Copy` mode loaded RAM
+before the first response. An `OnDemand` control was not qualified, so these
+numbers cannot judge its best lazy restore. Red Hat would need a named owner
+for release, security response and support if CH became the product default.
+
+| Question | QEMU | Firecracker | CH |
+|---|---|---|---|
+| First cold response, latest same-disk p95 | 3.563 s, with a known RPC timeout | 1.586 s | 4.177 s in Copy mode |
+| Full first checkpoint, same test p95 | 5.353 s | 5.607 s | 5.454 s |
+| Demand-paged restore tested here | Yes, Fast Snapshot Load from QEMU master | Yes, File and a private Uffd pager | No qualified OnDemand test |
+| Red Hat ownership today | Existing QEMU product and team | New support commitment needed | New support commitment needed |
+| Main engineering issue | Cold vsock/postcopy tail; new feature qualification | Block storage contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
+
+The table is a snapshot of tested configurations. It is not a ranking of all
+possible builds or a support decision. No VMM has met the stated sub-second
+p95 goal for both durable first checkpoint and cold first response with the
+1 GiB workload. A warm cache hit or second Diff checkpoint is a different
+operation.
+
+## Selection gates
+
+1. Measure one OpenShell resume request through endpoint readiness, first
+   useful agent response and first completed tool action. Run at least 30
+   accepted warm and cold cases per VMM with one workload and record failures,
+   p50, p95, p99 when sample size supports it, CPU, I/O and peak memory.
+   Include a memory-heavy action after the first response.
+2. Trace and remove or bound QEMU's cold first-RPC stall. Qualify QEMU Fast
+   Snapshot Load from a supportable release build. Test Firecracker's disk
+   path and any Diff pager under a worker restart. Qualify CH OnDemand before
+   comparing it as a lazy option.
+3. Prove one writer and one live generation per sandbox. Test source fencing,
+   crash points, corrupt state, host restart, cross-node restore on compatible
+   hosts, page-file lifetime, clock and entropy, credential renewal and
+   traffic admission. Reject unsupported storage and host kernels.
+4. Measure node density and cost with many idle and waking sandboxes. Count
+   VMM, guest, snapshot cache, page cache, pager and worker overhead. Set the
+   customer wake-delay and cost targets before choosing a winner.
+5. Require a named Red Hat team to own releases, security updates, escalation
+   and the supported host and guest matrix.
+
+If QEMU passes these gates and meets the product latency and density targets,
+select it for the supported density profile. If its cold tail remains outside
+the target and Firecracker passes the same gates, select Firecracker. Keep
+CH only if its measured OnDemand path or Substrate compatibility pays for a
+separate support commitment. Do not change Agent Substrate's CH default as
+part of this OpenShell study.
