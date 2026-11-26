@@ -33,9 +33,10 @@ PACKET = re.compile(r"(\d+):(\d+) -> (\d+):(\d+) len=(\d+).* op=(\w+)")
 SOCKET = re.compile(r"\bsk=(?:0x)?([0-9a-f]+)")
 
 
-def trace_events(console):
+def trace_events(console, sockets=None):
     events = []
-    sockets = {}
+    if sockets is None:
+        sockets = {}
     for line in console.splitlines():
         match = EVENT.search(line)
         if not match:
@@ -59,6 +60,7 @@ def trace_events(console):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", help="raw laptop archive, without VM RAM or disks")
+    parser.add_argument("--series-prefix", default="vsk", help="prefix of diagnostic series directories")
     args = parser.parse_args()
     with open(args.archive, "rb") as stream:
         archive_hash = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -72,7 +74,7 @@ def main():
             return archive.extractfile(name).read().decode("utf-8", errors="replace")
 
         series_names = sorted(name.split("/")[0] for name in names
-                              if re.fullmatch(r"vsk\d+/status.tsv", name))
+                              if re.fullmatch(re.escape(args.series_prefix) + r"\d+/status.tsv", name))
         for series in series_names:
             settings = dict(line.split("=", 1) for line in
                             read(f"{series}/trace-settings.txt").splitlines())
@@ -92,7 +94,10 @@ def main():
                         raise ValueError(f"missing RPC trace: {base}")
                     attempts.append({"success": code == "0", "reads": reads,
                                      "rpc_seconds": float(call.group(1))})
-                events = trace_events(console)
+                sockets = {}
+                held = json.loads(read(f"{base}/held-vsock.json") or "null")
+                source_events = trace_events(read(f"{base}/source/console.log"), sockets) if held else []
+                events = trace_events(console, sockets)
                 requests = [e for e in events if e["event"] == "virtio_transport_recv_pkt"
                             and e.get("op") == "REQUEST" and e.get("dst_port") == 1024]
                 resets = [e for e in events if e["event"] == "reset_work"]
@@ -110,6 +115,9 @@ def main():
                              resets[0]["guest_seconds"] - requests[0]["guest_seconds"]
                              if resets and requests else None,
                              "events": events})
+                if held:
+                    runs[-1]["held_source_connection"] = held
+                    runs[-1]["source_events"] = source_events
     if not runs:
         raise ValueError("archive has no completed vsock diagnostic records")
     print(json.dumps({"host": "virtlab2400", "raw_archive_sha256": archive_hash,

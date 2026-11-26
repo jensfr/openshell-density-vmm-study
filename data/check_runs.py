@@ -148,6 +148,30 @@ def main():
             phases = [phase["name"] for phase in resume["phases"]]
             assert phases.index("full_ram_check") < phases.index("background_ram_load")
 
+    gate = read("qemu-vsock-reset-gate.json")["runs"]
+    assert len(gate) == 11
+    for run in gate:
+        assert run["status"] == 0 and run["trace_ready"]
+        assert run["settings"]["prime"] == "0" and run["settings"]["delay_ms"] == "0"
+        assert run["settings"]["retry_timeout"] == "2s"
+        assert len(run["attempts"]) == 1 and run["attempts"][0]["success"]
+        assert run["reset_minus_first_request_seconds"] < 0
+        assert run["assets_sha256"]["qemu"] == "4063b57d8c82d8feb13f50df084302c92b922b3fe4746ce0ec1bafb9ac660f7b"
+    held = [run for run in gate if "held_source_connection" in run]
+    assert len(held) == 1
+    control = held[0]
+    port = control["held_source_connection"]["host_port"]
+    source = control["source_events"]
+    index = next(i for i, event in enumerate(source)
+                 if event["event"] == "virtio_transport_recv_pkt"
+                 and event.get("op") == "REQUEST" and event.get("src_port") == port)
+    connected = next(event for event in source[index + 1:] if event["event"] == "connected")
+    reset = next(event for event in control["events"] if event["event"] == "reset_socket"
+                 and event["socket_address_id"] == connected["socket_address_id"])
+    request = next(event for event in control["events"] if event["event"] == "virtio_transport_recv_pkt"
+                   and event.get("op") == "REQUEST")
+    assert reset["guest_seconds"] < request["guest_seconds"]
+
     excluded = Counter(run["excluded"] for run in runs if not run["accepted"])
     print(f"Checked {len(runs)} runs; {sum(run['accepted'] for run in runs)} accepted; "
           f"exclusions: {dict(excluded)}")
@@ -155,6 +179,7 @@ def main():
           f"{len(answered)} without that timeout")
     print("Primed cold QEMU first RPC: 0 two-second timeouts in 35 runs")
     print("Direct full read: 35 cold QEMU/Firecracker pairs checked")
+    print("Private reset gate: 11 first-call successes; old source socket reset before new connection")
 
 
 if __name__ == "__main__":

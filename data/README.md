@@ -22,6 +22,7 @@ The reports round values to three decimal places.
 | `qemu-reset-order.json` | `vst02` | Three QEMU event-path traces around the first agent RPC. |
 | `qemu-guest-agent-trace.json` | `agt06` to `agt10` | Nine traced QEMU lifecycles and one host-disk failure, with per-attempt read times and guest dispatch counts. |
 | `qemu-guest-vsock-trace.json` | `vsk01` to `vsk03` | Ten debug-kernel lifecycles with packet/reset order, accept events and per-attempt RPC times. Diagnosis only. |
+| `qemu-vsock-reset-gate.json` | `vgate01` to `vgate03` | Eleven debug-kernel restores with the private QEMU gate, including one saved source connection. Diagnosis only. |
 | `qemu-prime-cold.json` | `prm35b` | 35 paired cold-entry QEMU/Firecracker runs with an empty vsock connection before QEMU's first agent RPC. |
 | `qemu-early-full-cold.json` | `efr35` | 35 paired cold-entry runs with QEMU's full 1 GiB read before its background RAM wait. |
 
@@ -49,3 +50,7 @@ archive. It exports event order on the guest monotonic clock and asset
 hashes. It omits RPC bodies and replaces kernel addresses with labels.
 An address label can recur for a new socket after the previous socket closes.
 These ten records do not change the 1,433 performance-series records above.
+The eleven gate diagnostics are also separate. Pass `--series-prefix vgate`
+to export them from `raw-correctness.tar.gz`. The exporter omits RPC bodies
+and maps source and restored socket addresses to shared labels for the held
+connection control.
