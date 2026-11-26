@@ -17,11 +17,14 @@ separate costs. The broad
 QEMU product name is not a measurement of this profile's runtime cost.
 
 Firecracker stays in the prototype because its `File` restore answered the
-small hot probe fastest, including when the snapshot file pages were cold.
-Its block storage model fits the proposed density path. The product cost is
-new Red Hat ownership and the limits of its API: no tested virtio-fs device,
-a saved disk path that must exist at snapshot load, and Diff snapshots still
-in developer preview. A stable private mount namespace handled the disk
+small hot probe quickly with cold snapshot files. QEMU matched that response
+time after vsock priming. The direct 1 GiB read test put QEMU ahead in the
+tested series, so both remain useful controls for OpenShell work.
+
+Firecracker's block storage model fits the proposed density path. The product
+cost is new Red Hat ownership and the limits of its API: no tested virtio-fs
+device, a saved disk path that must exist at snapshot load, and Diff snapshots
+still in developer preview. A stable private mount namespace handled the disk
 path in the prototype; that needs an OpenShift security review.
 
 CH already powers Agent Substrate's microVM path. Its smaller scope and Rust
@@ -32,17 +35,19 @@ for release, security response and support if CH became the product default.
 
 | Question | QEMU | Firecracker | CH |
 |---|---|---|---|
-| First cold response, latest same-disk p95 | 3.563 s, with a known RPC timeout | 1.586 s | 4.177 s in Copy mode |
-| Full first checkpoint, same test p95 | 5.353 s | 5.607 s | 5.454 s |
+| First cold response, latest direct-read p95 | 1.587 s with vsock prime | 1.608 s | 4.177 s in earlier Copy series |
+| Full 1 GiB response, latest direct-read p95 | 4.094 s | 4.710 s | 5.422 s in earlier Copy series |
+| Full first checkpoint, tested p95 | 5.270 s | 5.467 s | 5.454 s in earlier Copy series |
 | Demand-paged restore tested here | Yes, Fast Snapshot Load from QEMU master | Yes, File and a private Uffd pager | No qualified OnDemand test |
 | Red Hat ownership today | Existing QEMU product and team | New support commitment needed | New support commitment needed |
 | Main engineering issue | Cold first-RPC vsock tail; new feature qualification | Block storage contract; Diff and pager maturity | Qualify OnDemand; establish ownership |
 
-The table is a snapshot of tested configurations. It is not a ranking of all
-possible builds or a support decision. No VMM has met the stated sub-second
-p95 goal for both durable first checkpoint and cold first response with the
-1 GiB workload. A warm cache hit or second Diff checkpoint is a different
-operation.
+QEMU and Firecracker ran in 35 paired cold rounds for the latest read test.
+CH's Copy values came from an earlier separate series. The table does not
+rank all possible builds or settle support. No VMM has met the stated
+sub-second p95 goal for both durable first checkpoint and cold first response
+with the 1 GiB workload. A warm cache hit or second Diff checkpoint is a
+different operation.
 
 ## Selection gates
 
@@ -51,10 +56,10 @@ operation.
    accepted warm and cold cases per VMM with one workload and record failures,
    p50, p95, p99 when sample size supports it, CPU, I/O and peak memory.
    Include a memory-heavy action after the first response.
-2. Trace and remove or bound QEMU's cold first-RPC stall. Qualify QEMU Fast
-   Snapshot Load from a supportable release build. Test Firecracker's disk
-   path and any Diff pager under a worker restart. Qualify CH OnDemand before
-   comparing it as a lazy option.
+2. Trace QEMU's cold first-RPC failure and qualify a repair or bounded retry.
+   Qualify QEMU Fast Snapshot Load from a supportable release build. Test
+   Firecracker's disk path and any Diff pager under a worker restart.
+   Qualify CH OnDemand before comparing it as a lazy option.
 3. Prove one writer and one live generation per sandbox. Test source fencing,
    crash points, corrupt state, host restart, cross-node restore on compatible
    hosts, page-file lifetime, clock and entropy, credential renewal and

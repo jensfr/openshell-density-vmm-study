@@ -92,6 +92,24 @@ If the first call succeeds, repeat with a fresh series name. Do not infer a
 p95 from one demonstration run. The 35-run cold series and its individual
 timings are in `data/matched-fast-cold.json` and `data/runs.jsonl`.
 
+To show the later matched path, run one cold QEMU/Firecracker pair with
+QEMU's vsock prime and direct 1 GiB read. Use a new series name if `demof1`
+already exists:
+
+```sh
+sudo unshare --mount --propagation private bash \
+  "$root/qemu-prototype-early-full-20261126/run-matched-fast-kata.sh" \
+  "$root" demof1 1 cold-entry "$disk" 1 1
+for backend in qemu fc; do
+  sudo jq '{backend, lifecycle, checkpoint_seconds, first_response_seconds, full_response_seconds}' \
+    "$root/demof1/r01$backend/result.json"
+done
+```
+
+The first `1` enables QEMU's empty vsock connection; the second starts its
+full 1 GiB read before waiting for background RAM loading. The 35-pair
+result is in `data/qemu-early-full-cold.json`. A single demo run will vary.
+
 ## Start, checkpoint and restore QEMU by hand
 
 ```mermaid

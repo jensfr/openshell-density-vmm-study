@@ -15,8 +15,9 @@ first response with the 1 GiB workload. The next decision requires a real
 OpenShell resume request and an agent action, plus isolation and recovery tests.
 
 QEMU has a Red Hat product and team. That lowers the cost of owning updates,
-security fixes and support. Firecracker gave the fastest first response in
-the latest cold test. That result gives it a clear place in the prototype.
+security fixes and support. QEMU and Firecracker both reached about 1.6 s
+p95 for the first response in the latest matched cold run. Firecracker remains
+a useful latency control in the prototype.
 The unprimed cold QEMU path had a repeatable two-second first-agent-RPC stall. The
 host writes the request, receives no reply, then succeeds on a new connection.
 The guest-side cause needs a trace before any latency promise. CH v53 was tested with `Copy`
@@ -29,6 +30,8 @@ One host, one vCPU, 1.5 GiB VM RAM, 1 GiB of nonzero OCI workload RAM, one
 in seconds. QEMU used Fast Snapshot Load, Firecracker used `File`, and CH
 used `Copy`. There were 34 accepted warm QEMU/Firecracker pairs, 35 cold
 pairs and 35 CH runs per cache condition.
+This table is the unprimed three-backend baseline. The later QEMU controls
+are reported below.
 
 | Snapshot files | Backend | Durable checkpoint | First 64 KiB response | Resume through full 1 GiB check |
 |---|---|---:|---:|---:|
@@ -63,12 +66,15 @@ checks are leads, not a qualified fix.
 A second 35-pair cold run opened and closed an empty vsock connection before
 QEMU's first agent RPC. QEMU then reached the first checked response in
 1.576 s p95, versus Firecracker's 1.526 s. No QEMU call hit the two-second
-timeout, though three first calls failed quickly and retried. This brings
-the **tested first-response path** close to Firecracker. It does not explain
-the first-call failures or establish a production tail. The later full 1 GiB
-check still took 6.033 s p95 for QEMU and 4.559 s for Firecracker in this runner.
-The QEMU runner waited for background RAM load before that check; Firecracker
-faulted pages during the check. A direct full-read comparison is still needed.
+timeout, though three first calls failed quickly and retried. This does not
+explain the first-call failures or establish a production tail.
+
+The next 35-pair cold run let QEMU read the full 1 GiB while its background
+load continued. QEMU's first response took 1.587 s p95 and its full checked
+response took 4.094 s. Firecracker took 1.608 s and 4.710 s. All 70 runs
+passed the idle gate. QEMU's earlier 6.033 s full-check total included a wait
+for background loading before the read. These are synthetic guest responses,
+not completed agent actions or OpenShell request times.
 
 ## What is in this repository
 

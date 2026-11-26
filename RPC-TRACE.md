@@ -86,6 +86,15 @@ two-second wait in 35 cold runs, but three first RPCs still failed quickly.
 It is a workaround candidate, not a cause or a product fix. After any
 transport change, rerun the cold comparison and vsock isolation checks.
 
+An attempt to enable `agent.log=trace` stopped before the snapshot. The
+tested guest boots its root filesystem read-only. At trace level, Kata's
+policy code tries to create `/tmp/policy.jsonl`. That failed with `EROFS`,
+and the agent aborted because policy initialization returned an error. The
+guest console shows the error and subsequent kernel panic. This is a trace
+setup failure, not evidence about the vsock restore path. The next trace
+needs a writable policy log location or a local Kata-agent change that keeps
+policy loading fail-closed while making the optional debug log nonfatal.
+
 For a presentation, the result is simple: a 3.563 s QEMU cold first-response
 p95 concealed a two-second wait on the first vsock RPC. Per-call tracing
 found the wait; the second connection answered in milliseconds. The reset

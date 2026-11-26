@@ -51,11 +51,22 @@ Firecracker path received no new connection step. Both paths used the same
 two-second RPC deadline and retry behavior. The control changed one QEMU
 transport step; it did not replace the earlier unprimed series.
 
-The full 1 GiB check is not equally scheduled in the two runners. QEMU waits
-for background RAM loading to complete and disables postcopy before starting
-the full read. Firecracker starts its full read after the first response and
-faults pages during that read. Compare their first-response times directly;
-do not treat the current full-check totals as an isolated VMM paging result.
+In the earlier primed control, the full 1 GiB check is not equally scheduled.
+QEMU waits for background RAM loading to complete and disables postcopy
+before starting the full read. Firecracker starts its full read after the
+first response and faults pages during that read. Compare their first-response
+times directly. Those full-check totals do not isolate VMM paging costs.
+
+The direct-full-read control ran another 35 cold-entry pairs with the same
+vsock prime. It moved QEMU's full guest read ahead of its wait for background
+RAM loading. Both VMMs now started that read after the first checked response.
+`full_response_seconds` starts at the local restore request and ends when the
+guest has read and hashed all 1 GiB. QEMU then waited for background loading
+to finish before releasing its snapshot file. `resume_total_seconds` includes
+that wait and cleanup. All 70 runs passed the idle gate. The source disk,
+guest, probe binary, one-vCPU setting and cold-entry rule matched the prior
+primed control. This change tests the timing boundary of a guest read; it
+does not qualify other agent actions.
 
 ## Earlier tests
 

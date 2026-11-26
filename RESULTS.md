@@ -20,6 +20,7 @@ report measures an OpenShell or Agent Sandbox request.
 | QEMU Fast Snapshot Load | Test QEMU demand paging without virtiofsd | OCI block-disk lifecycle, second checkpoint and clones passed. QEMU was still loading RAM when warm first responses arrived. | Cold first agent RPC stalled in 22 of 35 same-disk runs. |
 | Same-disk three-VMM run | Compare 1 GiB OCI workload with one disk image | 34 accepted warm QEMU/Firecracker pairs, 35 cold pairs, and 35 CH runs per arm passed. See the table below. | CH ran in a later series, and transport paths differ. |
 | QEMU vsock-prime cold control | Test whether an empty connection changes the first-RPC tail | All 35 QEMU/Firecracker pairs passed. QEMU had no two-second RPC timeout and reached the first checked response in 1.576 s p95. | Three first calls failed quickly and retried. Guest-side reception is not traced. |
+| Direct 1 GiB read during QEMU postcopy | Remove the runner's wait before the full read | All 35 cold QEMU/Firecracker pairs passed. Full-response p95 was 4.094 s for QEMU and 4.710 s for Firecracker. | One synthetic OCI workload; QEMU's snapshot file remained needed until background loading finished. |
 | Firecracker Diff | Check repeated small-change checkpoints | Packed Diff publication was below one second at p95. A layered userfaultfd restore passed state and clone checks. | The first Full base was slow; the private Python pager made a full 1 GiB read very slow. Diff is developer preview. |
 
 ## Matched small OCI workload
@@ -141,6 +142,33 @@ background RAM load to finish before hashing 1 GiB; Firecracker faulted RAM
 while hashing. A direct QEMU full read without that wait is the next
 comparison. The aggregate is in `data/qemu-prime-cold.json`, and the 70
 individual records are the `prm35b` rows in `data/runs.jsonl`.
+
+## Direct 1 GiB read during QEMU postcopy
+
+The next 35-pair cold-entry run kept the vsock prime and the same guest,
+1 GiB OCI workload and 512 MiB disk. QEMU started the full guest read after
+the first response, while its background RAM load continued. Firecracker
+already read at that point. All 70 lifecycles passed the host-idle gate.
+Seconds, p95:
+
+| Backend | Durable checkpoint | First checked response | Full checked response |
+|---|---:|---:|---:|
+| QEMU | 5.270 | 1.587 | 4.094 |
+| Firecracker | 5.467 | 1.608 | 4.710 |
+
+The median paired first-response difference was 1 ms. QEMU's full response
+was 612 ms earlier at median across the paired rounds. All 35 QEMU first
+responses occurred while postcopy was active. One first RPC failed quickly
+and worked on retry; none waited two seconds. At the end of the full read,
+QEMU reported postcopy complete in 33 runs and still active in two. The
+runner kept the snapshot file until background loading completed in all runs.
+
+The prior 6.033 s QEMU p95 was a total from a runner that waited for
+background loading before starting the full read. It should not be used as a
+guest full-response comparison with Firecracker. The direct-read aggregate
+is `data/qemu-early-full-cold.json`; the `efr35` rows in `data/runs.jsonl`
+contain each attempt. This measures a synthetic full-memory hash, not a
+finished model or tool action.
 
 ## Verified cache and repeated Diff
 
