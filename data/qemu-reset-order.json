@@ -1,0 +1,33 @@
+{
+  "host": "virtlab2400",
+  "condition": "cold-entry",
+  "instrumented_qemu_sha256": "0aba92e90b9492575b3d97b2af7afecf7ae62fd667409b35a19bcb446d8521c7",
+  "timing_patch_sha256": "29825100ea1feb2057e9b63025b1c555966a5c5f0f23517e860e7758599ed80f",
+  "clock": "host CLOCK_MONOTONIC",
+  "runs": [
+    {
+      "run": "r01qemu",
+      "reset_notified_ns": 1699984659320520,
+      "first_rpc_start_ns": 1699984661152625,
+      "reset_lead_ms": 1.832,
+      "first_rpc_seconds": 2.014,
+      "first_rpc_succeeded": false
+    },
+    {
+      "run": "r02qemu",
+      "reset_notified_ns": 1700001853561112,
+      "first_rpc_start_ns": 1700001855549114,
+      "reset_lead_ms": 1.988,
+      "first_rpc_seconds": 0.038,
+      "first_rpc_succeeded": true
+    },
+    {
+      "run": "r03qemu",
+      "reset_notified_ns": 1700019070280435,
+      "first_rpc_start_ns": 1700019072185652,
+      "reset_lead_ms": 1.905,
+      "first_rpc_seconds": 2.015,
+      "first_rpc_succeeded": false
+    }
+  ]
+}

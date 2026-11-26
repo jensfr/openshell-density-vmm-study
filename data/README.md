@@ -19,6 +19,7 @@ The reports round values to three decimal places.
 | `verified-cache.json` | `verified-cache-20261125` | Verified local cache hit series. |
 | `firecracker-diff-` | `firecracker-diff-20261125` | Packed Diff and layered userfaultfd warm/cold series. |
 | `qemu-rpc-diagnosis.json` | `rpco1`, `rpco2`, `rpco5`, `rpcfast`, `rpcpr1`, `rpcdl1` | Small QEMU cold-restore controls for the first agent-RPC stall. |
+| `qemu-reset-order.json` | `vst02` | Three QEMU event-path traces around the first agent RPC. |
 
 `matched-fast-warm.json` contains one excluded Firecracker run. The cold
 file has none. CH's results are in separate `matched-fast-ch-*` files because
