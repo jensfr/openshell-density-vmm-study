@@ -3,7 +3,7 @@
 The aggregate JSON files are unmodified outputs from the private runners.
 They contain host-side timings, sizes, resource counters, sample counts and
 exclusions. `runs.jsonl` contains the individual host-side timings and status
-for the reported repeated series. It has 1,293 records: 1,260 accepted and
+for the reported repeated series. It has 1,363 records: 1,330 accepted and
 33 excluded by the 70% host-idle gate. The export includes operation and phase
 durations, but no guest response bodies, RAM, disk contents, credentials or
 guest logs. All timing fields use seconds unless a key states another unit.
@@ -20,6 +20,7 @@ The reports round values to three decimal places.
 | `firecracker-diff-` | `firecracker-diff-20261125` | Packed Diff and layered userfaultfd warm/cold series. |
 | `qemu-rpc-diagnosis.json` | `rpco1`, `rpco2`, `rpco5`, `rpcfast`, `rpcpr1`, `rpcdl1` | Small QEMU cold-restore controls for the first agent-RPC stall. |
 | `qemu-reset-order.json` | `vst02` | Three QEMU event-path traces around the first agent RPC. |
+| `qemu-prime-cold.json` | `prm35b` | 35 paired cold-entry QEMU/Firecracker runs with an empty vsock connection before QEMU's first agent RPC. |
 
 `matched-fast-warm.json` contains one excluded Firecracker run. The cold
 file has none. CH's results are in separate `matched-fast-ch-*` files because

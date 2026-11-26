@@ -35,7 +35,7 @@ def p95(values):
 
 def main():
     runs = [json.loads(line) for line in (ROOT / "runs.jsonl").read_text().splitlines()]
-    assert len(runs) == 1293
+    assert len(runs) == 1363
     assert len({(run["series"], run["backend"], run["run"]) for run in runs}) == len(runs)
     assert all(run["status"] == 0 for run in runs)
     groups = {
@@ -43,6 +43,7 @@ def main():
         "matched-fast-cold.json": ("fmc35",),
         "matched-fast-ch-warm.json": ("chw35",),
         "matched-fast-ch-cold.json": ("chc35",),
+        "qemu-prime-cold.json": ("prm35b",),
     }
     for name, series in groups.items():
         aggregate = read(name)
@@ -122,11 +123,21 @@ def main():
                                        - pair["fc"]["first_response_seconds"]
                                        for pair in group), 3) == delay
 
+    primed = [run for run in runs if run["series"] == "prm35b" and run["backend"] == "qemu"]
+    assert len(primed) == 35 and all(run["accepted"] for run in primed)
+    assert all(len(run["vsock_prime"]) == 1 and run["vsock_prime"][0]["success"]
+               for run in primed)
+    assert sum(not attempt["success"] for run in primed
+               for attempt in run["first_agent_rpc"]) == 3
+    assert not any(not attempt["success"] and attempt["seconds"] >= 1.9
+                   for run in primed for attempt in run["first_agent_rpc"])
+
     excluded = Counter(run["excluded"] for run in runs if not run["accepted"])
     print(f"Checked {len(runs)} runs; {sum(run['accepted'] for run in runs)} accepted; "
           f"exclusions: {dict(excluded)}")
     print(f"Cold QEMU first RPC: {len(timed_out)} two-second timeouts, "
           f"{len(answered)} without that timeout")
+    print("Primed cold QEMU first RPC: 0 two-second timeouts in 35 runs")
 
 
 if __name__ == "__main__":
