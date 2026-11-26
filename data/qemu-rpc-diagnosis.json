@@ -1,0 +1,803 @@
+{
+  "host": "virtlab2400",
+  "runs": [
+    {
+      "series": "rpco1",
+      "run": "r01qemu",
+      "timeout": "2s",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 3.764664549,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": false,
+          "seconds": 2.01287566,
+          "connect": null,
+          "write": null,
+          "read": null,
+          "rpc": null
+        },
+        {
+          "success": true,
+          "seconds": 0.021776816,
+          "connect": null,
+          "write": null,
+          "read": null,
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpco2",
+      "run": "r01qemu",
+      "timeout": "2s",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 3.689895732,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": false,
+          "seconds": 2.016125968,
+          "connect": null,
+          "write": {
+            "seconds": 1.7827e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 1.99575723,
+            "bytes": 0,
+            "success": false
+          },
+          "rpc": null
+        },
+        {
+          "success": true,
+          "seconds": 0.019895022,
+          "connect": null,
+          "write": {
+            "seconds": 1.8328e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.006552713,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpco5",
+      "run": "r01qemu",
+      "timeout": "5s",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 6.638835998,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": false,
+          "seconds": 5.017138755,
+          "connect": null,
+          "write": {
+            "seconds": 1.934e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 4.980019533,
+            "bytes": 0,
+            "success": false
+          },
+          "rpc": null
+        },
+        {
+          "success": true,
+          "seconds": 0.01865167,
+          "connect": null,
+          "write": {
+            "seconds": 1.0004e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.004528561,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpco5",
+      "run": "r02qemu",
+      "timeout": "5s",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 6.676363242,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": false,
+          "seconds": 5.017569773,
+          "connect": null,
+          "write": {
+            "seconds": 1.2574e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 4.999705519,
+            "bytes": 0,
+            "success": false
+          },
+          "rpc": null
+        },
+        {
+          "success": true,
+          "seconds": 0.018056262,
+          "connect": null,
+          "write": {
+            "seconds": 1.2097e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.003965248,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpco5",
+      "run": "r03qemu",
+      "timeout": "5s",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 6.628734663,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": false,
+          "seconds": 5.01733058,
+          "connect": null,
+          "write": {
+            "seconds": 1.89e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 4.994257551,
+            "bytes": 0,
+            "success": false
+          },
+          "rpc": null
+        },
+        {
+          "success": true,
+          "seconds": 0.017515158,
+          "connect": null,
+          "write": {
+            "seconds": 2.0316e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.004601747,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpco5",
+      "run": "r04qemu",
+      "timeout": "5s",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 6.579180436,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": false,
+          "seconds": 5.01757831,
+          "connect": null,
+          "write": {
+            "seconds": 1.8633e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 4.999531744,
+            "bytes": 0,
+            "success": false
+          },
+          "rpc": null
+        },
+        {
+          "success": true,
+          "seconds": 0.019288936,
+          "connect": null,
+          "write": {
+            "seconds": 1.3442e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.004565228,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpco5",
+      "run": "r05qemu",
+      "timeout": "5s",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 6.570939524,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": false,
+          "seconds": 5.017373855,
+          "connect": null,
+          "write": {
+            "seconds": 9.371e-06,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 4.999930817,
+            "bytes": 0,
+            "success": false
+          },
+          "rpc": null
+        },
+        {
+          "success": true,
+          "seconds": 0.018149915,
+          "connect": null,
+          "write": {
+            "seconds": 1.7196e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.004059122,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcfast",
+      "run": "r01qemu",
+      "timeout": "200ms",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.581526405,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": true,
+          "seconds": 0.036593156,
+          "connect": null,
+          "write": {
+            "seconds": 1.044e-05,
+            "bytes": 51,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.020950857,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcfast",
+      "run": "r02qemu",
+      "timeout": "200ms",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.713400374,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": false,
+          "seconds": 0.214001904,
+          "connect": null,
+          "write": {
+            "seconds": 1.7997e-05,
+            "bytes": 51,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.196988169,
+            "bytes": 0,
+            "success": false
+          },
+          "rpc": null
+        },
+        {
+          "success": true,
+          "seconds": 0.022731159,
+          "connect": null,
+          "write": {
+            "seconds": 1.7998e-05,
+            "bytes": 51,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.007881321,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcfast",
+      "run": "r03qemu",
+      "timeout": "200ms",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.82185579,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": false,
+          "seconds": 0.212149381,
+          "connect": null,
+          "write": {
+            "seconds": 3.3881e-05,
+            "bytes": 51,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.166953104,
+            "bytes": 0,
+            "success": false
+          },
+          "rpc": null
+        },
+        {
+          "success": true,
+          "seconds": 0.022155514,
+          "connect": null,
+          "write": {
+            "seconds": 1.1175e-05,
+            "bytes": 51,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.00858657,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcfast",
+      "run": "r04qemu",
+      "timeout": "200ms",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.514667974,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": true,
+          "seconds": 0.035387934,
+          "connect": null,
+          "write": {
+            "seconds": 1.692e-05,
+            "bytes": 51,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.016398082,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcfast",
+      "run": "r05qemu",
+      "timeout": "200ms",
+      "prime": false,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.793060531,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": false,
+          "seconds": 0.214632922,
+          "connect": null,
+          "write": {
+            "seconds": 1.882e-05,
+            "bytes": 51,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.184054495,
+            "bytes": 0,
+            "success": false
+          },
+          "rpc": null
+        },
+        {
+          "success": true,
+          "seconds": 0.023551644,
+          "connect": null,
+          "write": {
+            "seconds": 1.1164e-05,
+            "bytes": 51,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.008954878,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcpr1",
+      "run": "r01qemu",
+      "timeout": "2s",
+      "prime": true,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.520581617,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": true,
+          "seconds": 0.031439092,
+          "connect": null,
+          "write": {
+            "seconds": 8.444e-06,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.016292896,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcpr1",
+      "run": "r02qemu",
+      "timeout": "2s",
+      "prime": true,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.445453176,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": true,
+          "seconds": 0.033836255,
+          "connect": null,
+          "write": {
+            "seconds": 2.0595e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.018917893,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcpr1",
+      "run": "r03qemu",
+      "timeout": "2s",
+      "prime": true,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.546182617,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": true,
+          "seconds": 0.030131908,
+          "connect": null,
+          "write": {
+            "seconds": 1.041e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.015736303,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcpr1",
+      "run": "r04qemu",
+      "timeout": "2s",
+      "prime": true,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.554623344,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": true,
+          "seconds": 0.037585394,
+          "connect": null,
+          "write": {
+            "seconds": 1.5949e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.024148442,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcpr1",
+      "run": "r05qemu",
+      "timeout": "2s",
+      "prime": true,
+      "delay_ms": 0,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.541802419,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": true,
+          "seconds": 0.032985329,
+          "connect": null,
+          "write": {
+            "seconds": 1.8596e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.01983928,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcdl1",
+      "run": "r01qemu",
+      "timeout": "2s",
+      "prime": false,
+      "delay_ms": 20,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.581111376,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": true,
+          "seconds": 0.040631808,
+          "connect": null,
+          "write": {
+            "seconds": 1.8805e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.02557287,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcdl1",
+      "run": "r02qemu",
+      "timeout": "2s",
+      "prime": false,
+      "delay_ms": 20,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.654642565,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": true,
+          "seconds": 0.0451128,
+          "connect": null,
+          "write": {
+            "seconds": 2.064e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.029237822,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcdl1",
+      "run": "r03qemu",
+      "timeout": "2s",
+      "prime": false,
+      "delay_ms": 20,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.538159559,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": true,
+          "seconds": 0.03890492,
+          "connect": null,
+          "write": {
+            "seconds": 9.03e-06,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.023868602,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcdl1",
+      "run": "r04qemu",
+      "timeout": "2s",
+      "prime": false,
+      "delay_ms": 20,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 3.576494058,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": false,
+          "seconds": 2.01376699,
+          "connect": null,
+          "write": {
+            "seconds": 1.6724e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 1.975562787,
+            "bytes": 0,
+            "success": false
+          },
+          "rpc": null
+        },
+        {
+          "success": true,
+          "seconds": 0.022032895,
+          "connect": null,
+          "write": {
+            "seconds": 1.0387e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.00847516,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    },
+    {
+      "series": "rpcdl1",
+      "run": "r05qemu",
+      "timeout": "2s",
+      "prime": false,
+      "delay_ms": 20,
+      "status": 0,
+      "lifecycle": "passed",
+      "first_response_seconds": 1.668004935,
+      "guest_dispatch_count": 1,
+      "attempts": [
+        {
+          "success": true,
+          "seconds": 0.049443519,
+          "connect": null,
+          "write": {
+            "seconds": 1.9556e-05,
+            "bytes": 52,
+            "success": true
+          },
+          "read": {
+            "seconds": 0.031021521,
+            "bytes": 173,
+            "success": true
+          },
+          "rpc": null
+        }
+      ]
+    }
+  ]
+}
