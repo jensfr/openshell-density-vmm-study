@@ -43,6 +43,20 @@ Firecracker runs, or 34 accepted pairs. All 35 cold pairs passed. CH followed
 in separate warm and cold series of 35 accepted runs each. p95 uses nearest
 rank. A 35-run p95 is the 34th ordered sample; it says little about p99.
 
+The later QEMU vsock-prime control ran 35 more cold-entry QEMU/Firecracker
+pairs in alternating order. All 70 runs passed the same idle gate. The runner
+used the traced probe binary for both VMMs. After QEMU's `cont` command, it
+opened and closed an empty AF_VSOCK connection before `GetGuestDetails`. The
+Firecracker path received no new connection step. Both paths used the same
+two-second RPC deadline and retry behavior. The control changed one QEMU
+transport step; it did not replace the earlier unprimed series.
+
+The full 1 GiB check is not equally scheduled in the two runners. QEMU waits
+for background RAM loading to complete and disables postcopy before starting
+the full read. Firecracker starts its full read after the first response and
+faults pages during that read. Compare their first-response times directly;
+do not treat the current full-check totals as an isolated VMM paging result.
+
 ## Earlier tests
 
 The 512 MiB matched OCI series used 64 MiB retained workload data. It used

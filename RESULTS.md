@@ -19,6 +19,7 @@ report measures an OpenShell or Agent Sandbox request.
 | Verified local cache | Measure reuse of sealed, already staged files | All 480 restores passed functionally; 449 met the idle gate. Warm verified-cache p95 was below one second for all three VMMs. | 512 MiB guest and 64 MiB data; cache misses and restart recovery are separate. |
 | QEMU Fast Snapshot Load | Test QEMU demand paging without virtiofsd | OCI block-disk lifecycle, second checkpoint and clones passed. QEMU was still loading RAM when warm first responses arrived. | Cold first agent RPC stalled in 22 of 35 same-disk runs. |
 | Same-disk three-VMM run | Compare 1 GiB OCI workload with one disk image | 34 accepted warm QEMU/Firecracker pairs, 35 cold pairs, and 35 CH runs per arm passed. See the table below. | CH ran in a later series, and transport paths differ. |
+| QEMU vsock-prime cold control | Test whether an empty connection changes the first-RPC tail | All 35 QEMU/Firecracker pairs passed. QEMU had no two-second RPC timeout and reached the first checked response in 1.576 s p95. | Three first calls failed quickly and retried. Guest-side reception is not traced. |
 | Firecracker Diff | Check repeated small-change checkpoints | Packed Diff publication was below one second at p95. A layered userfaultfd restore passed state and clone checks. | The first Full base was slow; the private Python pager made a full 1 GiB read very slow. Diff is developer preview. |
 
 ## Matched small OCI workload
@@ -113,6 +114,33 @@ The guest's handling of that event and the request remains untraced. The
 individual diagnostic timings are in `data/qemu-rpc-diagnosis.json` and
 `data/qemu-reset-order.json`. A short retry or connection prime is a
 workaround candidate, not a qualified fix.
+
+## QEMU vsock-prime cold control
+
+The runner opened and closed an empty AF_VSOCK connection after QEMU resumed
+and before its first `GetGuestDetails` RPC. It used the same 1 GiB OCI workload,
+disk and cold-entry cache rule as the earlier same-disk run. QEMU and
+Firecracker alternated order. All 70 lifecycles passed the 70% host-idle gate.
+Seconds, p95 across 35 accepted runs per backend:
+
+| Backend | Durable checkpoint | First checked response | Resume through full 1 GiB check |
+|---|---:|---:|---:|
+| QEMU with vsock prime | 5.311 | 1.576 | 6.033 |
+| Firecracker | 5.482 | 1.526 | 4.559 |
+
+All 35 prime connections succeeded. They took 15 ms at median and 36 ms at
+p95. QEMU had no two-second first-RPC timeout, compared with 22 of 35 in the
+earlier unprimed cold series. Three first RPCs failed in 19 to 28 ms and
+worked on retry. The median paired QEMU minus Firecracker first-response
+time was 92 ms. This result supports a narrow claim: the measured QEMU first
+response is close to Firecracker when the connection is primed. It does not
+explain the three failures or qualify a production tail.
+
+The full-check totals have different sequencing. QEMU waited for its
+background RAM load to finish before hashing 1 GiB; Firecracker faulted RAM
+while hashing. A direct QEMU full read without that wait is the next
+comparison. The aggregate is in `data/qemu-prime-cold.json`, and the 70
+individual records are the `prm35b` rows in `data/runs.jsonl`.
 
 ## Verified cache and repeated Diff
 

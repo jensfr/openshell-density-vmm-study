@@ -49,6 +49,15 @@ It does not show whether the guest received the first vsock packet.
 | Open and close an empty vsock connection before the RPC | 5 of 5 first RPCs answered | Priming changes the outcome in these runs. |
 | Wait 20 ms before the RPC, without priming | 4 of 5 answered; one still timed out | Delay alone is not a reliable fix. |
 
+A later 35-pair cold run opened and closed an empty vsock connection before
+QEMU's first RPC. All 35 connections succeeded, at 15 ms median and 36 ms
+p95. No first RPC waited two seconds. Three failed quickly, in 19 to 28 ms,
+then a new call answered. QEMU's first checked response took 1.576 s p95;
+the paired Firecracker runs took 1.526 s. The paired QEMU minus Firecracker
+median was 92 ms. All 70 lifecycles passed the host-idle gate. See
+[qemu-prime-cold.json](data/qemu-prime-cold.json) and the `prm35b` rows in
+[runs.jsonl](data/runs.jsonl).
+
 The timing records for these controls are in
 [qemu-rpc-diagnosis.json](data/qemu-rpc-diagnosis.json). Run
 `python3 data/check_runs.py` to reproduce the 22/13 split and the paired
@@ -72,11 +81,10 @@ experiment, not in this repository. The three event times are in
 The next trace needs guest-side vsock reset, connection and receive events,
 plus Kata-agent accept and dispatch. It should keep the two-second deadline
 and compare a failing run with a fast run. A guest clock marker is needed
-before ordering guest events against host events. An empty connection before
-the RPC answered in five of five small control runs. A larger paired run is
-underway to see whether that result holds and what it costs. This is a
-workaround candidate, not a cause or a product fix. After any change, rerun
-the cold comparison and vsock isolation checks.
+before ordering guest events against host events. Priming removed the
+two-second wait in 35 cold runs, but three first RPCs still failed quickly.
+It is a workaround candidate, not a cause or a product fix. After any
+transport change, rerun the cold comparison and vsock isolation checks.
 
 For a presentation, the result is simple: a 3.563 s QEMU cold first-response
 p95 concealed a two-second wait on the first vsock RPC. Per-call tracing

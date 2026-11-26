@@ -17,7 +17,7 @@ OpenShell resume request and an agent action, plus isolation and recovery tests.
 QEMU has a Red Hat product and team. That lowers the cost of owning updates,
 security fixes and support. Firecracker gave the fastest first response in
 the latest cold test. That result gives it a clear place in the prototype.
-The cold QEMU path has a repeatable two-second first-agent-RPC stall. The
+The unprimed cold QEMU path had a repeatable two-second first-agent-RPC stall. The
 host writes the request, receives no reply, then succeeds on a new connection.
 The guest-side cause needs a trace before any latency promise. CH v53 was tested with `Copy`
 restore. Its `OnDemand` mode was not qualified in this study.
@@ -59,6 +59,16 @@ the other 13 rounds, QEMU took 1.474 s at median, 0.075 s later than
 Firecracker. A new vsock connection answered the same RPC in milliseconds.
 The guest-side cause is still unknown; the shorter retry and connection-prime
 checks are leads, not a qualified fix.
+
+A second 35-pair cold run opened and closed an empty vsock connection before
+QEMU's first agent RPC. QEMU then reached the first checked response in
+1.576 s p95, versus Firecracker's 1.526 s. No QEMU call hit the two-second
+timeout, though three first calls failed quickly and retried. This brings
+the **tested first-response path** close to Firecracker. It does not explain
+the first-call failures or establish a production tail. The later full 1 GiB
+check still took 6.033 s p95 for QEMU and 4.559 s for Firecracker in this runner.
+The QEMU runner waited for background RAM load before that check; Firecracker
+faulted pages during the check. A direct full-read comparison is still needed.
 
 ## What is in this repository
 
