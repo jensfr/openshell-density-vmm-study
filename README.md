@@ -1,6 +1,6 @@
 # OpenShell density: VM suspend and resume study
 
-Private research report, 26 November 2026.
+Research report, updated 2 December 2026.
 
 We tested whether an application can stop using host RAM while idle, then
 continue from its saved state when needed. The proposed use is an OpenShell
@@ -9,15 +9,22 @@ worker that runs many agent sandboxes on one OpenShift node over time.
 and storage limits. We have measured save and restore times, not that
 capacity.
 
-QEMU, Firecracker and Cloud Hypervisor (CH) are the three **hypervisors** in
-this study. A hypervisor is the host program that runs a virtual machine (VM).
-The operating system inside the VM is called the **guest**.
+Update, 2 December 2026: the full comparison completed 108 groups, with
+three runs per condition. At eight VMs, cold/warm checkpoint medians were
+26.765/31.133 seconds for QEMU and 36.927/36.365 seconds for Firecracker.
+Cgroup memory after reads differed by 33–76 MiB after correcting the
+Firecracker disk-path fixture. This is a shared-template result, not an
+agent-capacity result. Distinct snapshots and a real OpenShell action remain
+to be tested. See [the memory-density data](MEMORY-DENSITY-DATA.md).
+
+[Why QEMU got closer to Firecracker](QEMU-RESTORE-PATHS.md) explains the
+speed fixes, the later memory change, and what Fast Snapshot Load adds.
 
 ## Decision in one page
 
 Keep **QEMU** as the Red Hat ownership candidate and **Firecracker** as
-the density comparison. Resolve their memory-capacity difference before
-choosing the first OpenShell worker backend. Keep CH as a reference,
+the density comparison. The corrected shared-template test found similar
+whole-cgroup memory after reads. Distinct-snapshot capacity remains open. Keep CH as a reference,
 including its existing use in Agent Substrate.
 
 Red Hat already has a QEMU product and team. That gives QEMU an ownership
@@ -35,8 +42,56 @@ reading unused RAM later took longer, and the next save needed an extra
 0.89 s warm or 2.80 s cold to load the remaining pages. These are four pilot
 lifecycles with a newer test image, separate from the timing comparison below.
 
-This is a recommendation for the next prototype, not a product selection. QEMU
-uses an experimental patch. We still need security and failure tests,
+The later [file-mapping pilots](QEMU-FILE-MAPPING-RESULTS.md) used QEMU's
+existing VM-template feature. Linux loads saved RAM as accessed, as it does
+for Firecracker File. Warm/cold-entry first responses were 0.558/1.569 seconds
+for QEMU and 0.575/1.460 for Firecracker. Process RAM stayed near 77/78 MiB
+versus 63/63 MiB. QEMU also preserved private writes and restored a second
+file-mapped checkpoint. Its second save took 8.43/9.01 seconds using a full
+conversion. These are single pilots, separate from the p95 table below.
+No new RAM loader patch was needed; whole-worker capacity is still unmeasured.
+
+A later [q35 smoke test](QEMU-Q35.md) passed the same lifecycle with fresh
+microvm controls. First responses were 0.599/1.562 seconds for q35 and
+0.570/1.392 for microvm, warm/cold-entry. Process RAM differed by about
+3 MiB. These are single pilots with the same upstream binary, not RHEL RPM
+tests. A later [packaged RHEL 9.8 q35 test](RHEL-Q35-RESULTS.md) passed
+without our QEMU patch: 0.655/1.437 seconds warm/cold-entry, about 94 MiB
+process PSS and both second checkpoints verified. This uses older file
+mapping, not the recently merged Fast Snapshot Load code. Continue with
+q35 before requiring microvm packaging.
+
+A later [two-fix RHEL scratch build](DOWNSTREAM-BUILD.md) passed the full
+workload and was [installed on the test host](DOWNSTREAM-INSTALL.md). The
+[offline split experiment](OFFLINE-SPLIT.md) then removed the temporary
+conversion VM: one warm pair measured the second complete checkpoint at
+7.466 seconds versus 8.455 seconds with conversion. It still captures full
+RAM. This is a correctness pilot, not a new matched hypervisor comparison.
+
+The subsequent [six-pair comparison](SPLIT-FIRECRACKER.md) confirms the
+remaining gap. Warm median first responses were 0.627/0.596 seconds for
+QEMU/Firecracker. First complete checkpoints took 4.494/5.722 seconds;
+second complete checkpoints took 7.630/5.617 seconds. QEMU's source process
+exited at 1.945 seconds versus 2.353 for Firecracker. The extra time follows
+process exit and includes RAM conversion and flushing. These are medians
+of three pairs per cache condition, not a new p95 result or a capacity test.
+
+The latest [retained-RAM experiment](OFFSET-RAM.md) removes the full RAM
+copy while preserving zero pages and the durability rules. Six fresh pairs
+measured second saves at 5.763/6.366 seconds warm/cold-entry, versus
+7.263/8.157 with copying. Those values are close to the preceding
+Firecracker reference, 5.617/6.223 seconds, from a separate series. The
+third cold-entry save took 8.053 seconds. All twelve corrected runs passed
+three saves and restores. A new [Firecracker control](THIRD-CHECKPOINT.md)
+now passes the same third-save sequence: medians are 5.491/7.997 seconds
+warm/cold-entry, versus QEMU's earlier 5.644/8.053 seconds. These are separate
+series with matching guest, device and cache rules. Whole-worker capacity
+and real OpenShell actions remain unmeasured.
+
+This is a recommendation for the next prototype, not a product selection.
+Earlier upstream QEMU tests use an experimental patch. The two packaged
+RHEL lifecycles passed without it; that small sample does not exclude the
+connection-reset race. We still need security and failure tests,
 a memory-capacity test, and an actual
 OpenShell agent task. CH's demand-paged restore remains untested here.
 
@@ -135,6 +190,13 @@ here. These values do not describe its `OnDemand` demand-paged restore option.
 - [Resume-command investigation](RESUME-PROFILE.md): the disk-cache delay.
 - [Matched devices and memory](MATCHED-DEVICES.md): the later timing baseline and RAM after a small response.
 - [Deferred QEMU loading](DEFERRED-LOAD.md): low process RAM, another save/restore and the later read cost.
+- [QEMU demand-read profile](QEMU-DEMAND-PROFILE.md): page counts, CPU stacks and the next loading experiment.
+- [QEMU file-mapping results](QEMU-FILE-MAPPING-RESULTS.md): warm/cold pilots, repeated checkpoints and the remaining save cost.
+- [QEMU file-mapping research](QEMU-FILE-MAPPING.md): existing support and mailing-list discussions.
+- [QEMU engineering follow-ups](QEMU-FOLLOWUPS.md): reset ordering, demand loading, later snapshots and an optional external pager.
+- [RHEL QEMU availability](RHEL-QEMU.md): existing RAM support, the microvm packaging gap and the proposed team request.
+- [q35 smoke test](QEMU-Q35.md): same-binary machine comparison and the next RHEL package test.
+- [Next checkpoint test](NEXT-CHECKPOINT.md): why the second save costs more and how to compare it fairly.
 - [Data](data/README.md): measurements and commands to check the numbers.
 
 ## What has been proved

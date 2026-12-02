@@ -8,13 +8,32 @@ test containers used OCI, the standard container image format. We did not send
 an OpenShell or Agent Sandbox request or use the Kata shim, the runtime
 component normally called by Kubernetes.
 
-The later [deferred-loading pilot](DEFERRED-LOAD.md) tests a different QEMU
-policy: leave unused RAM unloaded until the guest reads it or another save
-requires it. Four lifecycles passed, with much lower process RAM and a larger
-cost for later reads and saves. Those pilot results use a newer probe and
-remain separate from the timing comparisons below.
+Update, 2 December 2026: the corrected 108-group series completed with three
+runs per condition. At eight VMs, QEMU/Firecracker checkpoint medians were
+26.765/36.927 seconds cold and 31.133/36.365 seconds warm. Cgroup totals after
+access were within 33–76 MiB after correcting the Firecracker disk-path
+fixture. These measurements use a shared template and do not establish
+independent-agent capacity. The [full table and raw plot data](MEMORY-DENSITY-DATA.md)
+include ranges and resource counters.
 
 ## How to read the tests
+
+The latest [retained-RAM experiment](OFFSET-RAM.md) avoids the full RAM-file
+copy. Six fresh pairs measured second-save medians of 5.763/6.366 seconds
+warm/cold-entry, versus 7.263/8.157 with copying. A third cold-entry save
+took 8.053 seconds. All twelve corrected runs passed their three-generation
+data checks. The new [Firecracker third-save control](THIRD-CHECKPOINT.md)
+passed six lifecycles: third complete saves were 5.491/7.997 seconds
+warm/cold-entry, compared with QEMU's earlier 5.644/8.053 seconds. The guest,
+device and cache sequences match; these are separate series, not fresh
+interleaved pairs. Both Full-snapshot paths have a larger third cold-save cost.
+
+The earlier [six-pair second-save comparison](SPLIT-FIRECRACKER.md) uses
+the RHEL scratch QEMU and the host file converter. Warm median first
+replies remain close: 0.627 seconds for QEMU and 0.596 for Firecracker.
+Complete second saves take 7.630 and 5.617 seconds. This is a different
+measurement from the historical first-response p95 table below. QEMU's
+source process exits earlier, but more checkpoint work remains afterward.
 
 A checkpoint or snapshot saves VM memory, virtual-device state and the disk
 files needed to continue an application. Each tested sequence pauses the
@@ -500,3 +519,9 @@ The remaining product tests are: OpenShell request to first completed agent
 action, cold and concurrent restores, same-CPU cross-node restore, host
 restart, storage consistency, per-sandbox network policy, credentials, preventing old VM copies from serving requests, damaged
 snapshot handling and resource limits under load.
+
+
+Update, 2 December 2026: the corrected 108-group memory-density comparison
+completed. The node is Ready, all cluster operators are Available, and no
+benchmark VMs remain. See [MEMORY-DENSITY-DATA.md](MEMORY-DENSITY-DATA.md)
+for the current result and data files.

@@ -1,0 +1,1277 @@
+{
+  "guest": {
+    "memory_mib": 1536,
+    "vcpus": 1,
+    "devices": {
+      "name": "nic-no-balloon-writeback-v1",
+      "network_cards": 1,
+      "balloon": false,
+      "guest_disk_flush": true,
+      "network_traffic": "none; isolated TAP without an IP address",
+      "guest_mac": "02:00:00:00:00:01"
+    },
+    "assets": {
+      "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+      "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+      "disk": "64570cad90cd9e611036e4e0a10a6c7c5d8b76839725bec27c0e0718c9fe0908",
+      "probe": "70309935318e47db86b8d5e15413b0d93440d3127acd6f963b3fc40862faeb0d"
+    }
+  },
+  "batches": [
+    "aqac",
+    "afac",
+    "afaw",
+    "aqaw"
+  ],
+  "scope": "synthetic workload; separate sequential batches; no production capacity estimate",
+  "statistics": [
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 0,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.322481025,
+          "min": 1.292187894,
+          "max": 1.412613132
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.015205641,
+          "min": 0.014750728,
+          "max": 0.015941812
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 6675415040,
+          "min": 6671196160,
+          "max": 6675935232
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 30842880,
+          "min": 25100288,
+          "max": 33099776
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 6618341376,
+          "min": 6614732800,
+          "max": 6619086848
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 1236639744,
+          "min": 1233301504,
+          "max": 1237934080
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 45719552,
+          "min": 44351488,
+          "max": 46342144
+        }
+      }
+    },
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 1,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.353954117,
+          "min": 1.302326574,
+          "max": 1.376896403
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 1.560677221,
+          "min": 1.541756484,
+          "max": 1.602220483
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 7351590912,
+          "min": 7348150272,
+          "max": 7354548224
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 34021376,
+          "min": 31256576,
+          "max": 36265984
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 7287877632,
+          "min": 7287197696,
+          "max": 7288471552
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 1911996416,
+          "min": 1911738368,
+          "max": 1912025088
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 49356800,
+          "min": 48541696,
+          "max": 49369088
+        }
+      }
+    },
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 16,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.319968263,
+          "min": 1.306255083,
+          "max": 1.328934586
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 2.408035396,
+          "min": 2.357768628,
+          "max": 2.472061002
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 7756718080,
+          "min": 7750455296,
+          "max": 7757987840
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 36491264,
+          "min": 34123776,
+          "max": 38744064
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 7685947392,
+          "min": 7684648960,
+          "max": 7689535488
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 2314080256,
+          "min": 2313437184,
+          "max": 2317668352
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 292864000,
+          "min": 291954688,
+          "max": 292941824
+        }
+      }
+    },
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 64,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.320153384,
+          "min": 1.31257278,
+          "max": 1.367775423
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 2.602907762,
+          "min": 2.599950443,
+          "max": 2.629362031
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 7754555392,
+          "min": 7751630848,
+          "max": 7757479936
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 37101568,
+          "min": 34676736,
+          "max": 39202816
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 7685439488,
+          "min": 7684886528,
+          "max": 7686053888
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 2313748480,
+          "min": 2313719808,
+          "max": 2314063872
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 593047552,
+          "min": 592449536,
+          "max": 593395712
+        }
+      }
+    },
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 256,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.323261496,
+          "min": 1.268180735,
+          "max": 1.336542731
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 3.040378195,
+          "min": 2.845193065,
+          "max": 3.113922799
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 7755255808,
+          "min": 7752458240,
+          "max": 7764144128
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 37642240,
+          "min": 35340288,
+          "max": 41775104
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 7685537792,
+          "min": 7684972544,
+          "max": 7690358784
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 2314338304,
+          "min": 2314244096,
+          "max": 2319998976
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 1123528704,
+          "min": 1122881536,
+          "max": 1130131456
+        }
+      }
+    },
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 1024,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.32705655,
+          "min": 1.298321329,
+          "max": 1.369454469
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 4.753892035,
+          "min": 4.627435345,
+          "max": 4.773478897
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 7764389888,
+          "min": 7761141760,
+          "max": 7769063424
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 38993920,
+          "min": 36614144,
+          "max": 42717184
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 7693418496,
+          "min": 7692845056,
+          "max": 7694057472
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 2322554880,
+          "min": 2322022400,
+          "max": 2324180992
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 1124782080,
+          "min": 1123926016,
+          "max": 1130831872
+        }
+      }
+    },
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 0,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.591905556,
+          "min": 0.5918669,
+          "max": 0.608907148
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.015871972,
+          "min": 0.014512321,
+          "max": 0.027956248
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 8228954112,
+          "min": 8227880960,
+          "max": 8233181184
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 33333248,
+          "min": 33030144,
+          "max": 36884480
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 8105205760,
+          "min": 8104689664,
+          "max": 8105791488
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 558268416,
+          "min": 556371968,
+          "max": 558735360
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 45789184,
+          "min": 44265472,
+          "max": 46383104
+        }
+      }
+    },
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 1,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.569887382,
+          "min": 0.540689547,
+          "max": 0.603564622
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.025810095,
+          "min": 0.024362492,
+          "max": 0.027794526
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 8233762816,
+          "min": 8229085184,
+          "max": 8235970560
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 36581376,
+          "min": 32509952,
+          "max": 38084608
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 8105299968,
+          "min": 8104771584,
+          "max": 8105893888
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 561356800,
+          "min": 559075328,
+          "max": 561369088
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 63369216,
+          "min": 63000576,
+          "max": 64024576
+        }
+      }
+    },
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 16,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.54650398,
+          "min": 0.485389033,
+          "max": 0.568959068
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.08418535,
+          "min": 0.078141098,
+          "max": 0.091093318
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 8237625344,
+          "min": 8234766336,
+          "max": 8239706112
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 37888000,
+          "min": 35934208,
+          "max": 39452672
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 8105394176,
+          "min": 8104853504,
+          "max": 8106000384
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 564625408,
+          "min": 564535296,
+          "max": 564748288
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 316362752,
+          "min": 316022784,
+          "max": 317095936
+        }
+      }
+    },
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 64,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.566842321,
+          "min": 0.54741097,
+          "max": 0.586807638
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.203099832,
+          "min": 0.19799669,
+          "max": 0.203155994
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 8238104576,
+          "min": 8235397120,
+          "max": 8239935488
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 38178816,
+          "min": 36687872,
+          "max": 39673856
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 8105492480,
+          "min": 8104939520,
+          "max": 8106106880
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 564502528,
+          "min": 563970048,
+          "max": 564572160
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 596959232,
+          "min": 596639744,
+          "max": 597823488
+        }
+      }
+    },
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 256,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.570159681,
+          "min": 0.554742577,
+          "max": 0.61302032
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.667050555,
+          "min": 0.660899509,
+          "max": 0.670618206
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 8238485504,
+          "min": 8236032000,
+          "max": 8240717824
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 38825984,
+          "min": 37203968,
+          "max": 40280064
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 8105590784,
+          "min": 8105025536,
+          "max": 8106217472
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 564727808,
+          "min": 564461568,
+          "max": 565051392
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 1122496512,
+          "min": 1121710080,
+          "max": 1122861056
+        }
+      }
+    },
+    {
+      "backend": "fc",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 1024,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.575994804,
+          "min": 0.55725828,
+          "max": 0.586987235
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 2.371714685,
+          "min": 2.362420743,
+          "max": 2.400845678
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 8239419392,
+          "min": 8237244416,
+          "max": 8241524736
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 39772160,
+          "min": 38400000,
+          "max": 41115648
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 8105689088,
+          "min": 8105115648,
+          "max": 8106328064
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 565137408,
+          "min": 564887552,
+          "max": 565538816
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 1123311616,
+          "min": 1122877440,
+          "max": 1123500032
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 0,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.376591119,
+          "min": 1.336624305,
+          "max": 1.437027697
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.014558759,
+          "min": 0.014345574,
+          "max": 0.014765105
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 4859879424,
+          "min": 4853219328,
+          "max": 4863098880
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 44396544,
+          "min": 38367232,
+          "max": 46845952
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 4800733184,
+          "min": 4800172032,
+          "max": 4801368064
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 1263931392,
+          "min": 1263685632,
+          "max": 1264001024
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 39362560,
+          "min": 38907904,
+          "max": 39378944
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 1,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.371718207,
+          "min": 1.322678612,
+          "max": 1.372682537
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 2.118048574,
+          "min": 2.069662448,
+          "max": 2.145278961
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 5538897920,
+          "min": 5533437952,
+          "max": 5540478976
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 49778688,
+          "min": 44720128,
+          "max": 50487296
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 5471952896,
+          "min": 5471375360,
+          "max": 5472595968
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 1940983808,
+          "min": 1940758528,
+          "max": 1942405120
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 42741760,
+          "min": 42524672,
+          "max": 42909696
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 16,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.343288771,
+          "min": 1.339893231,
+          "max": 1.366991701
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 3.53357444,
+          "min": 3.511668749,
+          "max": 3.534361683
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 5946839040,
+          "min": 5944160256,
+          "max": 5950291968
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 50593792,
+          "min": 47837184,
+          "max": 52977664
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 5876846592,
+          "min": 5876256768,
+          "max": 5877506048
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 2350071808,
+          "min": 2349879296,
+          "max": 2350182400
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 286511104,
+          "min": 286326784,
+          "max": 286859264
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 64,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.374408803,
+          "min": 1.363647229,
+          "max": 1.375698141
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 3.737439812,
+          "min": 3.704383715,
+          "max": 3.759470251
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 5947518976,
+          "min": 5942525952,
+          "max": 5948710912
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 51044352,
+          "min": 46469120,
+          "max": 51818496
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 5876957184,
+          "min": 5876350976,
+          "max": 5877620736
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 2348109824,
+          "min": 2347855872,
+          "max": 2350215168
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 586403840,
+          "min": 586174464,
+          "max": 586805248
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 256,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.347197791,
+          "min": 1.340972924,
+          "max": 1.388742061
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 4.222027162,
+          "min": 4.178647523,
+          "max": 4.235831575
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 5946138624,
+          "min": 5945098240,
+          "max": 5951705088
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 49688576,
+          "min": 47128576,
+          "max": 54530048
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 5877735424,
+          "min": 5877059584,
+          "max": 5878542336
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 2349936640,
+          "min": 2348249088,
+          "max": 2350383104
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 1116905472,
+          "min": 1116753920,
+          "max": 1117241344
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "cold-entry",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 1024,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 1.365653429,
+          "min": 1.346738335,
+          "max": 1.3876492
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 6.080088225,
+          "min": 6.06852076,
+          "max": 6.2989088
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 5950500864,
+          "min": 5947138048,
+          "max": 5954052096
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 53444608,
+          "min": 51134464,
+          "max": 56737792
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 5877166080,
+          "min": 5876547584,
+          "max": 5877858304
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 2352013312,
+          "min": 2351755264,
+          "max": 2352074752
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 1118625792,
+          "min": 1118334976,
+          "max": 1118834688
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 0,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.608654531,
+          "min": 0.605081627,
+          "max": 0.635782778
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.014899053,
+          "min": 0.013790441,
+          "max": 0.016456801
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 6388400128,
+          "min": 6387023872,
+          "max": 6392627200
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 48533504,
+          "min": 48377856,
+          "max": 52092928
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 6272749568,
+          "min": 6272184320,
+          "max": 6273384448
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 564813824,
+          "min": 563298304,
+          "max": 565288960
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 40947712,
+          "min": 40419328,
+          "max": 41017344
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 1,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.616355429,
+          "min": 0.603740463,
+          "max": 0.617212512
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.025531147,
+          "min": 0.025172622,
+          "max": 0.027721188
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 6392107008,
+          "min": 6386372608,
+          "max": 6394028032
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 49348608,
+          "min": 45592576,
+          "max": 52019200
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 6272851968,
+          "min": 6272274432,
+          "max": 6273495040
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 564363264,
+          "min": 563322880,
+          "max": 568037376
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 58503168,
+          "min": 58105856,
+          "max": 58691584
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 16,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.613305309,
+          "min": 0.611642008,
+          "max": 0.636874467
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.084540183,
+          "min": 0.080846087,
+          "max": 0.085908364
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 6397153280,
+          "min": 6392705024,
+          "max": 6397648896
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 52625408,
+          "min": 48820224,
+          "max": 53227520
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 6272954368,
+          "min": 6272364544,
+          "max": 6273609728
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 569532416,
+          "min": 569262080,
+          "max": 571011072
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 311222272,
+          "min": 311214080,
+          "max": 311246848
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 64,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.619712005,
+          "min": 0.591346815,
+          "max": 0.625846911
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.230431599,
+          "min": 0.217716782,
+          "max": 0.242119986
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 6393618432,
+          "min": 6393065472,
+          "max": 6397493248
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 49987584,
+          "min": 49573888,
+          "max": 52940800
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 6273060864,
+          "min": 6272458752,
+          "max": 6273724416
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 568107008,
+          "min": 567275520,
+          "max": 568512512
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 591622144,
+          "min": 591581184,
+          "max": 591638528
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 256,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.625267734,
+          "min": 0.607005935,
+          "max": 0.625858163
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 0.738087879,
+          "min": 0.717169818,
+          "max": 0.746895633
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 6398062592,
+          "min": 6391545856,
+          "max": 6398271488
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 53608448,
+          "min": 48566272,
+          "max": 54157312
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 6273167360,
+          "min": 6272552960,
+          "max": 6273843200
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 569090048,
+          "min": 566894592,
+          "max": 571142144
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 1117368320,
+          "min": 1117188096,
+          "max": 1117745152
+        }
+      }
+    },
+    {
+      "backend": "qemu",
+      "storage_fixture": "ext4-buffered-loop",
+      "cache": "warm",
+      "kind": "access",
+      "vms": 1,
+      "scatter_mib_per_vm": 1024,
+      "measurements": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.619694535,
+          "min": 0.597412468,
+          "max": 0.623832772
+        },
+        "read_group_seconds": {
+          "n": 3,
+          "median": 2.645796877,
+          "min": 2.579074912,
+          "max": 2.679382638
+        },
+        "cgroup_total_bytes": {
+          "n": 3,
+          "median": 6395097088,
+          "min": 6394990592,
+          "max": 6398021632
+        },
+        "cgroup_anon_bytes": {
+          "n": 3,
+          "median": 51699712,
+          "min": 51249152,
+          "max": 52924416
+        },
+        "cgroup_file_bytes": {
+          "n": 3,
+          "median": 6273273856,
+          "min": 6272651264,
+          "max": 6273961984
+        },
+        "cgroup_delta_from_pre_restore_bytes": {
+          "n": 3,
+          "median": 568860672,
+          "min": 567906304,
+          "max": 569991168
+        },
+        "guest_mapped_resident_bytes": {
+          "n": 3,
+          "median": 1118519296,
+          "min": 1118425088,
+          "max": 1118531584
+        }
+      }
+    }
+  ]
+}

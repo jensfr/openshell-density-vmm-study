@@ -69,7 +69,59 @@ before it publishes a checkpoint. The SHA-256 hash above identifies the exact
 disk. The kernel, agent and executable hashes are recorded separately by the
 runner.
 
-## Run the latest QEMU and Firecracker comparison
+## Check repeated saves with file-mapped RAM
+
+The current QEMU test retains its saved RAM region and restores it at its
+recorded file offset. Both commands below check three saves and restores,
+including a third saving VM that reads only a small amount of application
+RAM after the files are warmed or evicted. Pick new short names and run them one
+after the other, after any measurement series has finished:
+
+```sh
+runner=$root/offset-ram-20261201/runner-v5
+sudo unshare --mount --propagation private bash \
+  "$runner/run-rhel-mapped-scratch.sh" "$root" demoq1 warm offset
+sudo unshare --mount --propagation private bash \
+  "$root/third-checkpoint-20261202/runner-v1/run-third-checkpoint.sh" \
+  "$root" demof1 warm
+```
+
+Use `cold-entry` instead of `warm` to evict and check the snapshot file
+pages before restore. These are the prepared-host runners described above;
+they do not install assets on a new host. Show the complete third-save
+time and its phases:
+
+```sh
+sudo jq '.operations[] | select(.name == "checkpoint_3") |
+  {seconds, phases: [.phases[] | {name, seconds}]}' \
+  "$root/demoq1/run/measurements.json"
+sudo jq '.operations[] | select(.name == "checkpoint_3") |
+  {seconds, phases: [.phases[] | {name, seconds}]}' \
+  "$root/demof1/run/measurements.json"
+```
+
+For QEMU, `mapped_ram_normalize` checks zero-page ranges and prepares the
+small CPU/device-state file. It keeps RAM in QEMU's existing saved file,
+without copying populated RAM into a new file. It runs as a function inside
+the Python controller after the QEMU process exits. Use `split` instead of
+`offset`, with a new output name, to run the copying control.
+
+```mermaid
+flowchart LR
+    Controller["Host controller"] -->|QMP save| QEMU["QEMU process"]
+    QEMU -->|writes| Full["Full migration file"]
+    Full --> Converter["Controller function<br/>checks zero slots"]
+    Converter --> Files["Retained RAM file<br/>and CPU/device state"]
+    Files --> Publish["Controller flushes,<br/>seals and publishes"]
+```
+
+In the proposed OpenShell density path, this function would belong in the
+compute driver's QEMU controller. The test has no OpenShell integration.
+The complete save timer includes the work after QEMU exits. Process exit
+alone does not prove that a checkpoint is durable or that all file-cache
+memory has been released.
+
+## Run the earlier first-response comparison
 
 Choose a new short name such as `democ1`; do not reuse an existing output
 directory. This runs one QEMU test and one Firecracker test, one after the
@@ -206,6 +258,10 @@ does not imply that a VM was simulated. The saved command lines and per-run
 logs show which executable actually ran.
 
 ## Start, checkpoint and restore QEMU by hand
+
+This section demonstrates the earlier QMP migration path. Use the
+file-mapped commands above for the latest retained-RAM experiment; its
+bundle also needs a CPU/device companion file and the manifest's RAM offset.
 
 These helpers use the original, unpatched QEMU build and its original disk
 cache policy. They show the individual commands; they do not reproduce the

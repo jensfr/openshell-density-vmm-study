@@ -1,0 +1,160 @@
+{
+  "checked": "2026-11-27",
+  "scope": "local dist-git refs and matching local upstream tags; no installed RPM test or support certification",
+  "branches": [
+    {
+      "branch": "rhel-9.0.0",
+      "commit": "dcb46f940569557e4fa1cd62aabc2b48ff3e2f8c",
+      "commit_date": "2025-11-13",
+      "qemu_base": "6.2.0",
+      "qemu_base_commit": "44f28df24767cf9dca1ddc9b23157737c4cbb645",
+      "rom_property_in_base": false,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-9.1.0",
+      "commit": "650be279a8f47987dc4c4bebfbcf860e6abc5336",
+      "commit_date": "2023-02-13",
+      "qemu_base": "7.0.0",
+      "qemu_base_commit": "823a3f11fb8f04c3c3cc0f95f968fef1bfc6534f",
+      "rom_property_in_base": false,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-9.2.0",
+      "commit": "c3ec03f60048f8f919d5c20490b42b60077aa7b7",
+      "commit_date": "2026-10-26",
+      "qemu_base": "7.2.0",
+      "qemu_base_commit": "b67b00e6b4c7831a3f5bc684bc0df7a9bfd1bd56",
+      "rom_property_in_base": false,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-9.3.0",
+      "commit": "1ccffcb4ba3277efbb7aa85075890d70b618846e",
+      "commit_date": "2023-12-05",
+      "qemu_base": "8.0.0",
+      "qemu_base_commit": "c1eb2ddf0f8075faddc5f7c3d39feae3e8e9d6b4",
+      "rom_property_in_base": false,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-9.4.0",
+      "commit": "063de86fc29c4c8ef9f55c9b6e1f0d8d314d8564",
+      "commit_date": "2026-10-26",
+      "qemu_base": "8.2.0",
+      "qemu_base_commit": "1600b9f46b1bd08b00fe86c46ef6dbb48cbe10d6",
+      "rom_property_in_base": true,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-9.5.0",
+      "commit": "4d51edda625f1e611a063938f8cee8c897a2fd43",
+      "commit_date": "2025-03-31",
+      "qemu_base": "9.0.0",
+      "qemu_base_commit": "c25df57ae8f9fe1c72eee2dab37d76d904ac382e",
+      "rom_property_in_base": true,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-9.6.0",
+      "commit": "9c11a9b65c61c9610a74ea5ac98d1fed4a595018",
+      "commit_date": "2026-10-26",
+      "qemu_base": "9.1.0",
+      "qemu_base_commit": "fd1952d814da738ed107e05583b3e02ac11e88ff",
+      "rom_property_in_base": true,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-9.7.0",
+      "commit": "262f2a7a10c8b8cf88bf2b804e234d312a31a6a0",
+      "commit_date": "2026-05-05",
+      "qemu_base": "9.1.0",
+      "qemu_base_commit": "fd1952d814da738ed107e05583b3e02ac11e88ff",
+      "rom_property_in_base": true,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-9.8.0",
+      "commit": "0e546f54b1811235a388d23251947131ea6a68c1",
+      "commit_date": "2026-11-03",
+      "qemu_base": "10.1.0",
+      "qemu_base_commit": "f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
+      "rom_property_in_base": true,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-9.9.0",
+      "commit": "b5a317240acf202ca0ec636418100d3e29a4a2b8",
+      "commit_date": "2026-11-16",
+      "qemu_base": "10.1.0",
+      "qemu_base_commit": "f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
+      "rom_property_in_base": true,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-10.0",
+      "commit": "463229cd70ade28661fff668b90427d543f0a7d6",
+      "commit_date": "2026-10-26",
+      "qemu_base": "9.1.0",
+      "qemu_base_commit": "fd1952d814da738ed107e05583b3e02ac11e88ff",
+      "rom_property_in_base": true,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-10.1",
+      "commit": "2a829864fbd4a95b8f34a479d5f239ec61edeb4d",
+      "commit_date": "2026-04-13",
+      "qemu_base": "10.0.0",
+      "qemu_base_commit": "7c949c53e936aa3a658d84ab53bae5cadaa5d59c",
+      "rom_property_in_base": true,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-10.2",
+      "commit": "4821d49cc333a64104263edcb76b10075d29675f",
+      "commit_date": "2026-11-12",
+      "qemu_base": "10.1.0",
+      "qemu_base_commit": "f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
+      "rom_property_in_base": true,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    },
+    {
+      "branch": "rhel-10.3",
+      "commit": "e70f9b6b4e8705f1c877b9fe3cd8fc11ef663842",
+      "commit_date": "2026-10-26",
+      "qemu_base": "10.1.0",
+      "qemu_base_commit": "f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
+      "rom_property_in_base": true,
+      "microvm_in_x86_rh_config": false,
+      "default_devices_disabled": true,
+      "qboot_removed": true
+    }
+  ]
+}

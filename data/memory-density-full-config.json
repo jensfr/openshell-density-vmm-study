@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-02",
+  "series": [
+    "bqac",
+    "bfac",
+    "bfaw",
+    "bqaw",
+    "bqcw",
+    "bfcw",
+    "bfcc",
+    "bqcc"
+  ],
+  "groups": 108,
+  "repetitions_per_condition": 3,
+  "host": "RHEL 9.8 KVM, virtlab2400",
+  "guest": {
+    "vcpus": 1,
+    "memory_mib": 1536,
+    "application_state_mib": 1024,
+    "network_cards": 1,
+    "balloon": false,
+    "guest_disk_flush": true
+  },
+  "storage_fixture": "ext4 snapshot filesystem in sparse XFS file, direct I/O on the owned loop device, fstrim between completed groups",
+  "snapshot_files": "All backend snapshot members are warmed or evicted and checked before each measured group.",
+  "firecracker_disk_path": "Keep an empty regular file as the saved source path for bind-mounting each private disk. The real disk is in the sealed snapshot.",
+  "qemu_disk_path": "The private disk is part of the QEMU snapshot.",
+  "worker": "one isolated runner, 16 CPUs, 48 GiB cgroup limit, no CPU quota; 20% host-disk reserve plus per-group space reservation",
+  "workload": "direct Rust kata-agent; synthetic 1 GiB application state; no Kata shim, Agent Sandbox, OpenShell, or Agent Substrate worker",
+  "statistics": "medians and min/max over three runs; not p95",
+  "scope": "shared-template restores; each clone gets private memory writes and a private disk; restore verification follows measurement sequentially",
+  "limitations": [
+    "one KVM host",
+    "no unrelated independent snapshots",
+    "no production capacity claim",
+    "no real OpenShell agent request"
+  ]
+}

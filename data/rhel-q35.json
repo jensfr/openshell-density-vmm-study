@@ -1,0 +1,2023 @@
+{
+  "scope": "RHEL q35 pilots; no p95 or capacity claim",
+  "machine": "pc-q35-rhel9.8.0,usb=off,sata=off,smbus=off,hpet=off,i8042=off,vmport=off",
+  "runs": [
+    {
+      "run": "rhw01",
+      "backend": "qemu",
+      "cache": "warm",
+      "first_response_seconds": 0.654516759,
+      "first_prefix_sequence_seconds": 4.457867893,
+      "repeat_prefix_sequence_seconds": 3.458936934,
+      "pss_30s_mib": 93.52734375,
+      "worker_charge_30s_mib": 4389.765625,
+      "worker_file_30s_mib": 4280.51171875,
+      "host_idle_percent": 82.06675590862208,
+      "assets_sha256": {
+        "qemu": "e346fe47b4ec22d6bdcb8e4d65e6ab02c95c876f1121a20c6349f59b3fe6ea55",
+        "bios": "aff163d6e6fc4c1dab48bb27f7e79f670b88a129c7d9c72fc9ffc18846249e2e",
+        "pvh": "918ff03a118615c2f4611a5df2d9496aabe099b5cfaaf69e544ebf973305d59d",
+        "kvmvapic": "cdf057a71b07e3b52b19cbe210bdefa59250d01a9810b960f7fe1f98eed95a27",
+        "loader": "58b211cde994b9373c9a39abeb2633191b832574c7ca0bd44e362d33e0cc6111",
+        "libraries": "74b2cc94d3cc8932b0d6aa4e92068ee066318656d2cc243dfd8aa952fa6c1642",
+        "disk": "5123addcaea129f29e5a415cf19f4509f4d51c4f79405bb6176f026579a6eaa9",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "1b45df5207d857800a0ad2dfe9bae61b4164221aa3446b3d26b724b9ce43f91d"
+      },
+      "reads": [
+        {
+          "prefix_mib": 64,
+          "first_seconds": 0.169991506,
+          "repeat_seconds": 0.086176025
+        },
+        {
+          "prefix_mib": 128,
+          "first_seconds": 0.243728743,
+          "repeat_seconds": 0.17444974
+        },
+        {
+          "prefix_mib": 256,
+          "first_seconds": 0.451003431,
+          "repeat_seconds": 0.319882678
+        },
+        {
+          "prefix_mib": 512,
+          "first_seconds": 0.911530181,
+          "repeat_seconds": 0.636194278
+        },
+        {
+          "prefix_mib": 768,
+          "first_seconds": 1.16892513,
+          "repeat_seconds": 0.967241725
+        },
+        {
+          "prefix_mib": 1024,
+          "first_seconds": 1.512688902,
+          "repeat_seconds": 1.274992488
+        }
+      ],
+      "idle_samples": [
+        {
+          "scheduled_seconds": 0,
+          "elapsed_seconds": 3.406289033591747e-05,
+          "vmm_pss_kib": 81700,
+          "worker_charge_bytes": 4590850048,
+          "worker_file_bytes": 4488335360,
+          "snapshot_cache": {
+            "vm.state": {
+              "logical_bytes": 529903,
+              "allocated_bytes": 548864,
+              "pages": 130,
+              "resident_pages": 130,
+              "data_pages": 130,
+              "resident_data_pages": 130,
+              "page_bytes": 4096
+            },
+            "ram.bin": {
+              "logical_bytes": 1610612736,
+              "allocated_bytes": 1245097984,
+              "pages": 393216,
+              "resident_pages": 393216,
+              "data_pages": 300880,
+              "resident_data_pages": 300880,
+              "page_bytes": 4096
+            },
+            "containers.ext4": {
+              "logical_bytes": 536870912,
+              "allocated_bytes": 541110272,
+              "pages": 131072,
+              "resident_pages": 131072,
+              "data_pages": 131072,
+              "resident_data_pages": 131072,
+              "page_bytes": 4096
+            }
+          },
+          "process_io": [
+            {
+              "minor_faults": 9616,
+              "major_faults": 0,
+              "io": {
+                "rchar": 4001667,
+                "wchar": 30998,
+                "syscr": 1154,
+                "syscw": 2144,
+                "read_bytes": 0,
+                "write_bytes": 4096,
+                "cancelled_write_bytes": 0
+              }
+            }
+          ]
+        },
+        {
+          "scheduled_seconds": 0.25,
+          "elapsed_seconds": 0.29873762698844075,
+          "vmm_pss_kib": 83144,
+          "worker_charge_bytes": 4591284224,
+          "worker_file_bytes": 4488343552,
+          "snapshot_cache": {
+            "vm.state": {
+              "logical_bytes": 529903,
+              "allocated_bytes": 548864,
+              "pages": 130,
+              "resident_pages": 130,
+              "data_pages": 130,
+              "resident_data_pages": 130,
+              "page_bytes": 4096
+            },
+            "ram.bin": {
+              "logical_bytes": 1610612736,
+              "allocated_bytes": 1245097984,
+              "pages": 393216,
+              "resident_pages": 393216,
+              "data_pages": 300880,
+              "resident_data_pages": 300880,
+              "page_bytes": 4096
+            },
+            "containers.ext4": {
+              "logical_bytes": 536870912,
+              "allocated_bytes": 541110272,
+              "pages": 131072,
+              "resident_pages": 131072,
+              "data_pages": 131072,
+              "resident_data_pages": 131072,
+              "page_bytes": 4096
+            }
+          },
+          "process_io": [
+            {
+              "minor_faults": 9760,
+              "major_faults": 0,
+              "io": {
+                "rchar": 4004555,
+                "wchar": 467657,
+                "syscr": 1515,
+                "syscw": 2492,
+                "read_bytes": 0,
+                "write_bytes": 438272,
+                "cancelled_write_bytes": 0
+              }
+            }
+          ]
+        },
+        {
+          "scheduled_seconds": 1,
+          "elapsed_seconds": 1.0018826029263437,
+          "vmm_pss_kib": 84168,
+          "worker_charge_bytes": 4591726592,
+          "worker_file_bytes": 4488351744,
+          "snapshot_cache": {
+            "vm.state": {
+              "logical_bytes": 529903,
+              "allocated_bytes": 548864,
+              "pages": 130,
+              "resident_pages": 130,
+              "data_pages": 130,
+              "resident_data_pages": 130,
+              "page_bytes": 4096
+            },
+            "ram.bin": {
+              "logical_bytes": 1610612736,
+              "allocated_bytes": 1245097984,
+              "pages": 393216,
+              "resident_pages": 393216,
+              "data_pages": 300880,
+              "resident_data_pages": 300880,
+              "page_bytes": 4096
+            },
+            "containers.ext4": {
+              "logical_bytes": 536870912,
+              "allocated_bytes": 541110272,
+              "pages": 131072,
+              "resident_pages": 131072,
+              "data_pages": 131072,
+              "resident_data_pages": 131072,
+              "page_bytes": 4096
+            }
+          },
+          "process_io": [
+            {
+              "minor_faults": 9924,
+              "major_faults": 0,
+              "io": {
+                "rchar": 4010595,
+                "wchar": 1634433,
+                "syscr": 2270,
+                "syscw": 3145,
+                "read_bytes": 0,
+                "write_bytes": 1601536,
+                "cancelled_write_bytes": 0
+              }
+            }
+          ]
+        },
+        {
+          "scheduled_seconds": 5,
+          "elapsed_seconds": 5.0288742310367525,
+          "vmm_pss_kib": 87624,
+          "worker_charge_bytes": 4595200000,
+          "worker_file_bytes": 4488359936,
+          "snapshot_cache": {
+            "vm.state": {
+              "logical_bytes": 529903,
+              "allocated_bytes": 548864,
+              "pages": 130,
+              "resident_pages": 130,
+              "data_pages": 130,
+              "resident_data_pages": 130,
+              "page_bytes": 4096
+            },
+            "ram.bin": {
+              "logical_bytes": 1610612736,
+              "allocated_bytes": 1245097984,
+              "pages": 393216,
+              "resident_pages": 393216,
+              "data_pages": 300880,
+              "resident_data_pages": 300880,
+              "page_bytes": 4096
+            },
+            "containers.ext4": {
+              "logical_bytes": 536870912,
+              "allocated_bytes": 541110272,
+              "pages": 131072,
+              "resident_pages": 131072,
+              "data_pages": 131072,
+              "resident_data_pages": 131072,
+              "page_bytes": 4096
+            }
+          },
+          "process_io": [
+            {
+              "minor_faults": 10775,
+              "major_faults": 0,
+              "io": {
+                "rchar": 4043099,
+                "wchar": 8237553,
+                "syscr": 6333,
+                "syscw": 6445,
+                "read_bytes": 0,
+                "write_bytes": 8187904,
+                "cancelled_write_bytes": 0
+              }
+            }
+          ]
+        },
+        {
+          "scheduled_seconds": 30,
+          "elapsed_seconds": 30.019367210101336,
+          "vmm_pss_kib": 95772,
+          "worker_charge_bytes": 4603002880,
+          "worker_file_bytes": 4488441856,
+          "snapshot_cache": {
+            "vm.state": {
+              "logical_bytes": 529903,
+              "allocated_bytes": 548864,
+              "pages": 130,
+              "resident_pages": 130,
+              "data_pages": 130,
+              "resident_data_pages": 130,
+              "page_bytes": 4096
+            },
+            "ram.bin": {
+              "logical_bytes": 1610612736,
+              "allocated_bytes": 1245097984,
+              "pages": 393216,
+              "resident_pages": 393216,
+              "data_pages": 300880,
+              "resident_data_pages": 300880,
+              "page_bytes": 4096
+            },
+            "containers.ext4": {
+              "logical_bytes": 536870912,
+              "allocated_bytes": 541110272,
+              "pages": 131072,
+              "resident_pages": 131072,
+              "data_pages": 131072,
+              "resident_data_pages": 131072,
+              "page_bytes": 4096
+            }
+          },
+          "process_io": [
+            {
+              "minor_faults": 12686,
+              "major_faults": 0,
+              "io": {
+                "rchar": 4243747,
+                "wchar": 49380353,
+                "syscr": 31414,
+                "syscw": 26572,
+                "read_bytes": 0,
+                "write_bytes": 49229824,
+                "cancelled_write_bytes": 0
+              }
+            }
+          ]
+        }
+      ],
+      "runner_peak_memory_bytes": 9797214208,
+      "state_checks": {
+        "lifecycle": "passed",
+        "full_ram_verified": true,
+        "zero_pages_verified": true,
+        "independent_clone_writes": true,
+        "second_save_before_full_read": true,
+        "second_restore_file_mapped": true,
+        "source_destroyed": true,
+        "qemu_loader_patch": false
+      },
+      "checkpoint_1_seconds": 4.120360837,
+      "checkpoint_2_seconds": 8.703430168,
+      "operations": {
+        "initial_start": {
+          "seconds": 10.17737588,
+          "phases": [
+            {
+              "name": "disk_copy",
+              "start_ns": 1786177784705123,
+              "completed": true,
+              "end_ns": 1786178100407622,
+              "seconds": 0.315702499
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786178100727814,
+              "completed": true,
+              "end_ns": 1786178276690322,
+              "seconds": 0.175962508
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786178276752101,
+              "completed": true,
+              "end_ns": 1786178305712166,
+              "seconds": 0.028960065
+            }
+          ]
+        },
+        "checkpoint_1": {
+          "seconds": 4.120360837,
+          "phases": [
+            {
+              "name": "freeze",
+              "start_ns": 1786188012927205,
+              "completed": true,
+              "end_ns": 1786188068500083,
+              "seconds": 0.055572878
+            },
+            {
+              "name": "vm_stop",
+              "start_ns": 1786188068532634,
+              "completed": true,
+              "end_ns": 1786188082755402,
+              "seconds": 0.014222768
+            },
+            {
+              "name": "vm_state_save",
+              "start_ns": 1786188082822883,
+              "completed": true,
+              "end_ns": 1786188146043767,
+              "seconds": 0.063220884
+            },
+            {
+              "name": "source_teardown",
+              "start_ns": 1786188147178630,
+              "completed": true,
+              "end_ns": 1786188311589843,
+              "seconds": 0.164411213
+            },
+            {
+              "name": "ram_and_disk_capture",
+              "start_ns": 1786188311630627,
+              "completed": true,
+              "end_ns": 1786188662247616,
+              "seconds": 0.350616989
+            },
+            {
+              "name": "sync_files",
+              "start_ns": 1786188662377090,
+              "completed": true,
+              "end_ns": 1786189359934230,
+              "seconds": 0.69755714
+            },
+            {
+              "name": "seal_files",
+              "start_ns": 1786189359998173,
+              "completed": true,
+              "end_ns": 1786192068949904,
+              "seconds": 2.708951731
+            },
+            {
+              "name": "integrity_roots",
+              "start_ns": 1786192068996534,
+              "completed": true,
+              "end_ns": 1786192069017942,
+              "seconds": 2.1408e-05
+            },
+            {
+              "name": "publication",
+              "start_ns": 1786192069023927,
+              "completed": true,
+              "end_ns": 1786192082376240,
+              "seconds": 0.013352313
+            }
+          ]
+        },
+        "restore": {
+          "seconds": 0.654544675,
+          "phases": [
+            {
+              "name": "validation",
+              "start_ns": 1786192639710329,
+              "completed": true,
+              "end_ns": 1786192639857500,
+              "seconds": 0.000147171
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786192640146206,
+              "completed": true,
+              "end_ns": 1786192923478441,
+              "seconds": 0.283332235
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786192923782189,
+              "completed": true,
+              "end_ns": 1786193056409967,
+              "seconds": 0.132627778
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786193056455607,
+              "completed": true,
+              "end_ns": 1786193081703350,
+              "seconds": 0.025247743
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786193081781977,
+              "completed": true,
+              "end_ns": 1786193150497657,
+              "seconds": 0.06871568
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1786193153530418,
+              "completed": true,
+              "end_ns": 1786193202367544,
+              "seconds": 0.048837126
+            },
+            {
+              "name": "repair",
+              "start_ns": 1786193202402754,
+              "completed": true,
+              "end_ns": 1786193261180521,
+              "seconds": 0.058777767
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1786193261214622,
+              "completed": true,
+              "end_ns": 1786193277275175,
+              "seconds": 0.016060553
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1786193277302930,
+              "completed": true,
+              "end_ns": 1786193294214728,
+              "seconds": 0.016911798
+            }
+          ]
+        },
+        "idle": {
+          "seconds": 30.156665963,
+          "phases": [
+            {
+              "name": "idle_observation",
+              "start_ns": 1786193306816271,
+              "completed": true,
+              "end_ns": 1786223443946624,
+              "seconds": 30.137130353
+            }
+          ]
+        },
+        "prefix_reads": {
+          "seconds": 7.928168397,
+          "phases": [
+            {
+              "name": "prefix_64_read_1",
+              "start_ns": 1786223475626693,
+              "completed": true,
+              "end_ns": 1786223646693103,
+              "seconds": 0.17106641
+            },
+            {
+              "name": "prefix_64_read_2",
+              "start_ns": 1786223646740482,
+              "completed": true,
+              "end_ns": 1786223733902180,
+              "seconds": 0.087161698
+            },
+            {
+              "name": "prefix_128_read_1",
+              "start_ns": 1786223733937358,
+              "completed": true,
+              "end_ns": 1786223978609265,
+              "seconds": 0.244671907
+            },
+            {
+              "name": "prefix_128_read_2",
+              "start_ns": 1786223978643481,
+              "completed": true,
+              "end_ns": 1786224154046412,
+              "seconds": 0.175402931
+            },
+            {
+              "name": "prefix_256_read_1",
+              "start_ns": 1786224154085528,
+              "completed": true,
+              "end_ns": 1786224606109834,
+              "seconds": 0.452024306
+            },
+            {
+              "name": "prefix_256_read_2",
+              "start_ns": 1786224606155847,
+              "completed": true,
+              "end_ns": 1786224926677652,
+              "seconds": 0.320521805
+            },
+            {
+              "name": "prefix_512_read_1",
+              "start_ns": 1786224926704992,
+              "completed": true,
+              "end_ns": 1786225838823579,
+              "seconds": 0.912118587
+            },
+            {
+              "name": "prefix_512_read_2",
+              "start_ns": 1786225838846434,
+              "completed": true,
+              "end_ns": 1786226475861292,
+              "seconds": 0.637014858
+            },
+            {
+              "name": "prefix_768_read_1",
+              "start_ns": 1786226475890627,
+              "completed": true,
+              "end_ns": 1786227645973872,
+              "seconds": 1.170083245
+            },
+            {
+              "name": "prefix_768_read_2",
+              "start_ns": 1786227646027825,
+              "completed": true,
+              "end_ns": 1786228614180108,
+              "seconds": 0.968152283
+            },
+            {
+              "name": "prefix_1024_read_1",
+              "start_ns": 1786228614214297,
+              "completed": true,
+              "end_ns": 1786230127749905,
+              "seconds": 1.513535608
+            },
+            {
+              "name": "prefix_1024_read_2",
+              "start_ns": 1786230127787253,
+              "completed": true,
+              "end_ns": 1786231403759161,
+              "seconds": 1.275971908
+            }
+          ]
+        },
+        "independent_clones": {
+          "seconds": 4.050632347,
+          "phases": [
+            {
+              "name": "validation",
+              "start_ns": 1786232104388706,
+              "completed": true,
+              "end_ns": 1786232104531283,
+              "seconds": 0.000142577
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786232104798707,
+              "completed": true,
+              "end_ns": 1786232378622054,
+              "seconds": 0.273823347
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786232378926331,
+              "completed": true,
+              "end_ns": 1786232567678925,
+              "seconds": 0.188752594
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786232567713671,
+              "completed": true,
+              "end_ns": 1786232581742908,
+              "seconds": 0.014029237
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786232581797366,
+              "completed": true,
+              "end_ns": 1786232642218250,
+              "seconds": 0.060420884
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1786232645922986,
+              "completed": true,
+              "end_ns": 1786232693417223,
+              "seconds": 0.047494237
+            },
+            {
+              "name": "repair",
+              "start_ns": 1786232693445249,
+              "completed": true,
+              "end_ns": 1786232753288737,
+              "seconds": 0.059843488
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1786232753319564,
+              "completed": true,
+              "end_ns": 1786232769985854,
+              "seconds": 0.01666629
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1786232770048518,
+              "completed": true,
+              "end_ns": 1786232786689622,
+              "seconds": 0.016641104
+            },
+            {
+              "name": "validation",
+              "start_ns": 1786232786734162,
+              "completed": true,
+              "end_ns": 1786232787090055,
+              "seconds": 0.000355893
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786232787660169,
+              "completed": true,
+              "end_ns": 1786233072188143,
+              "seconds": 0.284527974
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786233072440822,
+              "completed": true,
+              "end_ns": 1786233207656475,
+              "seconds": 0.135215653
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786233207695800,
+              "completed": true,
+              "end_ns": 1786233235778414,
+              "seconds": 0.028082614
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786233235862463,
+              "completed": true,
+              "end_ns": 1786233309308426,
+              "seconds": 0.073445963
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1786233312605505,
+              "completed": true,
+              "end_ns": 1786233362244210,
+              "seconds": 0.049638705
+            },
+            {
+              "name": "repair",
+              "start_ns": 1786233362268534,
+              "completed": true,
+              "end_ns": 1786233419632184,
+              "seconds": 0.05736365
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1786233419656950,
+              "completed": true,
+              "end_ns": 1786233436865297,
+              "seconds": 0.017208347
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1786233436891437,
+              "completed": true,
+              "end_ns": 1786233455533012,
+              "seconds": 0.018641575
+            }
+          ]
+        },
+        "checkpoint_2": {
+          "seconds": 8.703430168,
+          "phases": [
+            {
+              "name": "freeze",
+              "start_ns": 1786236164780502,
+              "completed": true,
+              "end_ns": 1786236187878879,
+              "seconds": 0.023098377
+            },
+            {
+              "name": "vm_stop",
+              "start_ns": 1786236187907987,
+              "completed": true,
+              "end_ns": 1786236198577608,
+              "seconds": 0.010669621
+            },
+            {
+              "name": "vm_state_save",
+              "start_ns": 1786236200342932,
+              "completed": true,
+              "end_ns": 1786237742694208,
+              "seconds": 1.542351276
+            },
+            {
+              "name": "source_teardown",
+              "start_ns": 1786237743815461,
+              "completed": true,
+              "end_ns": 1786237908113098,
+              "seconds": 0.164297637
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786237917850719,
+              "completed": true,
+              "end_ns": 1786238210564059,
+              "seconds": 0.29271334
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786238210917938,
+              "completed": true,
+              "end_ns": 1786238359029079,
+              "seconds": 0.148111141
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786238359069678,
+              "completed": true,
+              "end_ns": 1786238384279571,
+              "seconds": 0.025209893
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786238386429092,
+              "completed": true,
+              "end_ns": 1786240142754250,
+              "seconds": 1.756325158
+            },
+            {
+              "name": "vm_state_save",
+              "start_ns": 1786240149380242,
+              "completed": true,
+              "end_ns": 1786240212348429,
+              "seconds": 0.062968187
+            },
+            {
+              "name": "materializer_teardown",
+              "start_ns": 1786240214352073,
+              "completed": true,
+              "end_ns": 1786240378777619,
+              "seconds": 0.164425546
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786240378817142,
+              "completed": true,
+              "end_ns": 1786240703167950,
+              "seconds": 0.324350808
+            },
+            {
+              "name": "sync_files",
+              "start_ns": 1786240918698823,
+              "completed": true,
+              "end_ns": 1786242207047329,
+              "seconds": 1.288348506
+            },
+            {
+              "name": "seal_files",
+              "start_ns": 1786242207113232,
+              "completed": true,
+              "end_ns": 1786244794797727,
+              "seconds": 2.587684495
+            },
+            {
+              "name": "integrity_roots",
+              "start_ns": 1786244794843592,
+              "completed": true,
+              "end_ns": 1786244794849099,
+              "seconds": 5.507e-06
+            },
+            {
+              "name": "publication",
+              "start_ns": 1786244794852889,
+              "completed": true,
+              "end_ns": 1786244809287943,
+              "seconds": 0.014435054
+            }
+          ]
+        },
+        "restore_generation_2": {
+          "seconds": 0.599581288,
+          "phases": [
+            {
+              "name": "validation",
+              "start_ns": 1786245272207516,
+              "completed": true,
+              "end_ns": 1786245272331844,
+              "seconds": 0.000124328
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786245272627516,
+              "completed": true,
+              "end_ns": 1786245513650742,
+              "seconds": 0.241023226
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786245513928358,
+              "completed": true,
+              "end_ns": 1786245629959540,
+              "seconds": 0.116031182
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786245629998525,
+              "completed": true,
+              "end_ns": 1786245656722159,
+              "seconds": 0.026723634
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786245656809520,
+              "completed": true,
+              "end_ns": 1786245726878616,
+              "seconds": 0.070069096
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1786245730146286,
+              "completed": true,
+              "end_ns": 1786245780930834,
+              "seconds": 0.050784548
+            },
+            {
+              "name": "repair",
+              "start_ns": 1786245780957056,
+              "completed": true,
+              "end_ns": 1786245840878193,
+              "seconds": 0.059921137
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1786245840902686,
+              "completed": true,
+              "end_ns": 1786245856181965,
+              "seconds": 0.015279279
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1786245856204970,
+              "completed": true,
+              "end_ns": 1786245871753097,
+              "seconds": 0.015548127
+            }
+          ]
+        },
+        "generation_2_data": {
+          "seconds": 2.089748045,
+          "phases": []
+        },
+        "base_unchanged": {
+          "seconds": 2.99148416,
+          "phases": [
+            {
+              "name": "validation",
+              "start_ns": 1786248434092900,
+              "completed": true,
+              "end_ns": 1786248434222035,
+              "seconds": 0.000129135
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786248434482783,
+              "completed": true,
+              "end_ns": 1786248702343826,
+              "seconds": 0.267861043
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786248702624842,
+              "completed": true,
+              "end_ns": 1786248820428300,
+              "seconds": 0.117803458
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786248820465209,
+              "completed": true,
+              "end_ns": 1786248847216292,
+              "seconds": 0.026751083
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786248847302438,
+              "completed": true,
+              "end_ns": 1786248914556900,
+              "seconds": 0.067254462
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1786248917554955,
+              "completed": true,
+              "end_ns": 1786248971335415,
+              "seconds": 0.05378046
+            },
+            {
+              "name": "repair",
+              "start_ns": 1786248971362134,
+              "completed": true,
+              "end_ns": 1786249030646438,
+              "seconds": 0.059284304
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1786249030671482,
+              "completed": true,
+              "end_ns": 1786249048143142,
+              "seconds": 0.01747166
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1786249048168315,
+              "completed": true,
+              "end_ns": 1786249064565404,
+              "seconds": 0.016397089
+            }
+          ]
+        }
+      },
+      "machine_profile": "rhel-q35",
+      "reconnection_traces": [
+        {
+          "vm": "resumed",
+          "rpc_attempts": 1,
+          "rpc_seconds": 0.007642171,
+          "succeeded": true
+        },
+        {
+          "vm": "reference",
+          "rpc_attempts": 1,
+          "rpc_seconds": 0.008228847,
+          "succeeded": true
+        },
+        {
+          "vm": "candidate",
+          "rpc_attempts": 1,
+          "rpc_seconds": 0.008666629,
+          "succeeded": true
+        },
+        {
+          "vm": "generation2",
+          "rpc_attempts": 1,
+          "rpc_seconds": 0.008972313,
+          "succeeded": true
+        },
+        {
+          "vm": "original",
+          "rpc_attempts": 1,
+          "rpc_seconds": 0.007943746,
+          "succeeded": true
+        }
+      ]
+    },
+    {
+      "run": "rhc01",
+      "backend": "qemu",
+      "cache": "cold-entry",
+      "first_response_seconds": 1.436801278,
+      "first_prefix_sequence_seconds": 4.9583086309999995,
+      "repeat_prefix_sequence_seconds": 3.494127632,
+      "pss_30s_mib": 93.58984375,
+      "worker_charge_30s_mib": 2964.5390625,
+      "worker_file_30s_mib": 2912.10546875,
+      "host_idle_percent": 85.2008508567717,
+      "assets_sha256": {
+        "qemu": "e346fe47b4ec22d6bdcb8e4d65e6ab02c95c876f1121a20c6349f59b3fe6ea55",
+        "bios": "aff163d6e6fc4c1dab48bb27f7e79f670b88a129c7d9c72fc9ffc18846249e2e",
+        "pvh": "918ff03a118615c2f4611a5df2d9496aabe099b5cfaaf69e544ebf973305d59d",
+        "kvmvapic": "cdf057a71b07e3b52b19cbe210bdefa59250d01a9810b960f7fe1f98eed95a27",
+        "loader": "58b211cde994b9373c9a39abeb2633191b832574c7ca0bd44e362d33e0cc6111",
+        "libraries": "74b2cc94d3cc8932b0d6aa4e92068ee066318656d2cc243dfd8aa952fa6c1642",
+        "disk": "5123addcaea129f29e5a415cf19f4509f4d51c4f79405bb6176f026579a6eaa9",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "1b45df5207d857800a0ad2dfe9bae61b4164221aa3446b3d26b724b9ce43f91d"
+      },
+      "reads": [
+        {
+          "prefix_mib": 64,
+          "first_seconds": 0.194292724,
+          "repeat_seconds": 0.095342663
+        },
+        {
+          "prefix_mib": 128,
+          "first_seconds": 0.268025619,
+          "repeat_seconds": 0.18356791
+        },
+        {
+          "prefix_mib": 256,
+          "first_seconds": 0.524575559,
+          "repeat_seconds": 0.358886277
+        },
+        {
+          "prefix_mib": 512,
+          "first_seconds": 0.931767759,
+          "repeat_seconds": 0.656279974
+        },
+        {
+          "prefix_mib": 768,
+          "first_seconds": 1.333831368,
+          "repeat_seconds": 0.943417514
+        },
+        {
+          "prefix_mib": 1024,
+          "first_seconds": 1.705815602,
+          "repeat_seconds": 1.256633294
+        }
+      ],
+      "idle_samples": [
+        {
+          "scheduled_seconds": 0,
+          "elapsed_seconds": 3.2318057492375374e-05,
+          "vmm_pss_kib": 82140,
+          "worker_charge_bytes": 3073720320,
+          "worker_file_bytes": 3030364160,
+          "snapshot_cache": {
+            "vm.state": {
+              "logical_bytes": 529903,
+              "allocated_bytes": 548864,
+              "pages": 130,
+              "resident_pages": 130,
+              "data_pages": 130,
+              "resident_data_pages": 130,
+              "page_bytes": 4096
+            },
+            "ram.bin": {
+              "logical_bytes": 1610612736,
+              "allocated_bytes": 1244684288,
+              "pages": 393216,
+              "resident_pages": 41472,
+              "data_pages": 300779,
+              "resident_data_pages": 38635,
+              "page_bytes": 4096
+            },
+            "containers.ext4": {
+              "logical_bytes": 536870912,
+              "allocated_bytes": 541110272,
+              "pages": 131072,
+              "resident_pages": 131072,
+              "data_pages": 131072,
+              "resident_data_pages": 131072,
+              "page_bytes": 4096
+            }
+          },
+          "process_io": [
+            {
+              "minor_faults": 9626,
+              "major_faults": 21,
+              "io": {
+                "rchar": 4002075,
+                "wchar": 31737,
+                "syscr": 1205,
+                "syscw": 2194,
+                "read_bytes": 158928896,
+                "write_bytes": 4096,
+                "cancelled_write_bytes": 0
+              }
+            }
+          ]
+        },
+        {
+          "scheduled_seconds": 0.25,
+          "elapsed_seconds": 0.2690362890716642,
+          "vmm_pss_kib": 82724,
+          "worker_charge_bytes": 3073548288,
+          "worker_file_bytes": 3030372352,
+          "snapshot_cache": {
+            "vm.state": {
+              "logical_bytes": 529903,
+              "allocated_bytes": 548864,
+              "pages": 130,
+              "resident_pages": 130,
+              "data_pages": 130,
+              "resident_data_pages": 130,
+              "page_bytes": 4096
+            },
+            "ram.bin": {
+              "logical_bytes": 1610612736,
+              "allocated_bytes": 1244684288,
+              "pages": 393216,
+              "resident_pages": 41472,
+              "data_pages": 300779,
+              "resident_data_pages": 38635,
+              "page_bytes": 4096
+            },
+            "containers.ext4": {
+              "logical_bytes": 536870912,
+              "allocated_bytes": 541110272,
+              "pages": 131072,
+              "resident_pages": 131072,
+              "data_pages": 131072,
+              "resident_data_pages": 131072,
+              "page_bytes": 4096
+            }
+          },
+          "process_io": [
+            {
+              "minor_faults": 9691,
+              "major_faults": 21,
+              "io": {
+                "rchar": 4004067,
+                "wchar": 365009,
+                "syscr": 1454,
+                "syscw": 2443,
+                "read_bytes": 158928896,
+                "write_bytes": 335872,
+                "cancelled_write_bytes": 0
+              }
+            }
+          ]
+        },
+        {
+          "scheduled_seconds": 1,
+          "elapsed_seconds": 1.0462581731844693,
+          "vmm_pss_kib": 83680,
+          "worker_charge_bytes": 3074613248,
+          "worker_file_bytes": 3030380544,
+          "snapshot_cache": {
+            "vm.state": {
+              "logical_bytes": 529903,
+              "allocated_bytes": 548864,
+              "pages": 130,
+              "resident_pages": 130,
+              "data_pages": 130,
+              "resident_data_pages": 130,
+              "page_bytes": 4096
+            },
+            "ram.bin": {
+              "logical_bytes": 1610612736,
+              "allocated_bytes": 1244684288,
+              "pages": 393216,
+              "resident_pages": 41472,
+              "data_pages": 300779,
+              "resident_data_pages": 38635,
+              "page_bytes": 4096
+            },
+            "containers.ext4": {
+              "logical_bytes": 536870912,
+              "allocated_bytes": 541110272,
+              "pages": 131072,
+              "resident_pages": 131072,
+              "data_pages": 131072,
+              "resident_data_pages": 131072,
+              "page_bytes": 4096
+            }
+          },
+          "process_io": [
+            {
+              "minor_faults": 9870,
+              "major_faults": 21,
+              "io": {
+                "rchar": 4010659,
+                "wchar": 1646753,
+                "syscr": 2278,
+                "syscw": 3151,
+                "read_bytes": 158928896,
+                "write_bytes": 1613824,
+                "cancelled_write_bytes": 0
+              }
+            }
+          ]
+        },
+        {
+          "scheduled_seconds": 5,
+          "elapsed_seconds": 5.036574837053195,
+          "vmm_pss_kib": 87708,
+          "worker_charge_bytes": 3086647296,
+          "worker_file_bytes": 3038842880,
+          "snapshot_cache": {
+            "vm.state": {
+              "logical_bytes": 529903,
+              "allocated_bytes": 548864,
+              "pages": 130,
+              "resident_pages": 130,
+              "data_pages": 130,
+              "resident_data_pages": 130,
+              "page_bytes": 4096
+            },
+            "ram.bin": {
+              "logical_bytes": 1610612736,
+              "allocated_bytes": 1244684288,
+              "pages": 393216,
+              "resident_pages": 43520,
+              "data_pages": 300779,
+              "resident_data_pages": 38635,
+              "page_bytes": 4096
+            },
+            "containers.ext4": {
+              "logical_bytes": 536870912,
+              "allocated_bytes": 541110272,
+              "pages": 131072,
+              "resident_pages": 131072,
+              "data_pages": 131072,
+              "resident_data_pages": 131072,
+              "page_bytes": 4096
+            }
+          },
+          "process_io": [
+            {
+              "minor_faults": 10737,
+              "major_faults": 21,
+              "io": {
+                "rchar": 4042771,
+                "wchar": 8167753,
+                "syscr": 6292,
+                "syscw": 6411,
+                "read_bytes": 158994432,
+                "write_bytes": 8118272,
+                "cancelled_write_bytes": 0
+              }
+            }
+          ]
+        },
+        {
+          "scheduled_seconds": 30,
+          "elapsed_seconds": 30.046268746023998,
+          "vmm_pss_kib": 95836,
+          "worker_charge_bytes": 3108544512,
+          "worker_file_bytes": 3053563904,
+          "snapshot_cache": {
+            "vm.state": {
+              "logical_bytes": 529903,
+              "allocated_bytes": 548864,
+              "pages": 130,
+              "resident_pages": 130,
+              "data_pages": 130,
+              "resident_data_pages": 130,
+              "page_bytes": 4096
+            },
+            "ram.bin": {
+              "logical_bytes": 1610612736,
+              "allocated_bytes": 1244684288,
+              "pages": 393216,
+              "resident_pages": 47104,
+              "data_pages": 300779,
+              "resident_data_pages": 41195,
+              "page_bytes": 4096
+            },
+            "containers.ext4": {
+              "logical_bytes": 536870912,
+              "allocated_bytes": 541110272,
+              "pages": 131072,
+              "resident_pages": 131072,
+              "data_pages": 131072,
+              "resident_data_pages": 131072,
+              "page_bytes": 4096
+            }
+          },
+          "process_io": [
+            {
+              "minor_faults": 12632,
+              "major_faults": 23,
+              "io": {
+                "rchar": 4243427,
+                "wchar": 49306473,
+                "syscr": 31374,
+                "syscw": 26541,
+                "read_bytes": 169512960,
+                "write_bytes": 49156096,
+                "cancelled_write_bytes": 0
+              }
+            }
+          ]
+        }
+      ],
+      "runner_peak_memory_bytes": 9726947328,
+      "state_checks": {
+        "lifecycle": "passed",
+        "full_ram_verified": true,
+        "zero_pages_verified": true,
+        "independent_clone_writes": true,
+        "second_save_before_full_read": true,
+        "second_restore_file_mapped": true,
+        "source_destroyed": true,
+        "qemu_loader_patch": false
+      },
+      "checkpoint_1_seconds": 4.535010662,
+      "checkpoint_2_seconds": 9.319160485,
+      "operations": {
+        "initial_start": {
+          "seconds": 9.125525164,
+          "phases": [
+            {
+              "name": "disk_copy",
+              "start_ns": 1786282535422628,
+              "completed": true,
+              "end_ns": 1786282819979551,
+              "seconds": 0.284556923
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786282820274567,
+              "completed": true,
+              "end_ns": 1786282991944718,
+              "seconds": 0.171670151
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786282991995416,
+              "completed": true,
+              "end_ns": 1786283027190397,
+              "seconds": 0.035194981
+            }
+          ]
+        },
+        "checkpoint_1": {
+          "seconds": 4.535010662,
+          "phases": [
+            {
+              "name": "freeze",
+              "start_ns": 1786291711658132,
+              "completed": true,
+              "end_ns": 1786291741836606,
+              "seconds": 0.030178474
+            },
+            {
+              "name": "vm_stop",
+              "start_ns": 1786291741861651,
+              "completed": true,
+              "end_ns": 1786291758401850,
+              "seconds": 0.016540199
+            },
+            {
+              "name": "vm_state_save",
+              "start_ns": 1786291758472595,
+              "completed": true,
+              "end_ns": 1786291819705647,
+              "seconds": 0.061233052
+            },
+            {
+              "name": "source_teardown",
+              "start_ns": 1786291820735412,
+              "completed": true,
+              "end_ns": 1786292035451563,
+              "seconds": 0.214716151
+            },
+            {
+              "name": "ram_and_disk_capture",
+              "start_ns": 1786292035490350,
+              "completed": true,
+              "end_ns": 1786292405275330,
+              "seconds": 0.36978498
+            },
+            {
+              "name": "sync_files",
+              "start_ns": 1786292405402630,
+              "completed": true,
+              "end_ns": 1786293467851693,
+              "seconds": 1.062449063
+            },
+            {
+              "name": "seal_files",
+              "start_ns": 1786293467916696,
+              "completed": true,
+              "end_ns": 1786296185036009,
+              "seconds": 2.717119313
+            },
+            {
+              "name": "integrity_roots",
+              "start_ns": 1786296185084608,
+              "completed": true,
+              "end_ns": 1786296185094413,
+              "seconds": 9.805e-06
+            },
+            {
+              "name": "publication",
+              "start_ns": 1786296185098462,
+              "completed": true,
+              "end_ns": 1786296199296656,
+              "seconds": 0.014198194
+            }
+          ]
+        },
+        "restore": {
+          "seconds": 1.436832232,
+          "phases": [
+            {
+              "name": "validation",
+              "start_ns": 1786296630033839,
+              "completed": true,
+              "end_ns": 1786296630190578,
+              "seconds": 0.000156739
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786296630497118,
+              "completed": true,
+              "end_ns": 1786297396188632,
+              "seconds": 0.765691514
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786297396512903,
+              "completed": true,
+              "end_ns": 1786297525834808,
+              "seconds": 0.129321905
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786297525876815,
+              "completed": true,
+              "end_ns": 1786297553566437,
+              "seconds": 0.027689622
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786297553662015,
+              "completed": true,
+              "end_ns": 1786297632989922,
+              "seconds": 0.079327907
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1786297636108456,
+              "completed": true,
+              "end_ns": 1786297834023487,
+              "seconds": 0.197915031
+            },
+            {
+              "name": "repair",
+              "start_ns": 1786297834053149,
+              "completed": true,
+              "end_ns": 1786297980740895,
+              "seconds": 0.146687746
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1786297980766499,
+              "completed": true,
+              "end_ns": 1786297995681800,
+              "seconds": 0.014915301
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1786297995709297,
+              "completed": true,
+              "end_ns": 1786298066821178,
+              "seconds": 0.071111881
+            }
+          ]
+        },
+        "idle": {
+          "seconds": 30.144953449,
+          "phases": [
+            {
+              "name": "idle_observation",
+              "start_ns": 1786298079070663,
+              "completed": true,
+              "end_ns": 1786328206876731,
+              "seconds": 30.127806068
+            }
+          ]
+        },
+        "prefix_reads": {
+          "seconds": 8.464020862,
+          "phases": [
+            {
+              "name": "prefix_64_read_1",
+              "start_ns": 1786328235671584,
+              "completed": true,
+              "end_ns": 1786328430969961,
+              "seconds": 0.195298377
+            },
+            {
+              "name": "prefix_64_read_2",
+              "start_ns": 1786328431023133,
+              "completed": true,
+              "end_ns": 1786328527232017,
+              "seconds": 0.096208884
+            },
+            {
+              "name": "prefix_128_read_1",
+              "start_ns": 1786328527270489,
+              "completed": true,
+              "end_ns": 1786328796156733,
+              "seconds": 0.268886244
+            },
+            {
+              "name": "prefix_128_read_2",
+              "start_ns": 1786328796189667,
+              "completed": true,
+              "end_ns": 1786328980723132,
+              "seconds": 0.184533465
+            },
+            {
+              "name": "prefix_256_read_1",
+              "start_ns": 1786328980759982,
+              "completed": true,
+              "end_ns": 1786329506291200,
+              "seconds": 0.525531218
+            },
+            {
+              "name": "prefix_256_read_2",
+              "start_ns": 1786329506326568,
+              "completed": true,
+              "end_ns": 1786329866071450,
+              "seconds": 0.359744882
+            },
+            {
+              "name": "prefix_512_read_1",
+              "start_ns": 1786329866107519,
+              "completed": true,
+              "end_ns": 1786330798917181,
+              "seconds": 0.932809662
+            },
+            {
+              "name": "prefix_512_read_2",
+              "start_ns": 1786330798955982,
+              "completed": true,
+              "end_ns": 1786331456039893,
+              "seconds": 0.657083911
+            },
+            {
+              "name": "prefix_768_read_1",
+              "start_ns": 1786331456074313,
+              "completed": true,
+              "end_ns": 1786332790903124,
+              "seconds": 1.334828811
+            },
+            {
+              "name": "prefix_768_read_2",
+              "start_ns": 1786332790942625,
+              "completed": true,
+              "end_ns": 1786333735225077,
+              "seconds": 0.944282452
+            },
+            {
+              "name": "prefix_1024_read_1",
+              "start_ns": 1786333735263837,
+              "completed": true,
+              "end_ns": 1786335442054886,
+              "seconds": 1.706791049
+            },
+            {
+              "name": "prefix_1024_read_2",
+              "start_ns": 1786335442090393,
+              "completed": true,
+              "end_ns": 1786336699657786,
+              "seconds": 1.257567393
+            }
+          ]
+        },
+        "independent_clones": {
+          "seconds": 5.820249365,
+          "phases": [
+            {
+              "name": "validation",
+              "start_ns": 1786337229839850,
+              "completed": true,
+              "end_ns": 1786337229988357,
+              "seconds": 0.000148507
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786337230293905,
+              "completed": true,
+              "end_ns": 1786338009797754,
+              "seconds": 0.779503849
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786338010084556,
+              "completed": true,
+              "end_ns": 1786338125170636,
+              "seconds": 0.11508608
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786338125211771,
+              "completed": true,
+              "end_ns": 1786338149894777,
+              "seconds": 0.024683006
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786338149967980,
+              "completed": true,
+              "end_ns": 1786338232420359,
+              "seconds": 0.082452379
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1786338234714078,
+              "completed": true,
+              "end_ns": 1786338412817916,
+              "seconds": 0.178103838
+            },
+            {
+              "name": "repair",
+              "start_ns": 1786338412848469,
+              "completed": true,
+              "end_ns": 1786338556771620,
+              "seconds": 0.143923151
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1786338556799275,
+              "completed": true,
+              "end_ns": 1786338574034248,
+              "seconds": 0.017234973
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1786338574061256,
+              "completed": true,
+              "end_ns": 1786338646639976,
+              "seconds": 0.07257872
+            },
+            {
+              "name": "validation",
+              "start_ns": 1786338646690956,
+              "completed": true,
+              "end_ns": 1786338647066436,
+              "seconds": 0.00037548
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786338647666600,
+              "completed": true,
+              "end_ns": 1786338949204175,
+              "seconds": 0.301537575
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786338949478910,
+              "completed": true,
+              "end_ns": 1786339075875358,
+              "seconds": 0.126396448
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786339075922840,
+              "completed": true,
+              "end_ns": 1786339100270247,
+              "seconds": 0.024347407
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786339100356571,
+              "completed": true,
+              "end_ns": 1786339167071659,
+              "seconds": 0.066715088
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1786339170180852,
+              "completed": true,
+              "end_ns": 1786339215573704,
+              "seconds": 0.045392852
+            },
+            {
+              "name": "repair",
+              "start_ns": 1786339215600300,
+              "completed": true,
+              "end_ns": 1786339278440446,
+              "seconds": 0.062840146
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1786339278460238,
+              "completed": true,
+              "end_ns": 1786339296850142,
+              "seconds": 0.018389904
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1786339296876294,
+              "completed": true,
+              "end_ns": 1786339312244249,
+              "seconds": 0.015367955
+            }
+          ]
+        },
+        "checkpoint_2": {
+          "seconds": 9.319160485,
+          "phases": [
+            {
+              "name": "freeze",
+              "start_ns": 1786343058999760,
+              "completed": true,
+              "end_ns": 1786343084572213,
+              "seconds": 0.025572453
+            },
+            {
+              "name": "vm_stop",
+              "start_ns": 1786343084600628,
+              "completed": true,
+              "end_ns": 1786343099969799,
+              "seconds": 0.015369171
+            },
+            {
+              "name": "vm_state_save",
+              "start_ns": 1786343100942764,
+              "completed": true,
+              "end_ns": 1786345270145606,
+              "seconds": 2.169202842
+            },
+            {
+              "name": "source_teardown",
+              "start_ns": 1786345270873557,
+              "completed": true,
+              "end_ns": 1786345435177199,
+              "seconds": 0.164303642
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786345440999914,
+              "completed": true,
+              "end_ns": 1786345719952378,
+              "seconds": 0.278952464
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786345720227623,
+              "completed": true,
+              "end_ns": 1786345848725775,
+              "seconds": 0.128498152
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786345848766851,
+              "completed": true,
+              "end_ns": 1786345870414928,
+              "seconds": 0.021648077
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786345872393605,
+              "completed": true,
+              "end_ns": 1786347508958368,
+              "seconds": 1.636564763
+            },
+            {
+              "name": "vm_state_save",
+              "start_ns": 1786347513965307,
+              "completed": true,
+              "end_ns": 1786347575726589,
+              "seconds": 0.061761282
+            },
+            {
+              "name": "materializer_teardown",
+              "start_ns": 1786347576776705,
+              "completed": true,
+              "end_ns": 1786347741045829,
+              "seconds": 0.164269124
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786347741083905,
+              "completed": true,
+              "end_ns": 1786348073327399,
+              "seconds": 0.332243494
+            },
+            {
+              "name": "sync_files",
+              "start_ns": 1786348313958225,
+              "completed": true,
+              "end_ns": 1786349700358881,
+              "seconds": 1.386400656
+            },
+            {
+              "name": "seal_files",
+              "start_ns": 1786349700396721,
+              "completed": true,
+              "end_ns": 1786352311437657,
+              "seconds": 2.611040936
+            },
+            {
+              "name": "integrity_roots",
+              "start_ns": 1786352311479768,
+              "completed": true,
+              "end_ns": 1786352311485973,
+              "seconds": 6.205e-06
+            },
+            {
+              "name": "publication",
+              "start_ns": 1786352311489365,
+              "completed": true,
+              "end_ns": 1786352323084292,
+              "seconds": 0.011594927
+            }
+          ]
+        },
+        "restore_generation_2": {
+          "seconds": 1.652753202,
+          "phases": [
+            {
+              "name": "validation",
+              "start_ns": 1786352687077192,
+              "completed": true,
+              "end_ns": 1786352687234825,
+              "seconds": 0.000157633
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786352687575935,
+              "completed": true,
+              "end_ns": 1786353679800393,
+              "seconds": 0.992224458
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786353680173640,
+              "completed": true,
+              "end_ns": 1786353808914004,
+              "seconds": 0.128740364
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786353808954093,
+              "completed": true,
+              "end_ns": 1786353833909605,
+              "seconds": 0.024955512
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786353833976634,
+              "completed": true,
+              "end_ns": 1786353911160667,
+              "seconds": 0.077184033
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1786353914572637,
+              "completed": true,
+              "end_ns": 1786354131337192,
+              "seconds": 0.216764555
+            },
+            {
+              "name": "repair",
+              "start_ns": 1786354131366170,
+              "completed": true,
+              "end_ns": 1786354283357767,
+              "seconds": 0.151991597
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1786354283381985,
+              "completed": true,
+              "end_ns": 1786354298370026,
+              "seconds": 0.014988041
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1786354298392404,
+              "completed": true,
+              "end_ns": 1786354339785566,
+              "seconds": 0.041393162
+            }
+          ]
+        },
+        "generation_2_data": {
+          "seconds": 3.282721607,
+          "phases": []
+        },
+        "base_unchanged": {
+          "seconds": 5.088943897,
+          "phases": [
+            {
+              "name": "validation",
+              "start_ns": 1786357901406525,
+              "completed": true,
+              "end_ns": 1786357901564280,
+              "seconds": 0.000157755
+            },
+            {
+              "name": "disk_copy",
+              "start_ns": 1786357901889155,
+              "completed": true,
+              "end_ns": 1786358724886731,
+              "seconds": 0.822997576
+            },
+            {
+              "name": "qemu_start",
+              "start_ns": 1786358725289725,
+              "completed": true,
+              "end_ns": 1786358868681486,
+              "seconds": 0.143391761
+            },
+            {
+              "name": "migration_config",
+              "start_ns": 1786358868719362,
+              "completed": true,
+              "end_ns": 1786358893492126,
+              "seconds": 0.024772764
+            },
+            {
+              "name": "vm_state_load",
+              "start_ns": 1786358893572318,
+              "completed": true,
+              "end_ns": 1786358971153277,
+              "seconds": 0.077580959
+            },
+            {
+              "name": "agent_connect",
+              "start_ns": 1786358974275863,
+              "completed": true,
+              "end_ns": 1786359235634480,
+              "seconds": 0.261358617
+            },
+            {
+              "name": "repair",
+              "start_ns": 1786359235662290,
+              "completed": true,
+              "end_ns": 1786359399885237,
+              "seconds": 0.164222947
+            },
+            {
+              "name": "thaw",
+              "start_ns": 1786359399910039,
+              "completed": true,
+              "end_ns": 1786359416628212,
+              "seconds": 0.016718173
+            },
+            {
+              "name": "first_sample",
+              "start_ns": 1786359416653972,
+              "completed": true,
+              "end_ns": 1786359514327111,
+              "seconds": 0.097673139
+            }
+          ]
+        }
+      },
+      "machine_profile": "rhel-q35",
+      "reconnection_traces": [
+        {
+          "vm": "resumed",
+          "rpc_attempts": 1,
+          "rpc_seconds": 0.063740808,
+          "succeeded": true
+        },
+        {
+          "vm": "reference",
+          "rpc_attempts": 1,
+          "rpc_seconds": 0.060849971,
+          "succeeded": true
+        },
+        {
+          "vm": "candidate",
+          "rpc_attempts": 1,
+          "rpc_seconds": 0.005778259,
+          "succeeded": true
+        },
+        {
+          "vm": "generation2",
+          "rpc_attempts": 1,
+          "rpc_seconds": 0.074924407,
+          "succeeded": true
+        },
+        {
+          "vm": "original",
+          "rpc_attempts": 1,
+          "rpc_seconds": 0.076121121,
+          "succeeded": true
+        }
+      ]
+    }
+  ],
+  "package": "qemu-kvm-core-10.1.0-17.el9_8.5.x86_64",
+  "firmware": "seabios-bin-1.16.3-5.el9.noarch",
+  "experimental_qemu_patch": false,
+  "execution_order": [
+    "rhw01",
+    "rhc01"
+  ]
+}

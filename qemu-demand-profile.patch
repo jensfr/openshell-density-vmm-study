@@ -1,0 +1,164 @@
+--- a/migration/migration.h
++++ b/migration/migration.h
+@@ -151,6 +151,18 @@
+ 
+     /* For the kernel to send us notifications */
+     int       userfault_fd;
++    /* Private demand-loading diagnostic counters. */
++    bool fast_load_profile;
++    uint64_t fast_profile_reads;
++    uint64_t fast_profile_read_bytes;
++    uint64_t fast_profile_read_ns;
++    uint64_t fast_profile_copies;
++    uint64_t fast_profile_copy_bytes;
++    uint64_t fast_profile_copy_ns;
++    uint64_t fast_profile_zeroes;
++    uint64_t fast_profile_faults;
++    uint64_t fast_profile_handler_ns;
++
+     /* To notify the fault_thread to wake, e.g., when need to quit */
+     int       userfault_event_fd;
+     QEMUFile *to_src_file;
+--- a/migration/migration.c
++++ b/migration/migration.c
+@@ -1358,6 +1358,24 @@
+     postcopy_ram_eager_load_setup(mis);
+ }
+ 
++XFastLoadProfile *qmp_x_fast_load_profile(bool enabled, Error **errp)
++{
++    MigrationIncomingState *mis = migration_incoming_get_current();
++    XFastLoadProfile *result = g_new0(XFastLoadProfile, 1);
++
++    qatomic_set(&mis->fast_load_profile, enabled);
++    result->reads = qatomic_read(&mis->fast_profile_reads);
++    result->read_bytes = qatomic_read(&mis->fast_profile_read_bytes);
++    result->read_ns = qatomic_read(&mis->fast_profile_read_ns);
++    result->copies = qatomic_read(&mis->fast_profile_copies);
++    result->copy_bytes = qatomic_read(&mis->fast_profile_copy_bytes);
++    result->copy_ns = qatomic_read(&mis->fast_profile_copy_ns);
++    result->zeroes = qatomic_read(&mis->fast_profile_zeroes);
++    result->faults = qatomic_read(&mis->fast_profile_faults);
++    result->handler_ns = qatomic_read(&mis->fast_profile_handler_ns);
++    return result;
++}
++
+ void qmp_migrate_start_postcopy(Error **errp)
+ {
+     MigrationState *s = migrate_get_current();
+--- a/migration/postcopy-ram.c
++++ b/migration/postcopy-ram.c
+@@ -974,10 +974,19 @@
+          * qemu_get_buffer_at() is thread-safe, and the caller will be using
+          * different temporary buffers.
+          */
++        int64_t started = qatomic_read(&mis->fast_load_profile) ?
++            qemu_clock_get_ns(QEMU_CLOCK_REALTIME) : 0;
++
+         read =
+             qemu_get_buffer_at(mis->from_src_file, buf, qemu_target_page_size(),
+                                rb->pages_offset + rb_offset, errp);
+ 
++        if (started) {
++            qatomic_fetch_add(&mis->fast_profile_reads, 1);
++            qatomic_fetch_add(&mis->fast_profile_read_bytes, read);
++            qatomic_fetch_add(&mis->fast_profile_read_ns,
++                qemu_clock_get_ns(QEMU_CLOCK_REALTIME) - started);
++        }
+         if (read != qemu_target_page_size()) {
+             error_prepend(errp,
+                           "Could not read page %zu from RAM Block %s: ", page,
+@@ -1565,6 +1574,8 @@
+                                                 msg.arg.pagefault.feat.ptid);
+ 
+             if (migrate_mapped_ram()) {
++                int64_t started = qatomic_read(&mis->fast_load_profile) ?
++                    qemu_clock_get_ns(QEMU_CLOCK_REALTIME) : 0;
+                 /* Load page directly in case of fast snapshot load */
+ 
+                 uintptr_t aligned = (uintptr_t)ROUND_DOWN(
+@@ -1579,6 +1590,11 @@
+                         error_report_err(local_err);
+                         break;
+                     }
++                }
++                if (started) {
++                    qatomic_fetch_add(&mis->fast_profile_faults, 1);
++                    qatomic_fetch_add(&mis->fast_profile_handler_ns,
++                        qemu_clock_get_ns(QEMU_CLOCK_REALTIME) - started);
+                 }
+             } else {
+ retry:
+@@ -1781,12 +1797,25 @@
+ {
+     int userfault_fd = mis->userfault_fd;
+     int ret;
++    int64_t started = qatomic_read(&mis->fast_load_profile) ?
++        qemu_clock_get_ns(QEMU_CLOCK_REALTIME) : 0;
+ 
+     if (from_addr) {
+         ret = uffd_copy_page(userfault_fd, host_addr, from_addr, pagesize,
+                              false);
+     } else {
+         ret = uffd_zero_page(userfault_fd, host_addr, pagesize, false);
++    }
++    if (started) {
++        qatomic_fetch_add(&mis->fast_profile_copy_ns,
++            qemu_clock_get_ns(QEMU_CLOCK_REALTIME) - started);
++        if (!ret) {
++            qatomic_fetch_add(&mis->fast_profile_copies, 1);
++            qatomic_fetch_add(&mis->fast_profile_copy_bytes, pagesize);
++            if (!from_addr) {
++                qatomic_fetch_add(&mis->fast_profile_zeroes, 1);
++            }
++        }
+     }
+     if (!ret) {
+         qemu_mutex_lock(&mis->page_request_mutex);
+--- a/qapi/migration.json
++++ b/qapi/migration.json
+@@ -2212,3 +2212,44 @@
+ # @unstable: Private experiment, not a supported interface.
+ ##
+ { 'command': 'x-fast-snapshot-load-drain', 'features': [ 'unstable' ] }
++
++##
++# @XFastLoadProfile:
++#
++# Private cumulative demand-load counters, with times in nanoseconds.
++#
++# @reads: Diagnostic counter.
++#
++# @read-bytes: Diagnostic counter.
++#
++# @read-ns: Diagnostic counter.
++#
++# @copies: Diagnostic counter.
++#
++# @copy-bytes: Diagnostic counter.
++#
++# @copy-ns: Diagnostic counter.
++#
++# @zeroes: Diagnostic counter.
++#
++# @faults: Diagnostic counter.
++#
++# @handler-ns: Diagnostic counter.
++#
++##
++{ 'struct': 'XFastLoadProfile',
++  'data': { 'reads': 'uint64', 'read-bytes': 'uint64', 'read-ns': 'uint64', 'copies': 'uint64', 'copy-bytes': 'uint64', 'copy-ns': 'uint64', 'zeroes': 'uint64', 'faults': 'uint64', 'handler-ns': 'uint64' } }
++
++##
++# @x-fast-load-profile:
++#
++# Read private counters and switch profiling on or off.
++#
++# @enabled: Whether to collect counters.
++#
++# Features:
++#
++# @unstable: Private diagnostic interface.
++##
++{ 'command': 'x-fast-load-profile', 'data': { 'enabled': 'bool' },
++  'returns': 'XFastLoadProfile', 'features': [ 'unstable' ] }

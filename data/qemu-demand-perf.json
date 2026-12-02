@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "scope": "separate QEMU CPU profiles; not timing controls",
+  "tool": "perf 6.12.118",
+  "event": "cpu-clock",
+  "frequency_hz": 199,
+  "clock": "CLOCK_MONOTONIC",
+  "user_stack_bytes": 8192,
+  "exclude_guest": true,
+  "interpretation": "Inclusive shares overlap and must not be added. CPU samples do not measure blocked time.",
+  "raw_archive_sha256": "62aa604fd574f0b93f519658033f721f8a8c615feedf698d04bcb01d11aae382",
+  "runs": [
+    {
+      "cache": "warm",
+      "state_checks": "passed",
+      "samples": 5410,
+      "reported_lost_samples": 0,
+      "host_idle_percent": 85.01146194846027,
+      "assets_sha256": {
+        "qemu": "74828a9c9ad9215eef306f69327d21f35edda84e58a6e8d1c5add80a71bc5fd7",
+        "disk": "d4ef10c37eae7f964865e24e9adc3b7414f9ae5ad50a0cbb5b21f3663d23154a",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "64bbb05346aefed971eb8362b352871025a02c11b0516e2635e23f007f2726e2"
+      },
+      "first_reads_seconds": 25.373815358999998,
+      "repeat_reads_seconds": 3.834076061,
+      "reported_inclusive_share_percent": {
+        "postcopy_ram_fault_thread": 19.5,
+        "qemu_ufd_copy_ioctl": 9.02,
+        "qio_channel_preadv_all_eof": 2.62,
+        "kvm_vcpu_halt": 11.11,
+        "kvm_mmu_page_fault": 2.35
+      }
+    },
+    {
+      "cache": "cold-entry",
+      "state_checks": "passed",
+      "samples": 5530,
+      "reported_lost_samples": 0,
+      "host_idle_percent": 85.80300424583922,
+      "assets_sha256": {
+        "qemu": "74828a9c9ad9215eef306f69327d21f35edda84e58a6e8d1c5add80a71bc5fd7",
+        "disk": "d4ef10c37eae7f964865e24e9adc3b7414f9ae5ad50a0cbb5b21f3663d23154a",
+        "qboot": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+        "kernel": "f87d8359035cb7557b16a319e6431ea09b183e62268aef436bf8dc6530d786b6",
+        "image": "6770db2cca5710593f27c9ac5e1d9d7aab836422695a5e5c4807496a92a0f24d",
+        "probe": "64bbb05346aefed971eb8362b352871025a02c11b0516e2635e23f007f2726e2"
+      },
+      "first_reads_seconds": 26.113573905,
+      "repeat_reads_seconds": 3.779156802,
+      "reported_inclusive_share_percent": {
+        "postcopy_ram_fault_thread": 20.47,
+        "qemu_ufd_copy_ioctl": 9.29,
+        "qio_channel_preadv_all_eof": 3.78,
+        "kvm_vcpu_halt": 11.3,
+        "kvm_mmu_page_fault": 2.26
+      }
+    }
+  ]
+}

@@ -27,6 +27,12 @@ do not complete a memory-preserving suspend and restore. A compute driver is
 the component OpenShell calls to create, stop and manage sandboxes. The
 proposed density worker belongs behind that interface.
 
+The new QEMU file converter would sit in the compute driver's host-side
+QEMU controller, after normal migration and QEMU process termination,
+before checkpoint publication. Today it is a Python function in our test
+runner. No OpenShell driver has been changed. A supported QEMU export API
+could replace the converter; that choice needs a maintenance decision.
+
 The density profile does not add memory-preserving suspend to the standard
 profile. That needs separate changes through Kata, its shim, the Kubernetes
 container runtime interface (CRI) and Pod management.
@@ -131,6 +137,12 @@ without exposing other sandboxes' files. Moving a checkpoint to another node
 also needs a stated CPU and kernel compatibility policy.
 
 ## Delivery stages
+
+The [QEMU engineering follow-ups](QEMU-FOLLOWUPS.md) collect private patch
+review and design questions for a Red Hat team discussion. Current development
+targets QEMU's performance and snapshot features against the Firecracker
+reference. Profile QEMU's internal handler next. A shared external pager is
+a later option.
 
 1. Resolve the [memory-capacity gate](MATCHED-DEVICES.md) before choosing the
    first worker backend. QEMU remains the Red Hat ownership candidate;

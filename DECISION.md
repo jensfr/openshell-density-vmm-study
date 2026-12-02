@@ -30,17 +30,31 @@ QEMU 11.1.3 executable was about 9 MiB. That excludes shared libraries and VM
 RAM. The newer Fast Snapshot Load build needs its own size and memory check.
 The size of a general QEMU installation does not measure this reduced setup.
 
-QEMU now has close first-response times in the matched-device test.
-Its background loader still brings the saved RAM into private host memory,
-which matters for sandboxes that wake briefly and then do little work. It
-still needs qualification of Fast Snapshot Load, the experimental
-connection-reset patch and the rule for retaining private disk caches. Fast
-Snapshot Load came from QEMU master, not the earlier 11.1.3 release.
+QEMU has close first-response times in the matched-device test. Its original
+Fast Snapshot Load path loads all saved RAM in the background. Later
+[file-mapping pilots](QEMU-FILE-MAPPING-RESULTS.md) use an existing alternative:
+Linux loads pages as accessed. Process RAM stayed near 77/78 MiB warm/cold,
+versus Firecracker's 63/63 MiB, and repeated restore passed. Those single
+pilots do not establish capacity. The second QEMU checkpoint still costs
+8.43/9.01 seconds using a temporary-VM conversion.
+
+The [RHEL source review](RHEL-QEMU.md) finds the RAM-file mechanism in RHEL
+9.4+ and RHEL 10. The RPM does not ship the x86 microvm profile or qboot.
+Product work must cover the chosen machine profile, a supported control
+interface, repeated checkpoints, the experimental connection-reset repair
+and private disk-cache rules. The [q35 smoke test](QEMU-Q35.md) passed with
+close first responses and about 3 MiB more process RAM in its single pilots.
+The [packaged RHEL 9.8 q35 pilots](RHEL-Q35-RESULTS.md) then passed without
+our QEMU patch: 0.655/1.437 seconds warm/cold-entry at about 94 MiB process
+PSS. That uses older file mapping, not the newer Fast Snapshot Load code.
+Continue with q35 before making microvm support a requirement. Product
+qualification remains open.
 
 ## Why keep the other two candidates
 
-**Firecracker** has a small warm first-response advantage in the latest
-profile and keeps much less process-resident RAM in the single-VM pilot. Its narrow device set
+**Firecracker** has a small warm first-response advantage in the repeated
+timing profile. Its lazy File path avoids QEMU's original background RAM
+load; QEMU's later file-mapping pilots reduce that gap. Its narrow device set
 and block-disk model fit the proposed worker. Red Hat would need a new support
 commitment. The tested API has no virtio-fs shared-directory device. It also
 stores a disk path in the snapshot; that path must exist when loading it. Our

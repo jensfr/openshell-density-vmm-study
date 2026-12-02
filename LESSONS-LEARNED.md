@@ -1,6 +1,6 @@
 # Lessons learned from the suspend/resume experiments
 
-Private working notes, 26 November 2026, for future slides and writing.
+Private working notes, 27 November 2026, for future slides and writing.
 
 We ran test applications in real VMs. Each VM used the Rust kata-agent, a
 service that starts and controls containers inside the VM. The host-side test
@@ -197,7 +197,215 @@ unused state. Test the next checkpoint too. Keep the snapshot available
 while the VM needs it, and count the whole worker before claiming density.
 The [report and data](DEFERRED-LOAD.md) retain the method and limits.
 
+## 8. Demand loading has a cost even when the file is cached
+
+We added counters inside QEMU and compared first reads with immediate repeats
+of the same memory ranges. We also ran the previous binary and disabled the
+counters in the diagnostic binary. All six save/restore tests passed.
+
+Checking the saved 1 GiB through growing prefixes caused about 263,000
+separate 4 KiB reads. In the warm diagnostic run, reading the file took
+0.77 seconds and the userfaultfd copy calls took 1.98 seconds. The whole
+page-handler section, which includes both, took 3.18 seconds. The application
+requests took 23.19 seconds; their already-loaded repeats took 3.82 seconds.
+The QEMU fault thread recorded about one voluntary context switch per page.
+These counts point to the repeated fault cycle as work to reduce.
+Two separate perf runs found the QEMU page-copy path and KVM halt/run checks
+in the host CPU stacks. Both passed, with no reported lost samples. They
+record CPU activity and exclude guest execution; they do not attribute every
+second of elapsed time.
+
+The next QEMU experiment uses existing private file mappings, after a
+[source and mailing-list review](QEMU-FILE-MAPPING.md) found documented VM
+template support. The [later pilots](QEMU-FILE-MAPPING-RESULTS.md) passed
+using Linux file paging. First-read sequences took 4.55 seconds warm and
+5.43 cold-entry, near Firecracker's 4.25/4.88 seconds with the same guest.
+The older UFFD controls used a different probe build. Bounded UFFD read-ahead
+remains an unmeasured fallback. See [the profile](QEMU-DEMAND-PROFILE.md).
+
+The cold run also showed why process RAM is not a worker footprint. QEMU
+used about 48 MiB, and 55 MiB of the VM-state file was cached before the large
+scan. The runner still had about 1,650 MiB charged, mostly file cache. The
+loop filesystem adds a second cache layer. Keep these counts separate.
+
+**Lesson:** Count the small operations as well as timing them. Test the
+memory cost of reducing their number, and keep the whole-worker budget in
+view.
+
+## 9. Search existing features before designing another loader
+
+The QEMU archive contains a 2019 Kata-template patch, a 2023 discussion
+that explicitly references Firecracker, and a 2025 suggestion to restore
+through private file mappings. QEMU's current VM-template documentation
+describes the required memory settings. We had inspected the newer Fast
+Snapshot Load path and had not tested this older alternative.
+
+The later warm/cold pilots used this existing backend. They passed private
+writes, cleared pages, separate copies and another file-mapped generation.
+No new RAM loader patch was needed. Process RAM stayed near 77/78 MiB after
+30 seconds. That leaves a save problem: creating the next flat RAM file via
+a temporary paused QEMU took the complete second save to 8.43/9.01 seconds.
+The runner also retained several GiB of cache. This is a working lifecycle,
+not a capacity result.
+
+The first attempt failed because the temporary destination still ignored
+shared RAM while loading a full stream. Changing that runner setting fixed
+it. Keep this separate from the QEMU vsock defect and its private patch.
+
+**Lesson:** Separate a missing feature from a feature our test does not use.
+Follow both the source and its review history before choosing a patch.
+
+## 10. A second save is a different operation
+
+The file-mapping pilot's first QEMU save took 4.39 seconds, versus 5.75 to
+5.90 seconds for Firecracker. The second QEMU save took 8.43 to 9.01 seconds.
+That did not prove QEMU saves more slowly: the Firecracker control had no
+second save, and QEMU's runner added a full temporary-VM conversion.
+
+A restored VM's private writes do not update its original RAM file. We used
+a full stream and a temporary paused QEMU to capture those writes in a new
+flat file. Loading that stream alone cost about 1.75 seconds. That is a
+cost to remove from our implementation, not evidence of an unavoidable
+QEMU limit. Integrity sealing still cost about 2.6 seconds on both backends.
+
+**Lesson:** Compare the same generation and complete operation. Identify
+conversion work in the test runner before attributing it to the hypervisor.
+Removing conversion does not make the current durable pipeline sub-second.
+See [the next experiment](NEXT-CHECKPOINT.md).
+
+## 11. Existing code and a supported product are separate checks
+
+The RHEL source bases already have the read-only file-mapping mechanism:
+QEMU 8.2 in RHEL 9.4, and QEMU 9.1 in RHEL 10.0. The RPM's x86 device
+configuration excludes microvm and removes qboot firmware. The control
+capability `x-ignore-shared` also remains experimental.
+
+**Lesson:** Ask for the missing product configuration and lifecycle. Do
+not describe existing lazy RAM loading as a new feature the team must build.
+The [RHEL note](RHEL-QEMU.md) records the source and packaging evidence.
+
+## 12. Measure the larger machine before rejecting it
+
+The same QEMU binary already contained q35. We changed the machine,
+firmware and virtio transport while keeping the guest and workload fixed.
+Both warm/cold q35 lifecycles passed. First responses were 0.599/1.562
+seconds, versus 0.570/1.392 with fresh microvm controls. Q35 process RAM was
+about 3 MiB higher after 30 seconds.
+
+The cold difference was 170 ms, but 121 ms occurred while copying the disk
+before QEMU started. One run does not establish a fixed q35 penalty. The
+result gives us a reason to test RHEL's existing q35 configuration before
+asking for another supported machine profile.
+
+**Lesson:** A larger feature set does not tell us the cost of the devices
+actually instantiated. Keep binary and guest fixed, then measure the machine
+change. See [the smoke test](QEMU-Q35.md).
+
+## 13. Test the shipped package, and name the mechanism
+
+The installed RHEL 9.8 QEMU package passed the same lifecycle using its own
+q35 machine, firmware and libraries. First replies took 0.655/1.437 seconds
+warm/cold-entry. All ten restored copies answered their first agent RPC
+without retry. No QEMU patch was applied to that package. The small sample
+does not establish that the earlier reset race is absent.
+
+This test uses the older VM-template/private-file-mapping feature. It does
+not show that the recently merged Fast Snapshot Load patches reached RHEL.
+Both can load RAM on access, but they use different code paths.
+
+**Lesson:** A working capability does not identify the implementation that
+provided it. Record the package, machine, firmware and exact memory path.
+See [the RHEL package test](RHEL-Q35-RESULTS.md).
+
+## 14. Keep normal migration when removing a prototype conversion
+
+The second QEMU checkpoint used a temporary paused QEMU to turn a full
+migration snapshot into a flat RAM file. An offline converter now performs
+that step and preserves normal migration's CPU/device state. Both paths
+passed the full changed-memory, zero-page and independent-copy checks. One
+warm pair measured 7.466 seconds with the converter versus 8.455 seconds
+with the temporary VM. It still captures full RAM; integrity sealing takes
+about 2.7 seconds. See [the experiment](OFFLINE-SPLIT.md).
+
+The saved bitmap matters: a page marked zero must become zero, even when
+its unused file slot contains stale bytes. A unit test checks that exact
+case. Removing the temporary VM does not justify mapping an arbitrary
+migration-file page array directly.
+
+## 15. Test the filesystem that actually holds the snapshots
+
+Host XFS accepted `cp --reflink=always`, and a clone write left the source
+unchanged. Our ext4 snapshot filesystem returned `Operation not supported`.
+The host's filesystem feature therefore does not establish support inside
+the snapshot test mount. See [the reflink check](REFLINK.md).
+
+Reflink is one way to share unchanged disk blocks. Base images plus changed
+block/page layers are another. QEMU's disk dirty bitmaps do not export RAM
+deltas. A RAM-layer design must record zero pages and retain its dependencies.
+
+## 16. Process exit and complete checkpoint are different milestones
+
+The [six-pair comparison](SPLIT-FIRECRACKER.md) kept the guest, runtime,
+devices and durability rules fixed. Warm median first responses were
+0.627/0.596 seconds for QEMU/Firecracker. QEMU's source process exited
+earlier, at 1.945 seconds versus 2.353, but its second checkpoint finished
+later, at 7.630 versus 5.617 seconds. The remaining work includes the host
+converter, file flushing and integrity sealing.
+
+Report both milestones and keep the publication contract unchanged.
+Process exit alone neither makes the snapshot durable nor evicts its
+file cache. A save API comparison also needs care: Firecracker syncs its
+snapshot files inside that API; our QEMU path syncs the final output later.
+
+## 17. Retain the RAM region, but honor its zero bitmap
+
+The [offset experiment](OFFSET-RAM.md) uses QEMU's existing file-offset
+mapping instead of copying RAM into another file. The helper still checks
+zero-page slots and prepares CPU/device state. An installed-QEMU negative
+control exposed stale bytes when it skipped that step; normalization fixed
+the data. Six paired repetitions reduced second-save medians by 21% warm
+and 22% cold-entry. No new QEMU patch was needed for the offset mechanism.
+
+Do not generalize the second-save number to every cold save. Its reference
+clone warmed application RAM first. The third cold-entry save evicts those
+files before loading the saving VM; it took 8.053 seconds. The later
+[Firecracker control](THIRD-CHECKPOINT.md) measured 7.997 seconds.
+
+## 18. A reference clone can supply a hash, not another VM's clock
+
+The added third checkpoint caught a test error. A reference clone's full
+RAM hash was valid, but its 14.245-second clock was not the saving VM's
+12.047-second clock. Replaying the exact preserved snapshot produced
+12.579 seconds and the correct full hash. The old expectation failed;
+the source-clock expectation passed. This was a test fix, not a QEMU or
+Kata clock fix. Keep clock checks strict, use the source VM's timeline and
+record failed sample replies before assertions discard them.
+
+## 19. Lazy restore does not make a Full checkpoint incremental
+
+The [third-checkpoint control](THIRD-CHECKPOINT.md) starts a fresh VM after
+warming or evicting the saved files. It reads at most 2 MiB through application
+requests, then saves again. Six Firecracker lifecycles passed. Third complete
+saves measured 5.491/7.997 seconds warm/cold-entry, close to QEMU's earlier
+5.644/8.053 seconds with the same guest and cache rules. These are separate
+series, not fresh interleaved pairs.
+
+The apparently slower QEMU third cold save was not a fair comparison with a
+Firecracker second save whose reference hash had warmed the input RAM file.
+Running the missing Firecracker sequence exposed the same cold Full-save cost.
+Count pages the saving VM actually requested, prepare cache after reference
+hashing, and compare the same generation and publication boundary. Incremental
+RAM capture and whole-worker capacity remain separate tests.
+
 ## Short version for slides
+
+The [1 December mapped-RAM diagnosis](MAPPED-RAM-BITMAP.md) found an
+existing upstream fix for the exact `Bad address` bitmap-write error.
+Adding reload to the small reproducer exposed a second, already-fixed
+header-parsing bug. The RHEL controls reproduced both failures; our newer
+upstream build saved and reloaded both cases. A successful save alone is
+not enough. Check existing fixes and test the resulting snapshot before
+changing the memory format or writing another patch.
 
 - Guest event logs explained a two-second request timeout: a restore reset
   closed a newly created connection. An experimental QEMU patch removed the
@@ -207,6 +415,7 @@ The [report and data](DEFERRED-LOAD.md) retain the method and limits.
   to 20 ms in untraced controls and validation.
 - With matched NIC/flush settings, warm first-response p95 was 612 ms for
   QEMU and 588 ms for Firecracker; cold p95 was 1.535 s and 1.787 s.
-- Warm process PSS after 30 seconds was about 1,196 MiB for QEMU and 63 MiB
-  for Firecracker. Shared-snapshot capacity, security and a real OpenShell
-  action still need their own tests.
+- QEMU's original background loader reached about 1,196 MiB process PSS.
+  Existing file mapping kept it near 77/78 MiB in later warm/cold pilots,
+  versus Firecracker's 63/63 MiB. Repeated restore passed, but QEMU's second
+  save took 8.43/9.01 seconds. Whole-worker capacity remains unmeasured.

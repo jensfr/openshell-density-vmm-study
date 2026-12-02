@@ -161,3 +161,66 @@ the exported counters. The raw exporter checked RAM hashes, cache state,
 matched devices, guest assets and zero memory-limit/swap events. The raw
 archives and exact runner versions are backed up on the laptop. The
 [report](../DEFERRED-LOAD.md) explains timers and limitations.
+
+## QEMU demand-loading diagnosis, 27 November 2026
+
+`qemu-demand-profile.json` contains six QEMU controls: warm/cold-entry files
+with the previous binary, the diagnostic binary with counters off, and the
+same binary with counters on. All six passed 12 checked prefix reads each.
+The data separates first reads from immediate repeats after loading. Its
+handler time includes the file-read and copy times; those fields must not be
+added. Thread CPU times can overlap.
+
+`qemu-demand-perf.json` contains two separate CPU profiles. Both passed, with
+5,410 and 5,530 samples and zero reported lost samples. It includes selected
+function shares from the recorded stacks. These inclusive shares overlap,
+exclude guest execution and do not measure time while a thread sleeps. The
+profiled run times stay outside the six control runs. Neither file adds rows
+to `runs.jsonl` or replaces the QEMU/Firecracker p95 comparison.
+
+The [report](../QEMU-DEMAND-PROFILE.md) explains the setup and limits.
+`export_demand_profile.py` exports these files from the validated control
+summary and the private perf archive. Raw stack bytes, guest replies and
+kernel addresses stay in the laptop backup.
+
+## QEMU file-mapping pilot, 27 November 2026
+
+`file-mapping.json` contains four successful pilots, one per warm/cold-entry
+condition for QEMU VM templates and Firecracker File. It preserves phase
+timings, prefix-read times, process RAM, runner memory and file-cache counts.
+QEMU also completed separate-copy checks and a second file-mapped checkpoint.
+The Firecracker controls measure one Full checkpoint and restore each.
+
+These are single runs, not p95 values. First-response time excludes the later
+30-second idle observation. Each memory-read sequence sums growing prefixes
+and hashes 2,752 MiB in total; it is not another restore timer. Process PSS
+and file cache overlap with runner memory and must not be added to it.
+
+Run `python3 data/check_file_mapping.py` from the report repository to check
+the exported data and print the table. Raw validation also checked matching
+devices, cache preparation, QEMU's private mappings and completed migration.
+The excluded first QEMU attempt failed a runner configuration check during
+the second checkpoint conversion. Its archive checksum is retained. These
+records do not add rows to the older timing datasets. See
+[the report](../QEMU-FILE-MAPPING-RESULTS.md) for what passed and what remains.
+
+## RHEL source availability
+
+`rhel-file-mapping.json` records 14 local RHEL dist-git refs, their upstream
+QEMU bases, the read-only RAM-file option in each base, and the RPM device
+configuration and firmware removal. This is source and packaging evidence,
+not an installed-RPM test or a support commitment. The [RHEL note](../RHEL-QEMU.md)
+explains the distinction and proposed product work.
+
+## q35 machine smoke test
+
+`q35-file-mapping.json` contains four new successful full lifecycles with the
+same QEMU binary and guest assets: warm/cold-entry q35 and fresh microvm
+controls. Machine, firmware, PCI versus MMIO transport and platform devices
+differ. These are single pilots and add no rows to earlier timing datasets.
+The earlier Firecracker controls did not run in this rotation.
+
+Run `python3 data/check_q35_file_mapping.py` to check the numeric export and
+print the table. Raw validation also checked command lines, PCI devices,
+private memory mappings, complete migration, guest data and process cleanup.
+See [the report](../QEMU-Q35.md) for limits and the next RHEL package test.
