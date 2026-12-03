@@ -1572,16 +1572,16 @@
 <text x="1374.8" y="573" font-family="Arial, sans-serif" font-size="14" font-weight="normal" fill="#56616C" text-anchor="middle">1152</text>
 <text x="1540.4" y="573" font-family="Arial, sans-serif" font-size="14" font-weight="normal" fill="#56616C" text-anchor="middle">1536</text>
 <text x="1208" y="599" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#56616C" text-anchor="middle">Guest RAM address (MiB)</text>
-<text x="81" y="638" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#35404B" text-anchor="start">Resident fraction, same thresholds in both panels</text>
-<rect x="430" y="619" width="26" height="22" fill="#FFFFFF" stroke="#CBD1D6"/>
-<text x="466" y="637" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#4C5661" text-anchor="start">0%</text>
-<rect x="605" y="619" width="26" height="22" fill="#F8D7D3" stroke="#CBD1D6"/>
-<text x="641" y="637" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#4C5661" text-anchor="start">0–1%</text>
-<rect x="780" y="619" width="26" height="22" fill="#EA8B83" stroke="#CBD1D6"/>
-<text x="816" y="637" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#4C5661" text-anchor="start">1–5%</text>
-<rect x="955" y="619" width="26" height="22" fill="#C94A41" stroke="#CBD1D6"/>
-<text x="991" y="637" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#4C5661" text-anchor="start">5–20%</text>
-<rect x="1130" y="619" width="26" height="22" fill="#8F211B" stroke="#CBD1D6"/>
-<text x="1166" y="637" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#4C5661" text-anchor="start">&gt;20%</text>
-<text x="81" y="682" font-family="Arial, sans-serif" font-size="17" font-weight="normal" fill="#4C5661" text-anchor="start">This maps VM pages, not whole-host RAM. Linux file cache and disk images also consumed memory.</text>
+<text x="81" y="626" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#35404B" text-anchor="start">Resident fraction, same thresholds in both panels</text>
+<rect x="430" y="644" width="26" height="22" fill="#FFFFFF" stroke="#CBD1D6"/>
+<text x="466" y="662" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#4C5661" text-anchor="start">0%</text>
+<rect x="605" y="644" width="26" height="22" fill="#F8D7D3" stroke="#CBD1D6"/>
+<text x="641" y="662" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#4C5661" text-anchor="start">0–1%</text>
+<rect x="780" y="644" width="26" height="22" fill="#EA8B83" stroke="#CBD1D6"/>
+<text x="816" y="662" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#4C5661" text-anchor="start">1–5%</text>
+<rect x="955" y="644" width="26" height="22" fill="#C94A41" stroke="#CBD1D6"/>
+<text x="991" y="662" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#4C5661" text-anchor="start">5–20%</text>
+<rect x="1130" y="644" width="26" height="22" fill="#8F211B" stroke="#CBD1D6"/>
+<text x="1166" y="662" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#4C5661" text-anchor="start">&gt;20%</text>
+<text x="81" y="695" font-family="Arial, sans-serif" font-size="17" font-weight="normal" fill="#4C5661" text-anchor="start">This maps VM pages, not whole-host RAM. Linux file cache and disk images also consumed memory.</text>
 </svg>
