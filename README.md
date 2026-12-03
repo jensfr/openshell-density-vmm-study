@@ -19,6 +19,10 @@ restored eight independent saved states. It measured 14.66/14.44 GiB
 cold-entry cgroup memory for QEMU/Firecracker after access. A real OpenShell action remains
 untested. See [the memory-density data](MEMORY-DENSITY-DATA.md).
 
+A new [XFS reflink lab](REFLINK-LAB.md) verified small CPU/device-state
+saves after two restores. Its roughly 0.56-second lab saves lack the
+integrity and durability work of a complete checkpoint.
+
 [Why QEMU got closer to Firecracker](QEMU-RESTORE-PATHS.md) explains the
 speed fixes, the later memory change, and what Fast Snapshot Load adds.
 

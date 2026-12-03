@@ -35,6 +35,13 @@ It does not mean the physical storage device was cold.
 | Warm, all Full checkpoints complete | 31.67 s | 38.55 s |
 | Warm, cgroup memory after access | 20.47 GiB | 20.36 GiB |
 
+The event timestamps show when the first VM answered, before the last
+one. Cold-entry first replies had medians of 9.53 s for QEMU and 10.09 s for
+Firecracker. The median gap until the last reply was 3.04 s and 2.09 s.
+Most of the group time therefore passed before *any* VM answered. The
+current records do not isolate the cause. The 36 individual group records
+are in `data/distinct-first-last-replies.csv`.
+
 The cold-entry first-reply ranges overlap: 11.81–12.57 s for QEMU and
 11.81–12.59 s for Firecracker. Three runs support a median and min/max, not a
 p95 claim. QEMU completed the eight-VM Full checkpoint sooner in these runs.

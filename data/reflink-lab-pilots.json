@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "scope": "XFS correctness pilot, untrusted save, one run per cache state",
+  "runs": [
+    {
+      "cache": "warm",
+      "passed": true,
+      "trusted": false,
+      "checks": {
+        "full_ram_verified": true,
+        "zero_pages_verified": true,
+        "independent_clones": true,
+        "two_restored_generations": true
+      },
+      "snapshot_bytes": {
+        "1": {
+          "vm.state": 5578805,
+          "ram.bin": 1610612736,
+          "containers.ext4": 536870912
+        },
+        "2": {
+          "vm.state": 5578805,
+          "ram.bin": 1610612736,
+          "containers.ext4": 536870912
+        },
+        "3": {
+          "vm.state": 5578649,
+          "ram.bin": 1610612736,
+          "containers.ext4": 536870912
+        }
+      },
+      "checkpoints": {
+        "checkpoint_1": {
+          "elapsed_s": 0.667907999,
+          "phases_s": {
+            "freeze": 0.028658198,
+            "vm_stop": 0.016781503,
+            "vm_state_save": 0.061930764,
+            "source_teardown": 0.214473208,
+            "ram_and_disk_capture": 0.308408685
+          }
+        },
+        "checkpoint_2": {
+          "elapsed_s": 0.569674078,
+          "phases_s": {
+            "freeze": 0.027939237,
+            "vm_stop": 0.014761561,
+            "vm_state_save": 0.061204538,
+            "source_teardown": 0.11409435,
+            "ram_and_disk_capture": 0.305994033
+          }
+        },
+        "checkpoint_3": {
+          "elapsed_s": 0.541638617,
+          "phases_s": {
+            "freeze": 0.025611728,
+            "vm_stop": 0.014653458,
+            "vm_state_save": 0.061137824,
+            "source_teardown": 0.114204339,
+            "ram_and_disk_capture": 0.289633133
+          }
+        }
+      }
+    },
+    {
+      "cache": "cold-entry",
+      "passed": true,
+      "trusted": false,
+      "checks": {
+        "full_ram_verified": true,
+        "zero_pages_verified": true,
+        "independent_clones": true,
+        "two_restored_generations": true
+      },
+      "snapshot_bytes": {
+        "1": {
+          "vm.state": 5578805,
+          "ram.bin": 1610612736,
+          "containers.ext4": 536870912
+        },
+        "2": {
+          "vm.state": 5578805,
+          "ram.bin": 1610612736,
+          "containers.ext4": 536870912
+        },
+        "3": {
+          "vm.state": 5578805,
+          "ram.bin": 1610612736,
+          "containers.ext4": 536870912
+        }
+      },
+      "checkpoints": {
+        "checkpoint_1": {
+          "elapsed_s": 0.646912133,
+          "phases_s": {
+            "freeze": 0.027143259,
+            "vm_stop": 0.015382014,
+            "vm_state_save": 0.061637544,
+            "source_teardown": 0.214464732,
+            "ram_and_disk_capture": 0.289847602
+          }
+        },
+        "checkpoint_2": {
+          "elapsed_s": 0.570286617,
+          "phases_s": {
+            "freeze": 0.026520193,
+            "vm_stop": 0.014669845,
+            "vm_state_save": 0.063470551,
+            "source_teardown": 0.114328532,
+            "ram_and_disk_capture": 0.300625634
+          }
+        },
+        "checkpoint_3": {
+          "elapsed_s": 0.561525696,
+          "phases_s": {
+            "freeze": 0.028682655,
+            "vm_stop": 0.020641381,
+            "vm_state_save": 0.06165438,
+            "source_teardown": 0.114144677,
+            "ram_and_disk_capture": 0.296013684
+          }
+        }
+      }
+    }
+  ]
+}

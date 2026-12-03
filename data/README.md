@@ -235,3 +235,8 @@ cgroup memory, storage I/O, phase timing, events and guest page maps. Read the
 [experiment report](../DISTINCT-SNAPSHOTS.md) before comparing these results
 with the earlier shared-template data. The full raw-record archive and runner
 are backed up on the test laptop; VM snapshot images were omitted.
+
+`distinct-first-last-replies.csv` derives the first and last verified reply
+from every group in the distinct-snapshot event records.
+`reflink-lab-pilots.json` has phase times for two single-VM XFS lab runs.
+Neither file is a p95 result or a durable-checkpoint measurement.
