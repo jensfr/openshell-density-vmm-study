@@ -224,3 +224,14 @@ Run `python3 data/check_q35_file_mapping.py` to check the numeric export and
 print the table. Raw validation also checked command lines, PCI devices,
 private memory mappings, complete migration, guest data and process cleanup.
 See [the report](../QEMU-Q35.md) for limits and the next RHEL package test.
+
+## Separate saved states, 3 December 2026
+
+`distinct-comparison.csv` gives medians, minimums, maximums and sample counts
+for QEMU and Firecracker in the 1-, 4- and 8-VM groups. Each backend's
+`distinct-*-groups.csv` has the 18 individual group records. The `summary.json`
+files record the matching guest contract. Compressed CSVs preserve the sampled
+cgroup memory, storage I/O, phase timing, events and guest page maps. Read the
+[experiment report](../DISTINCT-SNAPSHOTS.md) before comparing these results
+with the earlier shared-template data. The full raw-record archive and runner
+are backed up on the test laptop; VM snapshot images were omitted.

@@ -1,6 +1,6 @@
 # OpenShell density: VM suspend and resume study
 
-Research report, updated 2 December 2026.
+Research report, updated 3 December 2026.
 
 We tested whether an application can stop using host RAM while idle, then
 continue from its saved state when needed. The proposed use is an OpenShell
@@ -14,8 +14,10 @@ three runs per condition. At eight VMs, cold/warm checkpoint medians were
 26.765/31.133 seconds for QEMU and 36.927/36.365 seconds for Firecracker.
 Cgroup memory after reads differed by 33–76 MiB after correcting the
 Firecracker disk-path fixture. This is a shared-template result, not an
-agent-capacity result. Distinct snapshots and a real OpenShell action remain
-to be tested. See [the memory-density data](MEMORY-DENSITY-DATA.md).
+agent-capacity result. A later [distinct-snapshot series](DISTINCT-SNAPSHOTS.md)
+restored eight independent saved states. It measured 14.66/14.44 GiB
+cold-entry cgroup memory for QEMU/Firecracker after access. A real OpenShell action remains
+untested. See [the memory-density data](MEMORY-DENSITY-DATA.md).
 
 [Why QEMU got closer to Firecracker](QEMU-RESTORE-PATHS.md) explains the
 speed fixes, the later memory change, and what Fast Snapshot Load adds.
@@ -24,7 +26,8 @@ speed fixes, the later memory change, and what Fast Snapshot Load adds.
 
 Keep **QEMU** as the Red Hat ownership candidate and **Firecracker** as
 the density comparison. The corrected shared-template test found similar
-whole-cgroup memory after reads. Distinct-snapshot capacity remains open. Keep CH as a reference,
+whole-cgroup memory after reads. A distinct-snapshot test now measures costs
+for eight guests, but node capacity remains open. Keep CH as a reference,
 including its existing use in Agent Substrate.
 
 Red Hat already has a QEMU product and team. That gives QEMU an ownership
