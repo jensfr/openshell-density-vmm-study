@@ -18,3 +18,5 @@ The 16 GiB run hit its cgroup limit even after the runner deleted temporary RAM 
 Cold entry means the named snapshot files had no resident pages in the Linux host file cache before each restore. One disk-file eviction took a second attempt; the runner recorded the retry and verified zero resident pages. The host stayed up, and lower storage caches were not cleared. Warm and cold here each have one sequence. Their timing difference is not a latency distribution.
 
 [Every save time](data/reflink-ten-cycle.csv) is included. The full raw archives and the runner source are SHA-256 checked on the test laptop. They include host details, so they are kept outside this public repository. Next, measure a durable, integrity-checked publication path on the same filesystem before making a suspend-time claim.
+
+The later [sync, hash and restore-verification experiment](INTEGRITY-LAB.md) measures the missing work separately.

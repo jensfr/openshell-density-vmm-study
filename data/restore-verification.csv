@@ -1,0 +1,11 @@
+cache,operation,verification_seconds,reads_all_snapshot_files,trusted
+warm,clones,2.553197421,true,false
+warm,clones,2.693806936,true,false
+warm,restore_2,2.608007357,true,false
+warm,third_candidate,2.676644564,true,false
+warm,restore_3,2.652816852,true,false
+cold-entry,clones,3.180000891,true,false
+cold-entry,clones,2.698006687,true,false
+cold-entry,restore_2,2.871658382,true,false
+cold-entry,third_candidate,2.991785551,true,false
+cold-entry,restore_3,2.948922859,true,false
