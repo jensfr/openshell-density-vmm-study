@@ -7,6 +7,14 @@ saves a separate RAM and disk state. It asks how that more realistic layout
 changes time and host memory. It is still a synthetic workload, not an
 OpenShell request or an agents-per-node measurement.
 
+The test host ran RHCOS 9.8 with OpenShift 4.22 and kernel
+5.14.0-687.55.1.el9_8.x86_64. Its Xeon Gold 5512U had 28 cores and 56
+threads in one NUMA node. The host had about 249 GiB RAM and no swap. The
+Podman runner was limited to CPUs 0–15 and 48 GiB RAM. The host `/var` was
+XFS. The snapshot test used an ext4 image file on XFS, mounted through a
+direct-I/O loop device to use fs-verity. QEMU was a RHEL 10.1.0 scratch build
+with two bitmap fixes; Firecracker was v1.18.0.
+
 The guest had one vCPU, 1.5 GiB of RAM, one network card and one private disk.
 Rust kata-agent controlled the container directly. No Kata shim or OpenShell
 service ran. Each VM read 1 MiB of scattered pages after restoring, changed
