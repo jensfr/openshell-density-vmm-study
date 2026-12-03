@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Cold restore: first and last verified replies of eight distinct VMs">
+<rect width="1600" height="900" fill="#FAFAF8"/>
+<rect x="52" y="58" width="8" height="84" fill="#B42318"/>
+<text x="78" y="91" font-family="Arial, sans-serif" font-size="35" font-weight="bold" fill="#20252B" text-anchor="start">Eight VMs, one cold start</text>
+<text x="78" y="132" font-family="Arial, sans-serif" font-size="27" font-weight="normal" fill="#404854" text-anchor="start">Most of the wait passed before any VM answered</text>
+<text x="78" y="178" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#20252B" text-anchor="start">Each dot is one verified first reply. Three separate runs per hypervisor; each VM had its own saved RAM and disk.</text>
+<text x="250" y="244" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#46515C" text-anchor="start">Seconds since the eight restores began</text>
+<line x1="250.00" y1="264" x2="250.00" y2="745" stroke="#DBDFE3" stroke-width="1"/>
+<text x="250.0" y="771" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#46515C" text-anchor="middle">0</text>
+<line x1="397.14" y1="264" x2="397.14" y2="745" stroke="#DBDFE3" stroke-width="1"/>
+<text x="397.1428571428571" y="771" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#46515C" text-anchor="middle">2</text>
+<line x1="544.29" y1="264" x2="544.29" y2="745" stroke="#DBDFE3" stroke-width="1"/>
+<text x="544.2857142857142" y="771" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#46515C" text-anchor="middle">4</text>
+<line x1="691.43" y1="264" x2="691.43" y2="745" stroke="#DBDFE3" stroke-width="1"/>
+<text x="691.4285714285714" y="771" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#46515C" text-anchor="middle">6</text>
+<line x1="838.57" y1="264" x2="838.57" y2="745" stroke="#DBDFE3" stroke-width="1"/>
+<text x="838.5714285714286" y="771" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#46515C" text-anchor="middle">8</text>
+<line x1="985.71" y1="264" x2="985.71" y2="745" stroke="#DBDFE3" stroke-width="1"/>
+<text x="985.7142857142857" y="771" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#46515C" text-anchor="middle">10</text>
+<line x1="1132.86" y1="264" x2="1132.86" y2="745" stroke="#DBDFE3" stroke-width="1"/>
+<text x="1132.857142857143" y="771" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#46515C" text-anchor="middle">12</text>
+<line x1="1280.00" y1="264" x2="1280.00" y2="745" stroke="#DBDFE3" stroke-width="1"/>
+<text x="1280.0" y="771" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#46515C" text-anchor="middle">14</text>
+<text x="1390" y="244" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#46515C" text-anchor="start">FIRST / LAST</text>
+<text x="79" y="277" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#B42318" text-anchor="start">QEMU q35</text>
+<text x="80" y="321" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#404854" text-anchor="start">Run 1</text>
+<line x1="250" y1="315" x2="944.04" y2="315" stroke="#BEC5CB" stroke-width="6" stroke-linecap="round"/>
+<line x1="944.04" y1="315" x2="1169.37" y2="315" stroke="#B42318" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<circle cx="944.04" cy="315" r="10" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="986.24" cy="306" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1050.61" cy="323" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1080.02" cy="310" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1104.58" cy="321" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1116.28" cy="306" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1121.01" cy="324" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1169.37" cy="315" r="10" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<text x="1390" y="321" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#20252B" text-anchor="start">9.43s  /  12.50s</text>
+<text x="80" y="391" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#404854" text-anchor="start">Run 2</text>
+<line x1="250" y1="385" x2="960.12" y2="385" stroke="#BEC5CB" stroke-width="6" stroke-linecap="round"/>
+<line x1="960.12" y1="385" x2="1119.15" y2="385" stroke="#B42318" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<circle cx="960.12" cy="385" r="10" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1022.90" cy="376" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1042.51" cy="393" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1089.92" cy="380" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1104.33" cy="391" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1110.86" cy="376" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1114.33" cy="394" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1119.15" cy="385" r="10" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<text x="1390" y="391" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#20252B" text-anchor="start">9.65s  /  11.81s</text>
+<text x="80" y="461" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#404854" text-anchor="start">Run 3</text>
+<line x1="250" y1="455" x2="951.04" y2="455" stroke="#BEC5CB" stroke-width="6" stroke-linecap="round"/>
+<line x1="951.04" y1="455" x2="1174.77" y2="455" stroke="#B42318" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<circle cx="951.04" cy="455" r="10" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="969.05" cy="446" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1055.87" cy="463" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1059.01" cy="450" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1079.81" cy="461" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1106.46" cy="446" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1148.98" cy="464" r="7" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1174.77" cy="455" r="10" fill="#B42318" stroke="#FAFAF8" stroke-width="2"/>
+<text x="1390" y="461" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#20252B" text-anchor="start">9.53s  /  12.57s</text>
+<text x="79" y="527" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#1460A8" text-anchor="start">Firecracker</text>
+<text x="80" y="571" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#404854" text-anchor="start">Run 1</text>
+<line x1="250" y1="565" x2="968.80" y2="565" stroke="#BEC5CB" stroke-width="6" stroke-linecap="round"/>
+<line x1="968.80" y1="565" x2="1122.93" y2="565" stroke="#1460A8" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<circle cx="968.80" cy="565" r="10" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1008.72" cy="556" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1058.37" cy="573" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1077.91" cy="560" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1080.24" cy="571" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1081.88" cy="556" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1114.44" cy="574" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1122.93" cy="565" r="10" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<text x="1390" y="571" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#20252B" text-anchor="start">9.77s  /  11.87s</text>
+<text x="80" y="641" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#404854" text-anchor="start">Run 2</text>
+<line x1="250" y1="635" x2="1007.85" y2="635" stroke="#BEC5CB" stroke-width="6" stroke-linecap="round"/>
+<line x1="1007.85" y1="635" x2="1176.74" y2="635" stroke="#1460A8" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<circle cx="1007.85" cy="635" r="10" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1023.00" cy="626" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1054.40" cy="643" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1070.42" cy="630" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1071.90" cy="641" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1095.57" cy="626" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1134.88" cy="644" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1176.74" cy="635" r="10" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<text x="1390" y="641" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#20252B" text-anchor="start">10.30s  /  12.60s</text>
+<text x="80" y="711" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#404854" text-anchor="start">Run 3</text>
+<line x1="250" y1="705" x2="991.94" y2="705" stroke="#BEC5CB" stroke-width="6" stroke-linecap="round"/>
+<line x1="991.94" y1="705" x2="1119.15" y2="705" stroke="#1460A8" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<circle cx="991.94" cy="705" r="10" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1002.93" cy="696" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1010.34" cy="713" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1018.61" cy="700" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1031.92" cy="711" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1095.38" cy="696" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1097.17" cy="714" r="7" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<circle cx="1119.15" cy="705" r="10" fill="#1460A8" stroke="#FAFAF8" stroke-width="2"/>
+<text x="1390" y="711" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#20252B" text-anchor="start">10.08s  /  11.81s</text>
+<line x1="78" y1="510" x2="1522" y2="510" stroke="#CED3D8" stroke-width="2"/>
+<text x="80" y="819" font-family="Arial, sans-serif" font-size="17" font-weight="normal" fill="#4B5561" text-anchor="start">Cold entry: the runner evicted the named snapshot files from Linux page cache before restoring.</text>
+<text x="80" y="847" font-family="Arial, sans-serif" font-size="17" font-weight="normal" fill="#4B5561" text-anchor="start">The host stayed up. Disk-controller cache was not cleared. Synthetic Kata workload; no OpenShell request.</text>
+<text x="1522" y="847" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#77818B" text-anchor="end">Source: 3 Dec 2026 raw VM-ready events</text>
+</svg>
