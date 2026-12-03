@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Cold restore: first and last verified replies of eight distinct VMs">
 <rect width="1600" height="900" fill="#FAFAF8"/>
 <rect x="52" y="58" width="8" height="84" fill="#B42318"/>
-<text x="78" y="91" font-family="Arial, sans-serif" font-size="35" font-weight="bold" fill="#20252B" text-anchor="start">Eight VMs, one cold start</text>
+<text x="78" y="91" font-family="Arial, sans-serif" font-size="35" font-weight="bold" fill="#20252B" text-anchor="start">Eight VMs, one cold restore</text>
 <text x="78" y="132" font-family="Arial, sans-serif" font-size="27" font-weight="normal" fill="#404854" text-anchor="start">Most of the wait passed before any VM answered</text>
 <text x="78" y="178" font-family="Arial, sans-serif" font-size="19" font-weight="normal" fill="#20252B" text-anchor="start">Each dot is one verified first reply. Three separate runs per hypervisor; each VM had its own saved RAM and disk.</text>
 <text x="250" y="244" font-family="Arial, sans-serif" font-size="18" font-weight="normal" fill="#46515C" text-anchor="start">Seconds since the eight restores began</text>
